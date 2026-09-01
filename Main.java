@@ -1,6 +1,6 @@
 package SoftwarePOO;
 
-import SoftwarePOO.database.criacaoBanco;
+import SoftwarePOO.criacaoBanco;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
