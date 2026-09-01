@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
+
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="1080.0" prefWidth="1920.0" style="-fx-background-color: E2E1DC;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="SoftwarePOO.cadastroController">
+   <children>
+      <Text fill="#ca5617" layoutX="984.0" layoutY="292.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Bem-vindo à" wrappingWidth="230.5498046875">
+         <font>
+            <Font size="36.0" />
+         </font>
+      </Text>
+      <ImageView fitHeight="347.0" fitWidth="504.0" layoutX="966.0" layoutY="320.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@images/Artiva_logo.png" />
+         </image>
+      </ImageView>
+      <Text fill="#a74700" layoutX="1003.0" layoutY="696.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Insira seu nome" wrappingWidth="270.5498046875">
+         <font>
+            <Font name="Book Antiqua" size="36.0" />
+         </font>
+      </Text>
+      <ImageView fitHeight="1126.0" fitWidth="841.0" layoutX="-39.0" layoutY="-29.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@images/capa_menu.png" />
+         </image>
+      </ImageView>   
+      <Text fill="#d48e2c" layoutX="989.0" layoutY="570.0" strokeType="OUTSIDE" strokeWidth="0.0" text="“Dos museus ao cotidiano: uma plataforma digital para descoberta e aprendizagem sobre pintura.”" wrappingWidth="806.5498046875">
+         <font>
+            <Font size="32.0" />
+         </font>
+      </Text>
+      <TextField fx:id="campoNome" layoutX="993.0" layoutY="723.0" prefHeight="71.0" prefWidth="653.0" style="-fx-background-color: FFFFFF; -fx-background-radius: 20; -fx-border-color: AFA997; -fx-border-radius: 20;">
+         <font>
+            <Font name="Bookman Old Style" size="29.0" />
+         </font></TextField>
+      <Text fill="#a74700" layoutX="999.0" layoutY="862.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Selecione seu nível" wrappingWidth="310.5498046875">
+         <font>
+            <Font name="Book Antiqua" size="36.0" />
+         </font>
+      </Text>
+      <Button fx:id="botaoIniciante" alignment="CENTER" contentDisplay="TOP" layoutX="994.0" layoutY="886.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#selecionarIniciante" prefHeight="59.0" prefWidth="134.0" style="-fx-background-color: BF7432; -fx-background-radius: 13; -fx-border-radius: 13;" text="Iniciante" textAlignment="CENTER" textFill="#f2e2c4">
+         <font>
+            <Font name="Bodoni Bd BT Bold" size="24.0" />
+         </font>
+      </Button>
+      <Label alignment="CENTER" contentDisplay="CENTER" layoutX="1055.0" layoutY="924.0" text="◆" textFill="#f2e2c4" />
+      <Button alignment="CENTER" contentDisplay="CENTER" layoutX="1180.0" layoutY="887.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#selecionarIntermediario" prefHeight="59.0" prefWidth="205.0" style="-fx-background-color: BF7432; -fx-background-radius: 13; -fx-border-radius: 13;" text="Intermediário" textAlignment="CENTER" textFill="#f2e2c4">
+         <font>
+            <Font name="Bodoni Bd BT Bold" size="24.0" />
+         </font>
+      </Button>
+      <Label alignment="CENTER" contentDisplay="CENTER" layoutX="1266.0" layoutY="925.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="16.0" prefWidth="13.0" text="◆" textFill="#f2e2c4" />
+      <Button alignment="CENTER" contentDisplay="CENTER" layoutX="1413.0" layoutY="886.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#selecionarAvancado" prefHeight="59.0" prefWidth="160.0" style="-fx-background-color: BF7432; -fx-background-radius: 13; -fx-border-radius: 13;" text="Avançado" textAlignment="CENTER" textFill="#f2e2c4">
+         <font>
+            <Font name="Bodoni Bd BT Bold" size="24.0" />
+         </font>
+      </Button>
+      <Label alignment="CENTER" contentDisplay="CENTER" layoutX="1285.0" layoutY="925.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="16.0" prefWidth="13.0" text="◆" textFill="#f2e2c4" />
+      <Label alignment="CENTER" contentDisplay="CENTER" layoutX="1474.0" layoutY="924.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="16.0" prefWidth="13.0" text="◆" textFill="#f2e2c4" />
+      <Label alignment="CENTER" contentDisplay="CENTER" layoutX="1486.0" layoutY="924.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="16.0" prefWidth="13.0" text="◆" textFill="#f2e2c4" />
+      <Label alignment="CENTER" contentDisplay="CENTER" layoutX="1497.0" layoutY="924.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="16.0" prefWidth="13.0" text="◆" textFill="#f2e2c4" />
+      <Button fx:id="botaoContinuar" alignment="CENTER" contentDisplay="CENTER" layoutX="1736.0" layoutY="815.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#continuar" prefHeight="44.0" prefWidth="148.0" style="-fx-background-color: #a74700; -fx-background-radius: 7; -fx-border-radius: 7;" text="Continuar" textAlignment="CENTER" textFill="#f2e2c4">
+         <font>
+            <Font name="Bodoni Bd BT Bold" size="24.0" />
+         </font>
+      </Button>
+   </children>
+</AnchorPane>
