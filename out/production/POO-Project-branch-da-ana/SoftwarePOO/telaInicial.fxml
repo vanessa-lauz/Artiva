@@ -73,8 +73,8 @@
                   </Button>
                </children>
             </VBox>
-            <Pane layoutX="430.0" layoutY="-5.0" prefHeight="1116.0" prefWidth="4.0" style="-fx-background-color: D59C30;" />
-            <ImageView fitHeight="177.0" fitWidth="321.0" layoutX="24.0" layoutY="36.0" pickOnBounds="true" preserveRatio="true">
+            <Pane layoutX="430.0" layoutY="-32.0" prefHeight="1112.0" prefWidth="4.0" style="-fx-background-color: D59C30;" />
+            <ImageView fitHeight="177.0" fitWidth="321.0" layoutX="45.0" layoutY="36.0" pickOnBounds="true" preserveRatio="true">
                <image>
                   <Image url="@images/Artiva_logo2.png" />
                </image>
@@ -302,5 +302,8 @@
             </Button>
          </children>
       </HBox>
+      <Button layoutX="476.0" layoutY="214.0" mnemonicParsing="false" onAction="#abrirDestaque1" prefHeight="310.0" prefWidth="455.0" style="-fx-background-color: transparent;" />
+      <Button layoutX="953.0" layoutY="220.0" mnemonicParsing="false" prefHeight="310.0" prefWidth="455.0" style="-fx-background-color: transparent;" text="Button" />
+      <Button layoutX="1430.0" layoutY="214.0" mnemonicParsing="false" prefHeight="310.0" prefWidth="455.0" style="-fx-background-color: transparent;" text="Button" />
    </children>
 </AnchorPane>

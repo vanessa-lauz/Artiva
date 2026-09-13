@@ -7,16 +7,13 @@ import java.io.*;
 public class sessaoUsuario {
     private static Usuario usuarioAtual = null;
     private static final String ARQUIVO_SESSAO = "sessao.txt";
-
     static {
         carregarSessao();
     }
-
     public static void setUsuarioAtual(Usuario usuario) {
         usuarioAtual = usuario;
         salvarSessao();
     }
-
     public static Usuario getUsuarioAtual() {
         return usuarioAtual;
     }
@@ -62,7 +59,6 @@ public class sessaoUsuario {
             System.out.println("Erro ao carregar sessão: " + e.getMessage());
         }
     }
-
     private static void deletarSessao() {
         File arquivo = new File(ARQUIVO_SESSAO);
         if (arquivo.exists()) {
