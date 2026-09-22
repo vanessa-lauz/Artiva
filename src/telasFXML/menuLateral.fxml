@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="1090.0" prefWidth="444.0" styleClass="menuLateral-container" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
+   <children>
+      <Button layoutX="21.0" layoutY="1002.0" mnemonicParsing="false" style="-fx-background-color: TRANSPARENT;" text="Configurações" textFill="#bf7432">
+         <font>
+            <Font name="Bodoni Bd BT Bold" size="27.0" />
+         </font>
+      </Button>
+      <VBox layoutX="15.0" layoutY="201.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="595.0" prefWidth="426.0" AnchorPane.bottomAnchor="294.0" AnchorPane.leftAnchor="15.0" AnchorPane.rightAnchor="3.0" AnchorPane.topAnchor="201.0">
+         <children>
+            <Button alignment="BASELINE_LEFT" mnemonicParsing="false" prefHeight="48.0" prefWidth="427.0" style="-fx-background-color: D59030;" text="Início" textFill="WHITE">
+               <font>
+                  <Font name="Bodoni Bd BT Bold" size="25.0" />
+               </font>
+               <VBox.margin>
+                  <Insets />
+               </VBox.margin>
+            </Button>
+            <Button alignment="BOTTOM_LEFT" layoutX="10.0" layoutY="10.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" prefHeight="48.0" prefWidth="469.0" style="-fx-background-color: transparent;" text="Explorar" textFill="#bf7432">
+               <font>
+                  <Font name="Bodoni Bk BT Book" size="25.0" />
+               </font>
+               <VBox.margin>
+                  <Insets />
+               </VBox.margin>
+            </Button>
+            <Button alignment="BOTTOM_LEFT" layoutX="10.0" layoutY="58.0" mnemonicParsing="false" prefHeight="48.0" prefWidth="469.0" style="-fx-background-color: transparent;" text="Aprender" textFill="#bf7432">
+               <font>
+                  <Font name="Bodoni Bk BT Book" size="25.0" />
+               </font>
+               <VBox.margin>
+                  <Insets />
+               </VBox.margin>
+            </Button>
+            <Button alignment="BOTTOM_LEFT" layoutX="10.0" layoutY="106.0" mnemonicParsing="false" prefHeight="48.0" prefWidth="469.0" style="-fx-background-color: transparent;" text="Favoritos" textFill="#bf7432">
+               <font>
+                  <Font name="Bodoni Bk BT Book" size="25.0" />
+               </font>
+               <VBox.margin>
+                  <Insets />
+               </VBox.margin>
+            </Button>
+            <Button alignment="BOTTOM_LEFT" layoutX="10.0" layoutY="154.0" mnemonicParsing="false" prefHeight="48.0" prefWidth="469.0" style="-fx-background-color: transparent;" text="Estilos" textFill="#bf7432">
+               <font>
+                  <Font name="Bodoni Bk BT Book" size="25.0" />
+               </font>
+               <VBox.margin>
+                  <Insets />
+               </VBox.margin>
+            </Button>
+            <Button alignment="BOTTOM_LEFT" layoutX="10.0" layoutY="202.0" mnemonicParsing="false" prefHeight="48.0" prefWidth="469.0" style="-fx-background-color: transparent;" text="Técnicas" textFill="#bf7432">
+               <font>
+                  <Font name="Bodoni Bk BT Book" size="25.0" />
+               </font>
+               <VBox.margin>
+                  <Insets />
+               </VBox.margin>
+            </Button>
+         </children>
+      </VBox>
+      <Pane layoutX="440.0" layoutY="-22.0" prefHeight="1112.0" prefWidth="10.0" style="-fx-background-color: D59C30;" />
+      <ImageView fitHeight="177.0" fitWidth="321.0" layoutX="55.0" layoutY="46.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../resources/images/Artiva_logo2.png" />
+         </image>
+      </ImageView>
+   </children>
+</AnchorPane>

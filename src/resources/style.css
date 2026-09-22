@@ -1,0 +1,26 @@
+@font-face {/*definição da fonte*/
+    font-family: "Open Sans";
+    src: url("fonts/OpenSans-VariableFont_wdth,wght.ttf");
+}
+.titulo {
+    -fx-font-family: "fonts/ViaodaLibre-Regular.ttf";
+    -fx-font-size: 65px;
+}
+.subtitulo {
+    -fx-font-family: "fonts/CormorantGaramond-VariableFont_wght.ttf";
+    -fx-font-size: 48px;
+}
+.subtitulo2 {
+    -fx-font-family: "fonts/CormorantGaramond-VariableFont_wght.ttf";
+    -fx-font-size: 38px;
+}
+.corpo-texto {/*classe css para corpo do texto*/
+    -fx-font-family: "fonts/OpenSans-VariableFont_wdth,wght.ttf";
+    -fx-font-size: 26px;
+}
+.fundo-principal {
+    -fx-background-color: #E2E4DD;
+}
+.menu-lateral-container {
+    -fx-background-color: #F4F4F4;
+}
