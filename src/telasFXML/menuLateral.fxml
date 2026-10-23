@@ -9,24 +9,16 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="1090.0" prefWidth="444.0" styleClass="menuLateral-container" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.menuLateralController">
+<AnchorPane fx:id="menuLateral" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="1090.0" prefWidth="444.0" styleClass="menuLateral-container" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.menuLateralController">
    <children>
-      <Button layoutX="21.0" layoutY="1002.0" mnemonicParsing="false" style="-fx-background-color: TRANSPARENT;" text="Configurações" textFill="#bf7432">
+      <Button id="btnConfiguracoes" fx:id="btnConfiguracoes" layoutX="21.0" layoutY="1002.0" mnemonicParsing="false" onAction="#btnConfiguracoes" style="-fx-background-color: transparent;" styleClass="menu-botao" text="Configurações" textFill="#bf7432">
          <font>
             <Font name="Bodoni Bd BT Bold" size="27.0" />
          </font>
       </Button>
       <VBox layoutX="15.0" layoutY="201.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="595.0" prefWidth="426.0" AnchorPane.bottomAnchor="294.0" AnchorPane.leftAnchor="15.0" AnchorPane.rightAnchor="3.0" AnchorPane.topAnchor="201.0">
          <children>
-            <Button fx:id="btnInicio" alignment="BASELINE_LEFT" mnemonicParsing="false" onAction="#btnInicio" prefHeight="48.0" prefWidth="427.0" style="-fx-background-color: transparent;" text="Início" textFill="#bf7432">
-               <font>
-                  <Font name="Bodoni Bd BT Bold" size="25.0" />
-               </font>
-               <VBox.margin>
-                  <Insets />
-               </VBox.margin>
-            </Button>
-            <Button fx:id="btnExplorar" alignment="BOTTOM_LEFT" layoutX="10.0" layoutY="10.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#btnExplorar" prefHeight="48.0" prefWidth="469.0" style="-fx-background-color: transparent;" text="Explorar" textFill="#bf7432">
+            <Button fx:id="btnInicio" alignment="BASELINE_LEFT" mnemonicParsing="false" onAction="#btnInicio" prefHeight="48.0" prefWidth="427.0" style="-fx-background-color: transparent;" styleClass="menu-botao" text="Início" textFill="#bf7432">
                <font>
                   <Font name="Bodoni Bk BT Book" size="25.0" />
                </font>
@@ -34,7 +26,7 @@
                   <Insets />
                </VBox.margin>
             </Button>
-            <Button fx:id="btnAprender" alignment="BOTTOM_LEFT" layoutX="10.0" layoutY="58.0" mnemonicParsing="false" onAction="#btnAprender" prefHeight="48.0" prefWidth="469.0" style="-fx-background-color: transparent;" text="Aprender" textFill="#bf7432">
+            <Button fx:id="btnExplorar" alignment="BOTTOM_LEFT" layoutX="10.0" layoutY="10.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#btnExplorar" prefHeight="48.0" prefWidth="469.0" style="-fx-background-color: transparent;" styleClass="menu-botao" text="Explorar" textFill="#bf7432">
                <font>
                   <Font name="Bodoni Bk BT Book" size="25.0" />
                </font>
@@ -42,7 +34,7 @@
                   <Insets />
                </VBox.margin>
             </Button>
-            <Button fx:id="btnFavoritos" alignment="BOTTOM_LEFT" layoutX="10.0" layoutY="106.0" mnemonicParsing="false" onAction="#btnFavoritos" prefHeight="48.0" prefWidth="469.0" style="-fx-background-color: transparent;" text="Favoritos" textFill="#bf7432">
+            <Button fx:id="btnAprender" alignment="BOTTOM_LEFT" layoutX="10.0" layoutY="58.0" mnemonicParsing="false" onAction="#btnAprender" prefHeight="48.0" prefWidth="469.0" style="-fx-background-color: transparent;" styleClass="menu-botao" text="Aprender" textFill="#bf7432">
                <font>
                   <Font name="Bodoni Bk BT Book" size="25.0" />
                </font>
@@ -50,7 +42,7 @@
                   <Insets />
                </VBox.margin>
             </Button>
-            <Button fx:id="btnEstilos" alignment="BOTTOM_LEFT" layoutX="10.0" layoutY="154.0" mnemonicParsing="false" onAction="#btnEstilos" prefHeight="48.0" prefWidth="469.0" style="-fx-background-color: transparent;" text="Estilos" textFill="#bf7432">
+            <Button fx:id="btnFavoritos" alignment="BOTTOM_LEFT" layoutX="10.0" layoutY="106.0" mnemonicParsing="false" onAction="#btnFavoritos" prefHeight="48.0" prefWidth="469.0" style="-fx-background-color: transparent;" styleClass="menu-botao" text="Favoritos" textFill="#bf7432">
                <font>
                   <Font name="Bodoni Bk BT Book" size="25.0" />
                </font>
@@ -58,7 +50,15 @@
                   <Insets />
                </VBox.margin>
             </Button>
-            <Button fx:id="btnTecnicas" alignment="BOTTOM_LEFT" layoutX="10.0" layoutY="202.0" mnemonicParsing="false" onAction="#btnTecnicas" prefHeight="48.0" prefWidth="469.0" style="-fx-background-color: transparent;" text="Técnicas" textFill="#bf7432">
+            <Button fx:id="btnEstilos" alignment="BOTTOM_LEFT" layoutX="10.0" layoutY="154.0" mnemonicParsing="false" onAction="#btnEstilos" prefHeight="48.0" prefWidth="469.0" style="-fx-background-color: transparent;" styleClass="menu-botao" text="Estilos" textFill="#bf7432">
+               <font>
+                  <Font name="Bodoni Bk BT Book" size="25.0" />
+               </font>
+               <VBox.margin>
+                  <Insets />
+               </VBox.margin>
+            </Button>
+            <Button fx:id="btnTecnicas" alignment="BOTTOM_LEFT" layoutX="10.0" layoutY="202.0" mnemonicParsing="false" onAction="#btnTecnicas" prefHeight="48.0" prefWidth="469.0" style="-fx-background-color: transparent;" styleClass="menu-botao" text="Técnicas" textFill="#bf7432">
                <font>
                   <Font name="Bodoni Bk BT Book" size="25.0" />
                </font>

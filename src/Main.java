@@ -12,15 +12,12 @@ public class Main extends Application {
         try {
             FXMLLoader loader;
             if (sessaoUsuario.temUsuarioLogado()) {
-                loader = new FXMLLoader(
-                        getClass().getResource("/telasFXML/telaInicial.fxml")
-                );
+                loader = new FXMLLoader(getClass().getResource("/telasFXML/telaInicial.fxml"));
             } else {
-                loader = new FXMLLoader(
-                        getClass().getResource("/telasFXML/telaCadastro.fxml")
-                );
+                loader = new FXMLLoader(getClass().getResource("/telasFXML/telaCadastro.fxml"));
             }
             Scene scene = new Scene(loader.load());
+            scene.getStylesheets().add(getClass().getResource("/resources/style.css").toExternalForm());
             stage.setScene(scene);
             stage.show();
         } catch (Exception e) {

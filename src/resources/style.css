@@ -22,11 +22,20 @@
     -fx-background-color: #E2E4DD;
 }
 .menuLateral-container {
-    -fx-background-color: #F4F4F4;
+    -fx-background-color: #F2F3F1;
 }
 .menu-botao {
+    -fx-alignment: CENTER-LEFT;
+    -fx-text-alignment: LEFT;
+    -fx-font-family: "fonts/CormorantGaramond-VariableFont_wght.ttf";
     -fx-background-color: transparent;
     -fx-text-fill: #BF7432;
+    -fx-min-height: 45px;
+    -fx-pref-height: 45px;
+    -fx-pref-width: 430px;
+    -fx-max-width: 430px;
+    -fx-padding: 5px 0px 5px 5px;
+    -fx-font-size: 25px;
 }
 
 .menu-botao:hover {
@@ -34,6 +43,13 @@
 }
 
 .menu-ativo {
-    -fx-background-color: #D59030;
+    -fx-background-color: #D59030 !important;
     -fx-text-fill: white;
+}
+
+#btnConfiguracoes {
+    -fx-font-weight: bold;
+    -fx-padding: 5px 0px 5px 5px;
+    -fx-pref-width: 420px;
+    -fx-max-width: 420px;
 }

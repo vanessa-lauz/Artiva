@@ -14,7 +14,7 @@
 
 <AnchorPane prefHeight="1080.0" prefWidth="1920.0" style="-fx-background-color: #E2E4DD;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.inicialController">
    <children>
-      <fx:include source="menuLateral.fxml" />
+      <fx:include fx:id="menuLateral" source="menuLateral.fxml" />
       <Text fill="#ca5617" layoutX="463.0" layoutY="97.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Bem-vindo, fulano" wrappingWidth="304.8034038543701">
          <font>
             <Font name="Bodoni Bk BT Book" size="38.0" />
