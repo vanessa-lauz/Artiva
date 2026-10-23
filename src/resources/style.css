@@ -21,6 +21,19 @@
 .fundo-principal {
     -fx-background-color: #E2E4DD;
 }
-.menu-lateral-container {
+.menuLateral-container {
     -fx-background-color: #F4F4F4;
+}
+.menu-botao {
+    -fx-background-color: transparent;
+    -fx-text-fill: #BF7432;
+}
+
+.menu-botao:hover {
+    -fx-background-color: #F4E6D5;
+}
+
+.menu-ativo {
+    -fx-background-color: #D59030;
+    -fx-text-fill: white;
 }

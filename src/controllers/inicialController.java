@@ -7,6 +7,7 @@ import javafx.scene.Scene;//scene é a tela/janela mostrada
 import javafx.stage.Stage;//conteúdo dentro da tela/janela
 import javafx.event.ActionEvent;//evento q aconteceu=botão clicado
 public class inicialController {
+    //=======TO DO:   EDITAR CONTROLLER DEPOIS PARA FAZER OVERLOADING========
     @FXML
     private void abrirDestaque1(ActionEvent event) {//getSource=pega o objeto q causou o evento(pintura destaque/botao)
         Stage stage=(Stage)((Node)event.getSource()).getScene().getWindow();//pega Scene onde ta o botao e janela
@@ -34,6 +35,17 @@ public class inicialController {
         Stage stage=(Stage)((Node)event.getSource()).getScene().getWindow();
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/telasFXML/destaque3.fxml"));
+            Scene scene = new Scene(loader.load());
+            stage.setScene(scene);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+    @FXML
+    private void abrirDestaque4(ActionEvent event) {
+        Stage stage=(Stage)((Node)event.getSource()).getScene().getWindow();
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/telasFXML/destaque4.fxml"));
             Scene scene = new Scene(loader.load());
             stage.setScene(scene);
         } catch (Exception e) {

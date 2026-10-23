@@ -24,11 +24,11 @@
             <Font size="55.0" />
          </font>
       </Button>
-      <VBox layoutX="1206.0" layoutY="14.0" prefHeight="870.0" prefWidth="700.0">
+      <VBox layoutX="1206.0" layoutY="60.0" prefHeight="870.0" prefWidth="700.0">
          <children>
             <VBox prefHeight="130.0" prefWidth="700.0">
                <children>
-                  <Text fill="#ca5617" strokeType="OUTSIDE" strokeWidth="0.0" text="O grito - 1893" wrappingWidth="382.8034038543701">
+                  <Text fill="#ca5617" strokeType="OUTSIDE" strokeWidth="0.0" text="O grito - 1893" wrappingWidth="422.8034038543701">
                      <font>
                         <Font name="Viaoda Libre Regular" size="64.0" />
                      </font>
