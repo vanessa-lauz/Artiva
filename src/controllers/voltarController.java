@@ -5,7 +5,7 @@ import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 import javafx.event.ActionEvent;
-public class destaque1Controller {
+public class voltarController {
     @FXML
     private void voltarTelaInicial(ActionEvent event){
         Stage stage=(Stage)((Node)event.getSource()).getScene().getWindow();

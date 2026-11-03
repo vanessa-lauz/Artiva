@@ -11,7 +11,7 @@
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
-<AnchorPane prefHeight="1080.0" prefWidth="1920.0" style="-fx-background-color: #E2E4DD; -fx-font-size: 50;" styleClass="fundo-principal" stylesheets="@../resources/style.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.destaque1Controller">
+<AnchorPane prefHeight="1080.0" prefWidth="1920.0" style="-fx-background-color: #E2E4DD; -fx-font-size: 50;" styleClass="fundo-principal" stylesheets="@../resources/style.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.voltarController">
    <children>
       <fx:include source="menuLateral.fxml" />
       <ImageView fitHeight="695.0" fitWidth="688.0" layoutX="472.0" layoutY="301.0" pickOnBounds="true" preserveRatio="true">
@@ -33,7 +33,7 @@
                         <Font name="Viaoda Libre Regular" size="64.0" />
                      </font>
                      <VBox.margin>
-                        <Insets bottom="-10.0" />
+                        <Insets bottom="-10.0" left="-5.0" />
                      </VBox.margin>
                   </Text>
                   <Label prefHeight="70.0" prefWidth="387.0" styleClass="subtitulo" text="Edvard Munch" textFill="#1e1e1e">
@@ -67,7 +67,7 @@
                   </VBox>
                   <VBox prefHeight="145.0" prefWidth="443.0">
                      <children>
-                        <Label prefHeight="70.0" prefWidth="115.0" styleClass="subtitulo" text="Estilo" textFill="#1e1e1e">
+                        <Label prefHeight="70.0" prefWidth="118.0" styleClass="subtitulo" text="Estilo" textFill="#1e1e1e">
                            <font>
                               <Font name="Candara" size="36.0" />
                            </font>
@@ -75,7 +75,7 @@
                               <Insets />
                            </VBox.margin>
                         </Label>
-                        <Label prefHeight="68.0" prefWidth="348.0" styleClass="subtitulo2" text="Expressionismo" textFill="#1e1e1e">
+                        <Label prefHeight="53.0" prefWidth="340.0" styleClass="subtitulo2" text="Expressionismo" textFill="#1e1e1e">
                            <font>
                               <Font name="Century Gothic" size="33.0" />
                            </font>

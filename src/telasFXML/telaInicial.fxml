@@ -12,15 +12,15 @@
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
-<AnchorPane prefHeight="1080.0" prefWidth="1920.0" style="-fx-background-color: #E2E4DD;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.inicialController">
+<AnchorPane prefHeight="1080.0" prefWidth="1920.0" style="-fx-background-color: #E2E4DD;" stylesheets="@../resources/style.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.inicialController">
    <children>
       <fx:include fx:id="menuLateral" source="menuLateral.fxml" />
-      <Text fill="#ca5617" layoutX="463.0" layoutY="97.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Bem-vindo, fulano" wrappingWidth="304.8034038543701">
+      <Text fill="#ca5617" layoutX="467.0" layoutY="83.0" strokeType="OUTSIDE" strokeWidth="0.0" styleClass="subtitulo2" text="Bem-vindo, fulano" wrappingWidth="350.0">
          <font>
             <Font name="Bodoni Bk BT Book" size="38.0" />
          </font>
       </Text>
-      <Text fill="#ca5617" layoutX="467.0" layoutY="193.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Obras em destaque" wrappingWidth="475.47009086608887">
+      <Text fill="#ca5617" layoutX="466.0" layoutY="182.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Obras em destaque" wrappingWidth="475.47009086608887">
          <font>
             <Font name="Bodoni Bd BT Bold" size="53.0" />
          </font>
@@ -71,7 +71,7 @@
          <children>
             <Text fill="#ca5617" strokeType="OUTSIDE" strokeWidth="0.0" text="Artista em destaque">
                <font>
-                  <Font name="Book Antiqua Bold" size="24.0" />
+                  <Font name="Candara Bold" size="24.0" />
                </font>
                <VBox.margin>
                   <Insets left="20.0" top="15.0" />
@@ -85,7 +85,7 @@
                   <Insets bottom="12.0" left="20.0" top="15.0" />
                </VBox.margin>
             </ImageView>
-            <Text fill="#5a7146" strokeType="OUTSIDE" strokeWidth="0.0" text="Claude Monet" textAlignment="CENTER" wrappingWidth="325.45458984375" x="1000.0">
+            <Text fill="#5a7146" strokeType="OUTSIDE" strokeWidth="0.0" style="-fx-font-size: 24;" styleClass="corpo-texto" text="Claude Monet" textAlignment="CENTER" wrappingWidth="325.45458984375" x="1000.0">
                <font>
                   <Font name="Century Gothic" size="24.0" />
                </font>
@@ -93,7 +93,7 @@
                   <Insets bottom="5.0" left="13.0" top="5.0" />
                </VBox.margin>
             </Text>
-            <Text fill="#298057" strokeType="OUTSIDE" strokeWidth="0.0" text="Mestre do Impressionismo, transformou luz, cor e paisagens em pinturas marcadas pela delicadeza e espontan..." wrappingWidth="346.3498840332031">
+            <Text fill="#298057" strokeType="OUTSIDE" strokeWidth="0.0" style="-fx-font-size: 16;" styleClass="corpo-texto" text="Mestre do Impressionismo, transformou luz, cor e paisagens em pinturas marcadas pela delicadeza e espontan..." wrappingWidth="346.3498840332031">
                <font>
                   <Font name="Book Antiqua" size="16.0" />
                </font>
@@ -129,7 +129,7 @@
                   <Insets left="45.0" top="10.0" />
                </VBox.margin>
             </ImageView>
-            <Text fill="#5a7146" strokeType="OUTSIDE" strokeWidth="0.0" text="Cubismo">
+            <Text fill="#5a7146" strokeType="OUTSIDE" strokeWidth="0.0" style="-fx-font-size: 30;" styleClass="subtitulo" text="Cubismo">
                <font>
                   <Font name="Century751 SeBd BT Semi Bold" size="30.0" />
                </font>
@@ -149,7 +149,7 @@
                   <Font name="Candara Bold" size="20.0" />
                </font>
             </Text>
-            <Text fill="#a74700" strokeType="OUTSIDE" strokeWidth="0.0" text="Princípios introdutórios da pintura" wrappingWidth="300.0">
+            <Text fill="#a74700" strokeType="OUTSIDE" strokeWidth="0.0" style="-fx-font-size: 24;" styleClass="subtitulo2" text="Princípios introdutórios da pintura" wrappingWidth="300.0">
                <HBox.margin>
                   <Insets left="-165.0" top="37.0" />
                </HBox.margin>
@@ -157,7 +157,7 @@
                   <Font name="Century Gothic" size="24.0" />
                </font>
             </Text>
-            <Text fill="#298057" strokeType="OUTSIDE" strokeWidth="0.0" text="Os princípios introdutórios da pintura abrangem o estudo da cor, da composição, da luz e sombra, e do espaço para construir representações visuais em uma superfície." textAlignment="JUSTIFY" wrappingWidth="350.0">
+            <Text fill="#298057" strokeType="OUTSIDE" strokeWidth="0.0" style="-fx-font-size: 16;" styleClass="corpo-texto" text="Os princípios introdutórios da pintura abrangem o estudo da cor, da composição, da luz e sombra, e do espaço para construir representações visuais em uma superfície." textAlignment="JUSTIFY" wrappingWidth="350.0">
                <HBox.margin>
                   <Insets left="-300.0" right="20.0" top="102.0" />
                </HBox.margin>
@@ -197,7 +197,7 @@
                   <Font name="Candara Bold" size="20.0" />
                </font>
             </Text>
-            <Text fill="#a74700" strokeType="OUTSIDE" strokeWidth="0.0" text="Tinta acrílica" wrappingWidth="300.0">
+            <Text fill="#a74700" strokeType="OUTSIDE" strokeWidth="0.0" style="-fx-font-size: 24;" styleClass="subtitulo2" text="Tinta acrílica" wrappingWidth="300.0">
                <HBox.margin>
                   <Insets left="-158.0" top="40.0" />
                </HBox.margin>
@@ -205,7 +205,7 @@
                   <Font name="Century Gothic" size="24.0" />
                </font>
             </Text>
-            <Text fill="#298057" strokeType="OUTSIDE" strokeWidth="0.0" text="A tinta acrílica é um tipo de tinta solúvel em água feita com resinas acrílicas, que formam uma película protetora resistente à umidade, aos raios solares e às lavagens." textAlignment="JUSTIFY" wrappingWidth="345.0">
+            <Text fill="#298057" strokeType="OUTSIDE" strokeWidth="0.0" style="-fx-font-size: 16;" styleClass="corpo-texto" text="A tinta acrílica é um tipo de tinta solúvel em água feita com resinas acrílicas, que formam uma película protetora resistente à umidade, aos raios solares e às lavagens." textAlignment="JUSTIFY" wrappingWidth="345.0">
                <HBox.margin>
                   <Insets left="-300.0" right="20.0" top="75.0" />
                </HBox.margin>

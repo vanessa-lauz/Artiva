@@ -1,22 +1,23 @@
-@font-face {/*definição da fonte*/
-    font-family: "Open Sans";
-    src: url("fonts/OpenSans-VariableFont_wdth,wght.ttf");
-}
 .titulo {
-    -fx-font-family: "fonts/ViaodaLibre-Regular.ttf";
+    -fx-font-family: "Viaoda Libre";
     -fx-font-size: 65px;
 }
 .subtitulo {
-    -fx-font-family: "fonts/CormorantGaramond-VariableFont_wght.ttf";
+    -fx-font-family: "Cormorant Garamond";
     -fx-font-size: 48px;
 }
 .subtitulo2 {
-    -fx-font-family: "fonts/CormorantGaramond-VariableFont_wght.ttf";
+    -fx-font-family: "Cormorant Garamond";
     -fx-font-size: 38px;
 }
 .corpo-texto {/*classe css para corpo do texto*/
-    -fx-font-family: "fonts/OpenSans-VariableFont_wdth,wght.ttf";
+    -fx-font-family: "Open Sans";
     -fx-font-size: 26px;
+}
+.corpo-texto-negrito{
+    -fx-font-family: "Open Sans";
+    -fx-font-size: 26px;
+    -fx-font-weight: 800;
 }
 .fundo-principal {
     -fx-background-color: #E2E4DD;
@@ -27,7 +28,7 @@
 .menu-botao {
     -fx-alignment: CENTER-LEFT;
     -fx-text-alignment: LEFT;
-    -fx-font-family: "fonts/CormorantGaramond-VariableFont_wght.ttf";
+    -fx-font-family: "Cormorant Garamond";
     -fx-background-color: transparent;
     -fx-text-fill: #BF7432;
     -fx-min-height: 45px;

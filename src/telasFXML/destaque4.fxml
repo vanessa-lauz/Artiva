@@ -11,7 +11,7 @@
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
-<AnchorPane prefHeight="1080.0" prefWidth="1920.0" style="-fx-background-color: #E2E4DD; -fx-font-size: 50;" styleClass="fundo-principal" stylesheets="@../resources/style.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.destaque1Controller">
+<AnchorPane prefHeight="1080.0" prefWidth="1920.0" style="-fx-background-color: #E2E4DD; -fx-font-size: 50;" styleClass="fundo-principal" stylesheets="@../resources/style.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.voltarController">
    <children>
       <fx:include source="menuLateral.fxml" />
       <ImageView fitHeight="545.0" fitWidth="612.0" layoutX="494.0" layoutY="250.0" pickOnBounds="true" preserveRatio="true">
@@ -28,15 +28,15 @@
          <children>
             <VBox prefHeight="130.0" prefWidth="700.0">
                <children>
-                  <Text fill="#ca5617" nodeOrientation="LEFT_TO_RIGHT" strokeMiterLimit="0.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Claude Monet (1840-1926)" wrappingWidth="759.4701519012451">
+                  <Text fill="#ca5617" nodeOrientation="LEFT_TO_RIGHT" strokeMiterLimit="0.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Claude Monet (1840-1926)" wrappingWidth="696.8034038543701">
                      <font>
                         <Font name="Viaoda Libre Regular" size="64.0" />
                      </font>
                      <VBox.margin>
-                        <Insets bottom="-10.0" />
+                        <Insets bottom="-10.0" left="-5.0" />
                      </VBox.margin>
                   </Text>
-                  <Label prefHeight="70.0" prefWidth="387.0" styleClass="subtitulo" text="Paris, França" textFill="#1e1e1e">
+                  <Label prefHeight="55.0" prefWidth="208.0" styleClass="subtitulo2" text="Paris, França" textFill="#1e1e1e">
                      <font>
                         <Font size="38.0" />
                      </font>
@@ -108,7 +108,7 @@
             </Text>
          </children>
       </VBox>
-      <Label layoutX="548.0" layoutY="790.0" text="Suas obras" textFill="#ca5617">
+      <Label layoutX="550.0" layoutY="768.0" styleClass="subtitulo" text="Suas obras" textFill="#ca5617">
          <font>
             <Font size="40.0" />
          </font></Label>

@@ -2,12 +2,19 @@ import database.criacaoBanco;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
+import javafx.scene.text.Font;
 import javafx.stage.Stage;
 import dao.sessaoUsuario;
 public class Main extends Application {
+    private void carregarFontes(){
+        Font.loadFont(getClass().getResourceAsStream("/fonts/ViaodaLibre-Regular.ttf"), 20);
+        Font.loadFont(getClass().getResourceAsStream("/fonts/CormorantGaramond-VariableFont_wght.ttf"), 20);
+        Font.loadFont(getClass().getResourceAsStream("/fonts/OpenSans-VariableFont_wdth,wght.ttf"), 20);
+    }
     @Override
     public void start(Stage stage) {
         criacaoBanco.criarTabelasSeNaoExistem();
+        carregarFontes();
         stage.setTitle("Artiva");
         try {
             FXMLLoader loader;
