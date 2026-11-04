@@ -1,23 +1,22 @@
+@font-face {/*definição da fonte*/
+    font-family: "Open Sans";
+    src: url("fonts/OpenSans-VariableFont_wdth,wght.ttf");
+}
 .titulo {
-    -fx-font-family: "Viaoda Libre";
+    -fx-font-family: "fonts/ViaodaLibre-Regular.ttf";
     -fx-font-size: 65px;
 }
 .subtitulo {
-    -fx-font-family: "Cormorant Garamond";
+    -fx-font-family: "fonts/CormorantGaramond-VariableFont_wght.ttf";
     -fx-font-size: 48px;
 }
 .subtitulo2 {
-    -fx-font-family: "Cormorant Garamond";
+    -fx-font-family: "fonts/CormorantGaramond-VariableFont_wght.ttf";
     -fx-font-size: 38px;
 }
 .corpo-texto {/*classe css para corpo do texto*/
-    -fx-font-family: "Open Sans";
+    -fx-font-family: "fonts/OpenSans-VariableFont_wdth,wght.ttf";
     -fx-font-size: 26px;
-}
-.corpo-texto-negrito{
-    -fx-font-family: "Open Sans";
-    -fx-font-size: 26px;
-    -fx-font-weight: 800;
 }
 .fundo-principal {
     -fx-background-color: #E2E4DD;
@@ -28,7 +27,7 @@
 .menu-botao {
     -fx-alignment: CENTER-LEFT;
     -fx-text-alignment: LEFT;
-    -fx-font-family: "Cormorant Garamond";
+    -fx-font-family: "fonts/CormorantGaramond-VariableFont_wght.ttf";
     -fx-background-color: transparent;
     -fx-text-fill: #BF7432;
     -fx-min-height: 45px;
@@ -53,4 +52,119 @@
     -fx-padding: 5px 0px 5px 5px;
     -fx-pref-width: 420px;
     -fx-max-width: 420px;
+}
+
+
+/* =================================
+   ANA FAZENDO MERDA
+================================= */
+
+.tela-estilos {
+    -fx-background-color: #E2E4DD;
+}
+
+
+.titulo-estilos {
+    -fx-font-family: "fonts/ViaodaLibre-Regular.ttf";
+    -fx-font-size: 55px;
+    -fx-text-fill: #292825;
+}
+
+.subtitulo-estilos {
+    -fx-font-family: "fonts/CormorantGaramond-VariableFont_wght.ttf";
+    -fx-font-size: 25px;
+    -fx-text-fill: #80502F;
+}
+
+.nivel-estilos {
+    -fx-font-family: "fonts/OpenSans-VariableFont_wdth,wght.ttf";
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #BF7432;
+    -fx-padding: 10px 0px;
+}
+
+
+.scroll-estilos {
+    -fx-background-color: transparent;
+    -fx-background: transparent;
+    -fx-border-color: transparent;
+}
+
+.scroll-estilos > .viewport {
+    -fx-background-color: transparent;
+}
+
+
+.container-estilos {
+    -fx-background-color: transparent;
+    -fx-padding: 15px;
+}
+
+
+.card-estilo {
+    -fx-background-color: #F2F3F1;
+    -fx-background-radius: 15px;
+    -fx-border-radius: 15px;
+    -fx-border-color: #D5D8CE;
+    -fx-border-width: 1px;
+
+    -fx-padding: 22px;
+
+    -fx-effect: dropshadow(
+            gaussian,
+            rgba(41, 40, 37, 0.12),
+            10,
+            0,
+            0,
+            4
+    );
+}
+
+
+.card-titulo {
+    -fx-font-family: "fonts/ViaodaLibre-Regular.ttf";
+    -fx-font-size: 27px;
+    -fx-text-fill: #80502F;
+    -fx-font-weight: bold;
+}
+
+
+.card-descricao {
+    -fx-font-family: "fonts/CormorantGaramond-VariableFont_wght.ttf";
+    -fx-font-size: 20px;
+    -fx-text-fill: #292825;
+    -fx-line-spacing: 2px;
+}
+
+
+.card-nivel {
+    -fx-font-family: "fonts/OpenSans-VariableFont_wdth,wght.ttf";
+    -fx-font-size: 13px;
+    -fx-text-fill: #BF7432;
+    -fx-font-weight: bold;
+}
+
+
+.card-materiais {
+    -fx-font-family: "fonts/OpenSans-VariableFont_wdth,wght.ttf";
+    -fx-font-size: 13px;
+    -fx-text-fill: #666B60;
+    -fx-wrap-text: true;
+}
+
+.card-estilo:hover {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #BF7432;
+
+    -fx-effect: dropshadow(
+            gaussian,
+            rgba(191, 116, 50, 0.25),
+            15,
+            0,
+            0,
+            5
+    );
+
+    -fx-translate-y: -4px;
 }
