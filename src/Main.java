@@ -5,6 +5,9 @@ import javafx.scene.Scene;
 import javafx.scene.text.Font;
 import javafx.stage.Stage;
 import dao.sessaoUsuario;
+import dao.AutorDAO;
+import model.Autor;
+import model.estiloArtistico;
 public class Main extends Application {
     private void carregarFontes(){
         Font.loadFont(getClass().getResourceAsStream("/fonts/ViaodaLibre-Regular.ttf"), 20);

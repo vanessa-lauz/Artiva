@@ -1,3 +1,5 @@
+package model;
+
 public class Material {
     public String nome;
     public String descricao;

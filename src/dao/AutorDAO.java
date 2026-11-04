@@ -1,5 +1,6 @@
 package dao;
 
+import model.estiloArtistico;
 import database.Conexao;
 import model.Autor;
 
@@ -24,7 +25,6 @@ public class AutorDAO {
              ResultSet resultado = stmt.executeQuery()) {
 
             while (resultado.next()) {
-
                 Autor autor = new Autor(
                     resultado.getInt("id_autor"),
                     resultado.getString("nome"),
@@ -32,10 +32,29 @@ public class AutorDAO {
                     resultado.getString("periodo"),
                     resultado.getString("nacionalidade")
                 );
+                String sqlEstilos = "SELECT e.id_estilo, e.nome, e.descricao, ae.principal "
+                        + "FROM autor_estilo ae "
+                        + "JOIN estilosArtisticos e ON ae.id_estilo = e.id_estilo "
+                        + "WHERE ae.id_autor = ?";
 
-                autores.add(autor);
+                try (PreparedStatement stmtEstilos = conexao.prepareStatement(sqlEstilos)) {
+                    stmtEstilos.setInt(1, autor.getIdAutor());
+                    try (ResultSet resultadoEstilos = stmtEstilos.executeQuery()) {
+                        while (resultadoEstilos.next()) {
+                            estiloArtistico estilo = new estiloArtistico(
+                                    resultadoEstilos.getInt("id_estilo"),
+                                    resultadoEstilos.getString("nome"),
+                                    resultadoEstilos.getString("descricao"));
+                            if (resultadoEstilos.getBoolean("principal")) {
+                                autor.setEstiloPrincipal(estilo);
+                            } else {
+                                autor.adicionarEstiloSecundario(estilo);
+                            }
+                        }
+                        autores.add(autor);
+                    }
+                }
             }
-
         } catch (SQLException e) {
             System.out.println("Erro ao buscar autores:");
             System.out.println(e.getMessage());

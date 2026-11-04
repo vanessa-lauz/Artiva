@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
+
+<AnchorPane prefHeight="1080.0" prefWidth="1920.0" style="-fx-background-color: #E2E4DD; -fx-font-size: 50;" styleClass="fundo-principal" stylesheets="@../resources/style.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.voltarController">
+   <children>
+      <fx:include source="menuLateral.fxml" />
+      <ImageView fitHeight="545.0" fitWidth="612.0" layoutX="494.0" layoutY="250.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../resources/images/monet2.png" />
+         </image>
+      </ImageView>
+      <Button contentDisplay="TOP" layoutX="467.0" layoutY="22.0" mnemonicParsing="false" onAction="#voltarTelaInicial" prefHeight="81.0" prefWidth="114.0" style="-fx-background-radius: 40; -fx-font-size: 38;" text="←" textFill="#d59c30">
+         <font>
+            <Font size="55.0" />
+         </font>
+      </Button>
+      <VBox layoutX="1140.0" layoutY="60.0" prefHeight="754.0" prefWidth="760.0">
+         <children>
+            <VBox prefHeight="130.0" prefWidth="700.0">
+               <children>
+                  <Text fill="#ca5617" nodeOrientation="LEFT_TO_RIGHT" strokeMiterLimit="0.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Claude Monet (1840-1926)" wrappingWidth="696.8034038543701">
+                     <font>
+                        <Font name="Viaoda Libre Regular" size="64.0" />
+                     </font>
+                     <VBox.margin>
+                        <Insets bottom="-10.0" left="-5.0" />
+                     </VBox.margin>
+                  </Text>
+                  <Label prefHeight="55.0" prefWidth="208.0" styleClass="subtitulo2" text="Paris, França" textFill="#1e1e1e">
+                     <font>
+                        <Font size="38.0" />
+                     </font>
+                     <VBox.margin>
+                        <Insets bottom="-0.0" />
+                     </VBox.margin>
+                  </Label>
+               </children>
+            </VBox>
+            <HBox prefHeight="145.0" prefWidth="700.0" spacing="50.0">
+               <children>
+                  <VBox prefHeight="145.0" prefWidth="413.0">
+                     <children>
+                        <VBox prefHeight="145.0" prefWidth="443.0">
+                           <children>
+                              <Label prefHeight="70.0" prefWidth="115.0" styleClass="subtitulo" text="Estilo" textFill="#1e1e1e">
+                                 <font>
+                                    <Font name="Candara" size="36.0" />
+                                 </font>
+                                 <VBox.margin>
+                                    <Insets />
+                                 </VBox.margin>
+                              </Label>
+                              <Label prefHeight="68.0" prefWidth="348.0" styleClass="subtitulo2" text="Impressionismo" textFill="#1e1e1e">
+                                 <font>
+                                    <Font name="Century Gothic" size="33.0" />
+                                 </font>
+                                 <padding>
+                                    <Insets top="-30.0" />
+                                 </padding>
+                              </Label>
+                           </children>
+                        </VBox>
+                     </children>
+                  </VBox>
+               </children>
+               <VBox.margin>
+                  <Insets top="12.0" />
+               </VBox.margin>
+            </HBox>
+            <VBox prefHeight="97.0" prefWidth="700.0">
+               <children>
+                  <Label prefHeight="53.0" prefWidth="242.0" styleClass="subtitulo" text="Sobre" textFill="#a74700">
+                     <font>
+                        <Font name="Candara" size="36.0" />
+                     </font>
+                     <VBox.margin>
+                        <Insets />
+                     </VBox.margin>
+                     <padding>
+                        <Insets top="5.0" />
+                     </padding>
+                  </Label>
+               </children>
+               <padding>
+                  <Insets top="-15.0" />
+               </padding>
+               <VBox.margin>
+                  <Insets top="3.0" />
+               </VBox.margin>
+            </VBox>
+            <Text strokeType="OUTSIDE" strokeWidth="0.0" styleClass="corpo-texto" text="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer consectetur finibus facilisis. Cras et lorem quis ex euismod consectetur. Integer rutrum at tellus id tempus. Vestibulum suscipit condimentum sem. Vivamus eget tortor massa. Duis dui justo, dictum at commodo at, dignissim imperdiet mi. Aenean in massa velit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Maecenas et dignissim risus, quis laoreet risus. Mauris condimentum mi id quam tempor viverra. Aenean rutrum volutpat velit, vestibulum volutpat lacus maximus et. Donec id ante lectus." textAlignment="JUSTIFY" wrappingWidth="733.3333740234375">
+               <font>
+                  <Font name="Century Gothic" size="26.0" />
+               </font>
+               <VBox.margin>
+                  <Insets bottom="5.0" right="5.0" top="-38.0" />
+               </VBox.margin>
+            </Text>
+         </children>
+      </VBox>
+      <Label layoutX="550.0" layoutY="768.0" styleClass="subtitulo" text="Suas obras" textFill="#ca5617">
+         <font>
+            <Font size="40.0" />
+         </font></Label>
+      <HBox layoutX="553.0" layoutY="860.0" prefHeight="199.0" prefWidth="1094.0">
+         <children>
+            <ImageView fitHeight="163.0" fitWidth="213.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../resources/images/monet3.jpeg" />
+               </image>
+            </ImageView>
+            <ImageView fitHeight="186.0" fitWidth="273.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../resources/images/monet1.png" />
+               </image>
+               <HBox.margin>
+                  <Insets left="200.0" />
+               </HBox.margin>
+            </ImageView>
+            <ImageView fitHeight="165.0" fitWidth="211.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../resources/images/monet4.jpeg" />
+               </image>
+               <HBox.margin>
+                  <Insets left="200.0" />
+               </HBox.margin>
+            </ImageView>
+         </children>
+      </HBox>
+      <Label layoutX="582.0" layoutY="1015.0" text="O passeio" textFill="#ca5617">
+         <font>
+            <Font size="30.0" />
+         </font>
+      </Label>
+      <Label layoutX="950.0" layoutY="1025.0" text="Impressão, nascer do sol" textFill="#ca5617">
+         <font>
+            <Font size="30.0" />
+         </font>
+      </Label>
+      <Label layoutX="1500.0" layoutY="1033.0" text="Jardim" textFill="#ca5617">
+         <font>
+            <Font size="30.0" />
+         </font>
+      </Label>
+   </children>
+</AnchorPane>

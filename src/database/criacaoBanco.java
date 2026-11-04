@@ -21,6 +21,7 @@ public class criacaoBanco {
         inserirMateriaisSeVazia();
         criarTabelaAutores();
         inserirAutoresSeVazia();
+        criarTabelaObras();
     }
 
     private static void criarDatabaseSeNaoExistir() {
@@ -113,6 +114,26 @@ public class criacaoBanco {
                     stmtInserir.setString(1, "Surrealismo");
                     stmtInserir.setString(2, "Estilo focado em explorar o inconsciente e criar mundos imaginários.");
                     stmtInserir.setString(3, "AVANÇADO");
+                    stmtInserir.addBatch();
+
+                    stmtInserir.setString(1, "Pop Art");
+                    stmtInserir.setString(2, "Movimento artístico que utiliza cores vibrantes e elementos da cultura popular.");
+                    stmtInserir.setString(3, "INICIANTE");
+                    stmtInserir.addBatch();
+
+                    stmtInserir.setString(1, "Arte Naïf");
+                    stmtInserir.setString(2, "Arte caracterizada pela espontaneidade, simplicidade e representação intuitiva.");
+                    stmtInserir.setString(3, "INTERMEDIARIO");
+                    stmtInserir.addBatch();
+
+                    stmtInserir.setString(1, "Arte Metafísica");
+                    stmtInserir.setString(2, "Estilo que explora cenários misteriosos, perspectivas incomuns e atmosferas enigmáticas.");
+                    stmtInserir.setString(3, "INTERMEDIARIO");
+                    stmtInserir.addBatch();
+
+                    stmtInserir.setString(1, "Romantismo");
+                    stmtInserir.setString(2, "Movimento que valoriza emoções, sentimentos, natureza e dramaticidade.");
+                    stmtInserir.setString(3, "AVANCADO");
                     stmtInserir.addBatch();
 
                     stmtInserir.executeBatch();
@@ -271,6 +292,61 @@ public class criacaoBanco {
 
         } catch (SQLException e) {
             System.out.println("Erro ao inserir autores:");
+            System.out.println(e.getMessage());
+        }
+    }
+
+    private static void criarTabelaObras() {
+        String sqlObras = "CREATE TABLE IF NOT EXISTS obras ("
+                + "id_obra INTEGER PRIMARY KEY AUTOINCREMENT, "
+                + "nome TEXT NOT NULL, "
+                + "descricao TEXT, "
+                + "autor TEXT, "
+                + "caminho_imagem TEXT"
+                + ")";
+        try (Connection conexao = Conexao.conectar();
+             Statement stmt = conexao.createStatement()) {
+            stmt.execute(sqlObras);
+            System.out.println("Tabela obras criada/verificada!");
+        } catch (SQLException e) {
+            System.out.println("Erro ao criar tabela obras:");
+            System.out.println(e.getMessage());
+        }
+    }
+    private static void inserirObrasSeVazia() {
+        String sqlVerificar = "SELECT COUNT(*) as total FROM obras";
+        String sqlInserir = "INSERT INTO obras (nome, descricao, autor, caminho_imagem) "
+                + "VALUES (?, ?, ?, ?)";
+        try (Connection conexao = Conexao.conectar();
+             Statement stmt = conexao.createStatement()) {
+            var resultado = stmt.executeQuery(sqlVerificar);
+            resultado.next();
+            if (resultado.getInt("total") == 0) {
+                try (var stmtInserir = conexao.prepareStatement(sqlInserir)) {
+                    stmtInserir.setString(1, "Impressão, Nascer do Sol");
+                    stmtInserir.setString(2, "Pintura que retrata o porto de Le Havre ao amanhecer, com pinceladas soltas e atmosfera luminosa.");
+                    stmtInserir.setString(3, "Claude Monet");
+                    stmtInserir.setString(4, "/images/monet1.jpg");
+                    stmtInserir.addBatch();
+
+                    stmtInserir.setString(1, "A Noite Estrelada");
+                    stmtInserir.setString(2, "Paisagem noturna marcada por um céu expressivo, estrelas brilhantes e movimentos circulares.");
+                    stmtInserir.setString(3, "Vincent van Gogh");
+                    stmtInserir.setString(4, "/images/vangogh1.jpg");
+                    stmtInserir.addBatch();
+
+                    stmtInserir.setString(1, "O Grito");
+                    stmtInserir.setString(2, "Obra expressionista que representa uma figura em desespero diante de uma paisagem intensa.");
+                    stmtInserir.setString(3, "Edvard Munch");
+                    stmtInserir.setString(4, "/images/munch1.jpg");
+                    stmtInserir.addBatch();
+
+                    stmtInserir.executeBatch();
+                    System.out.println("Obras inseridas com sucesso!");
+                }
+            }
+        } catch (SQLException e) {
+            System.out.println("Erro ao inserir obras:");
             System.out.println(e.getMessage());
         }
     }
