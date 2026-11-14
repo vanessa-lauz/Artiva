@@ -9,6 +9,7 @@ import javafx.scene.input.MouseEvent;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.text.Font;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
 import dao.AutorDAO;
@@ -33,7 +34,9 @@ public class obraController {
     // quem abre a tela chama isso, passando a obra que veio do banco
     public void setObra(Obra obra) {
         this.obraAtual = obra;
-        textoNome.setText(obra.getNome() + " - " + obra.getAno());
+        String titulo = obra.getNome() + " - " + obra.getAno();
+        textoNome.setText(titulo);
+        ajustarTamanhoTitulo(titulo); // título longo: diminui a fonte para caber em UMA linha
         labelAutor.setText(obra.getNomeAutor());
         labelTecnica.setText(obra.getTecnica());
         labelEstilo.setText(obra.getEstilo());
@@ -80,5 +83,22 @@ public class obraController {
         } catch (Exception e) {
             e.printStackTrace();
         }
+    }
+
+    // Mede o título e vai diminuindo a fonte até ele caber na largura da coluna.
+    // Assim todas as obras ocupam a mesma altura e o resto da tela não se desloca.
+    private void ajustarTamanhoTitulo(String titulo) {
+        String familia = textoNome.getFont().getFamily();
+        double tamanho = 64;          // tamanho original do FXML
+        double larguraMaxima = 663;   // mesma largura do texto da descrição (wrappingWidth do FXML)
+        Text medidor = new Text(titulo);
+        while (tamanho > 36) {
+            medidor.setFont(Font.font(familia, tamanho));
+            if (medidor.getLayoutBounds().getWidth() <= larguraMaxima) {
+                break;
+            }
+            tamanho -= 2;
+        }
+        textoNome.setFont(Font.font(familia, tamanho));
     }
 }

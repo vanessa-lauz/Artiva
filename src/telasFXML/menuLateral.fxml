@@ -11,6 +11,15 @@
 
 <AnchorPane fx:id="menuLateral" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="1090.0" prefWidth="444.0" styleClass="menuLateral-container" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.menuLateralController">
    <children>
+      <Button fx:id="btnDesligar" layoutX="341.0" layoutY="983.0" mnemonicParsing="false" onAction="#btnDesligar" style="-fx-background-color: transparent;">
+         <graphic>
+            <ImageView fitHeight="63.0" fitWidth="72.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../resources/images/desligarBotao.png" />
+               </image>
+            </ImageView>
+         </graphic>
+      </Button>
       <Button id="btnConfiguracoes" fx:id="btnConfiguracoes" layoutX="21.0" layoutY="1002.0" mnemonicParsing="false" onAction="#btnConfiguracoes" style="-fx-background-color: transparent;" styleClass="menu-botao" text="Configurações" textFill="#bf7432">
          <font>
             <Font name="Bodoni Bd BT Bold" size="27.0" />
@@ -69,7 +78,7 @@
          </children>
       </VBox>
       <Pane layoutX="440.0" layoutY="-6.0" prefHeight="1096.0" prefWidth="10.0" style="-fx-background-color: D59C30;" />
-      <ImageView fitHeight="177.0" fitWidth="321.0" layoutX="55.0" layoutY="46.0" pickOnBounds="true" preserveRatio="true">
+      <ImageView fitHeight="177.0" fitWidth="321.0" layoutX="50.0" layoutY="46.0" pickOnBounds="true" preserveRatio="true">
          <image>
             <Image url="@../resources/images/Artiva_logo2.png" />
          </image>

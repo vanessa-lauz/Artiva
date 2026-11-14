@@ -10,14 +10,16 @@ public class Autor {
     private String biografia;
     private String periodo;
     private String nacionalidade;
+    private String imagem;
 
-    public Autor(int idAutor, String nome, String biografia, String periodo, String nacionalidade) {
+    public Autor(int idAutor, String nome, String biografia, String periodo, String nacionalidade, String imagem) {
         this.idAutor = idAutor;
         this.nome = nome;
         this.estiloSecundarios = new ArrayList<>();
         this.biografia = biografia;
         this.periodo = periodo;
         this.nacionalidade = nacionalidade;
+        this.imagem = imagem;
     }
 
     public int getIdAutor() {
@@ -77,5 +79,11 @@ public class Autor {
 
     public void setNacionalidade(String nacionalidade) {
         this.nacionalidade = nacionalidade;
+    }
+    public String getImagem() {
+        return imagem;
+    }
+    public void setImagem(String imagem) {
+        this.imagem = imagem;
     }
 }

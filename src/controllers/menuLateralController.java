@@ -152,4 +152,8 @@ public class menuLateralController {
         e.printStackTrace();
     }
 }
+@FXML
+    private void btnDesligar(ActionEvent event){
+        System.exit(0);
+}
 }

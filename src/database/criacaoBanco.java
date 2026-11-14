@@ -329,7 +329,8 @@ public class criacaoBanco {
                 "nome VARCHAR(100) NOT NULL," +
                 "biografia TEXT NOT NULL," +
                 "periodo VARCHAR(100) NOT NULL," +
-                "nacionalidade VARCHAR(50) NOT NULL" +
+                "nacionalidade VARCHAR(50) NOT NULL," +
+                "imagem VARCHAR(100) NOT NULL" +
                 ")";
 
         try (Connection conexao = Conexao.conectar();
@@ -346,7 +347,7 @@ public class criacaoBanco {
 
     private static void inserirAutoresSeVazia() {
         String sqlVerificar = "SELECT COUNT(*) as total FROM autores";
-        String sqlInserir = "INSERT INTO autores (nome, biografia, periodo, nacionalidade) VALUES (?, ?, ?, ?)";
+        String sqlInserir = "INSERT INTO autores (nome, biografia, periodo, nacionalidade, imagem) VALUES (?, ?, ?, ?, ?)";
 
         try (Connection conexao = Conexao.conectar();
              Statement stmt = conexao.createStatement()) {
@@ -361,30 +362,36 @@ public class criacaoBanco {
                     stmtInserir.setString(2, "Pintor impressionista francês, conhecido pelas séries de nenúfares e jardins.");
                     stmtInserir.setString(3, "1840-1926");
                     stmtInserir.setString(4, "França");
+                    stmtInserir.setString(5, "monet2.png");
                     stmtInserir.addBatch();
 
                     stmtInserir.setString(1, "Vincent van Gogh");
                     stmtInserir.setString(2, "Pintor holandês pós-impressionista com estilo expressivo e cores vibrantes.");
                     stmtInserir.setString(3, "1853-1890");
                     stmtInserir.setString(4, "Holanda");
+                    stmtInserir.setString(5, "vangogh2.png");
                     stmtInserir.addBatch();
 
                     stmtInserir.setString(1, "Pablo Picasso");
                     stmtInserir.setString(2, "Pintor espanhol, co-fundador do cubismo, revolucionou a arte moderna.");
                     stmtInserir.setString(3, "1881-1973");
                     stmtInserir.setString(4, "Espanha");
+                    stmtInserir.setString(5, "picasso1.png");
+
                     stmtInserir.addBatch();
 
                     stmtInserir.setString(1, "Edvard Munch");
                     stmtInserir.setString(2, "Pintor norueguês expressionista, autor do famoso 'O Grito'.");
                     stmtInserir.setString(3, "1863-1944");
                     stmtInserir.setString(4, "Noruega");
+                    stmtInserir.setString(5, "munch2.png");
                     stmtInserir.addBatch();
 
                     stmtInserir.setString(1, "Frida Kahlo");
                     stmtInserir.setString(2, "Pintora mexicana conhecida por seus autorretratos e obras surrealistas.");
                     stmtInserir.setString(3, "1907-1954");
                     stmtInserir.setString(4, "México");
+                    stmtInserir.setString(5, "frida1.png");
                     stmtInserir.addBatch();
 
                     stmtInserir.executeBatch();

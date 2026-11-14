@@ -1,5 +1,6 @@
 package controllers;
 
+import dao.AutorDAO;
 import javafx.fxml.FXML;//conecta controller ao fxml. permite que o FXMLLoader coisas q podem ser acessados pelo arquivo FXML.
 import javafx.fxml.FXMLLoader;//carrega um arquivo .fxml.
 import javafx.scene.Node;//classe base dos elementos de javafx(imageview, label, button)
@@ -9,6 +10,7 @@ import javafx.stage.Stage;//conteúdo dentro da tela/janela
 import javafx.event.ActionEvent;//evento q aconteceu=botão clicado
 
 import dao.ObraDAO;
+import model.Autor;
 import model.Obra;
 
 import java.io.IOException;
@@ -64,15 +66,27 @@ public class inicialController {
     private void abrirDestaque3(ActionEvent event) {
         abrirObra(event, 3); // id 3 no banco: O Grito
     }
-    @FXML
-    private void abrirDestaque4(ActionEvent event) {
-        Stage stage=(Stage)((Node)event.getSource()).getScene().getWindow();
+    // UM metodo só abre a tela de qualquer autor: recebe o evento e o id do autor
+    private void abrirAutor(ActionEvent event, int idAutor) {
+        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/telasFXML/destaque4.fxml"));
+            Autor autor = new AutorDAO().buscarPorId(idAutor); // busca o autor NO BANCO
+            if (autor == null) {
+                System.out.println("Autor " + idAutor + " não encontrado no banco.");
+                return;
+            }
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/telasFXML/telaAutor.fxml"));
             Scene scene = new Scene(loader.load());
+            autorController controller = loader.getController();
+            controller.setAutor(autor); // entrega o autor para ele preencher a tela
             stage.setScene(scene);
         } catch (Exception e) {
             e.printStackTrace();
         }
+    }
+    // mesmo nome de antes, então o telaInicial.fxml não precisa mudar
+    @FXML
+    private void abrirDestaque4(ActionEvent event) {
+        abrirAutor(event, 1); // id 1 no banco: Claude Monet
     }
 }

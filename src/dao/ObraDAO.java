@@ -63,4 +63,21 @@ public class ObraDAO {
         }
         return obras;
     }
+    public List<Obra> listarPorAutor(int idAutor) {
+        List<Obra> obras = new ArrayList<>();
+        String sql = sqlPegaDados + "WHERE o.id_autor=?";
+        try (Connection conexao = Conexao.conectar();
+             PreparedStatement stmt = conexao.prepareStatement(sql)) {
+            stmt.setInt(1, idAutor);
+            try (ResultSet resultado = stmt.executeQuery()) {
+                while (resultado.next()) {
+                    obras.add(pegaObra(resultado));
+                }
+            }
+        } catch (SQLException e) {
+            System.out.println("Erro ao buscar obras do autor:");
+            System.out.println(e.getMessage());
+        }
+        return obras;
+    }
 }
