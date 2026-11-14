@@ -369,14 +369,14 @@ public class criacaoBanco {
                     stmtInserir.setString(2, "Pintor holandês pós-impressionista com estilo expressivo e cores vibrantes.");
                     stmtInserir.setString(3, "1853-1890");
                     stmtInserir.setString(4, "Holanda");
-                    stmtInserir.setString(5, "vangogh2.png");
+                    stmtInserir.setString(5, "vangogh2.jpg");
                     stmtInserir.addBatch();
 
                     stmtInserir.setString(1, "Pablo Picasso");
                     stmtInserir.setString(2, "Pintor espanhol, co-fundador do cubismo, revolucionou a arte moderna.");
                     stmtInserir.setString(3, "1881-1973");
                     stmtInserir.setString(4, "Espanha");
-                    stmtInserir.setString(5, "picasso1.png");
+                    stmtInserir.setString(5, "picasso1.jpg");
 
                     stmtInserir.addBatch();
 
@@ -384,14 +384,14 @@ public class criacaoBanco {
                     stmtInserir.setString(2, "Pintor norueguês expressionista, autor do famoso 'O Grito'.");
                     stmtInserir.setString(3, "1863-1944");
                     stmtInserir.setString(4, "Noruega");
-                    stmtInserir.setString(5, "munch2.png");
+                    stmtInserir.setString(5, "munch2.jpg");
                     stmtInserir.addBatch();
 
                     stmtInserir.setString(1, "Frida Kahlo");
                     stmtInserir.setString(2, "Pintora mexicana conhecida por seus autorretratos e obras surrealistas.");
                     stmtInserir.setString(3, "1907-1954");
                     stmtInserir.setString(4, "México");
-                    stmtInserir.setString(5, "frida1.png");
+                    stmtInserir.setString(5, "frida1.jpg");
                     stmtInserir.addBatch();
 
                     stmtInserir.executeBatch();
