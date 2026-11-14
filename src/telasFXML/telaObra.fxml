@@ -3,7 +3,6 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
-<?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.HBox?>
@@ -11,24 +10,20 @@
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
-<AnchorPane prefHeight="1080.0" prefWidth="1920.0" style="-fx-background-color: #E2E4DD; -fx-font-size: 50;" styleClass="fundo-principal" stylesheets="@../resources/style.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.voltarController">
+<AnchorPane prefHeight="1080.0" prefWidth="1920.0" style="-fx-background-color: #E2E4DD; -fx-font-size: 50;" styleClass="fundo-principal" stylesheets="@../resources/style.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.obraController">
    <children>
       <fx:include source="menuLateral.fxml" />
-      <ImageView fitHeight="695.0" fitWidth="688.0" layoutX="472.0" layoutY="301.0" pickOnBounds="true" preserveRatio="true">
-         <image>
-            <Image url="@../resources/images/vangogh1.png" />
-         </image>
-      </ImageView>
+      <ImageView fx:id="imagemObra" fitHeight="545.0" fitWidth="612.0" layoutX="494.0" layoutY="250.0" pickOnBounds="true" preserveRatio="true" />
       <Button contentDisplay="TOP" layoutX="467.0" layoutY="22.0" mnemonicParsing="false" onAction="#voltarTelaInicial" prefHeight="81.0" prefWidth="114.0" style="-fx-background-radius: 40; -fx-font-size: 38;" text="←" textFill="#d59c30">
          <font>
             <Font size="55.0" />
          </font>
       </Button>
-      <VBox layoutX="1206.0" layoutY="14.0" prefHeight="870.0" prefWidth="700.0">
+      <VBox layoutX="1216.0" layoutY="70.0" prefHeight="870.0" prefWidth="700.0">
          <children>
             <VBox prefHeight="130.0" prefWidth="700.0">
                <children>
-                  <Text fill="#ca5617" strokeType="OUTSIDE" strokeWidth="0.0" text="Noite estrelada - 1889" wrappingWidth="545.4700298309326">
+                  <Text fx:id="textoNome" fill="#ca5617" strokeType="OUTSIDE" strokeWidth="0.0" text="obra" wrappingWidth="699.4700298309326">
                      <font>
                         <Font name="Viaoda Libre Regular" size="64.0" />
                      </font>
@@ -36,7 +31,7 @@
                         <Insets bottom="-10.0" />
                      </VBox.margin>
                   </Text>
-                  <Label prefHeight="70.0" prefWidth="387.0" styleClass="subtitulo" text="Vincent Van Gogh" textFill="#1e1e1e">
+                  <Label fx:id="labelAutor" onMouseClicked="#abrirAutor" prefHeight="70.0" prefWidth="387.0" styleClass="subtitulo" text="artista" textFill="#1e1e1e">
                      <font>
                         <Font size="38.0" />
                      </font>
@@ -46,7 +41,7 @@
                   </Label>
                </children>
             </VBox>
-            <HBox prefHeight="145.0" prefWidth="700.0" spacing="50.0">
+            <HBox layoutY="60.0" prefHeight="145.0" prefWidth="700.0" spacing="50.0">
                <children>
                   <VBox prefHeight="145.0" prefWidth="413.0">
                      <children>
@@ -58,7 +53,7 @@
                               <Insets />
                            </VBox.margin>
                         </Label>
-                        <Label prefHeight="60.0" prefWidth="266.0" styleClass="subtitulo2" text="Óleo sobre tela" textFill="#1e1e1e">
+                        <Label fx:id="labelTecnica" prefHeight="60.0" prefWidth="266.0" styleClass="subtitulo2" text="nome" textFill="#1e1e1e">
                            <font>
                               <Font name="Century Gothic" size="33.0" />
                            </font>
@@ -75,7 +70,7 @@
                               <Insets />
                            </VBox.margin>
                         </Label>
-                        <Label prefHeight="68.0" prefWidth="348.0" styleClass="subtitulo2" text="Pós-Impressionismo" textFill="#1e1e1e">
+                        <Label fx:id="labelEstilo" prefHeight="68.0" prefWidth="348.0" styleClass="subtitulo2" text="nome" textFill="#1e1e1e">
                            <font>
                               <Font name="Century Gothic" size="33.0" />
                            </font>
@@ -100,7 +95,7 @@
                         <Insets />
                      </VBox.margin>
                   </Label>
-                  <Label prefHeight="44.0" prefWidth="420.0" styleClass="subtitulo2" text="Nível: Intermediário ◆◆" textFill="#8c2f13">
+                  <Label fx:id="labelDificuldade" prefHeight="44.0" prefWidth="420.0" styleClass="subtitulo2" text="Nível: Intermediário ◆◆" textFill="#8c2f13">
                      <font>
                         <Font name="Century Gothic" size="24.0" />
                      </font>
@@ -116,7 +111,7 @@
                   <Insets top="3.0" />
                </VBox.margin>
             </VBox>
-            <Text strokeType="OUTSIDE" strokeWidth="0.0" styleClass="corpo-texto" text="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer consectetur finibus facilisis. Cras et lorem quis ex euismod consectetur. Integer rutrum at tellus id tempus. Vestibulum suscipit condimentum sem. Vivamus eget tortor massa. Duis dui justo, dictum at commodo at, dignissim imperdiet mi. Aenean in massa velit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Maecenas et dignissim risus, quis laoreet risus. Mauris condimentum mi id quam tempor viverra. Aenean rutrum volutpat velit, vestibulum volutpat lacus maximus et. Donec id ante lectus." textAlignment="JUSTIFY" wrappingWidth="663.3333740234375">
+            <Text fx:id="textoDescricao" strokeType="OUTSIDE" strokeWidth="0.0" styleClass="corpo-texto" text="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer consectetur finibus facilisis. Cras et lorem quis ex euismod consectetur. Integer rutrum at tellus id tempus. Vestibulum suscipit condimentum sem. Vivamus eget tortor massa. Duis dui justo, dictum at commodo at, dignissim imperdiet mi. Aenean in massa velit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Maecenas et dignissim risus, quis laoreet risus. Mauris condimentum mi id quam tempor viverra. Aenean rutrum volutpat velit, vestibulum volutpat lacus maximus et. Donec id ante lectus." textAlignment="JUSTIFY" wrappingWidth="663.3333740234375">
                <font>
                   <Font name="Century Gothic" size="26.0" />
                </font>

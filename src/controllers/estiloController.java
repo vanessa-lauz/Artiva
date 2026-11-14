@@ -1,6 +1,6 @@
 package controllers;
 
-import dao.EstiloArtisticoDAO;
+import dao.EstilosDAO;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -11,7 +11,6 @@ import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
-import java.lang.reflect.Constructor;
 import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.List;
@@ -54,12 +53,12 @@ public class estiloController {
     }
     private void criarEstilos() throws Exception {
         listaEstilos = new ArrayList<>();
-        EstiloArtisticoDAO dao = new EstiloArtisticoDAO();// Busca os estilos cadastrados no banco
+        EstilosDAO dao = new EstilosDAO();// Busca os estilos cadastrados no banco
         listaEstilos.addAll(dao.listarTodos());
         // Classes utilizadas para criar e associar materiais
         Class<?> classeMaterial = Class.forName("model.Material");
         Class<?> classeTipoMaterial = Class.forName("model.tipoMaterial");
-        Class<?> classeEstilo = Class.forName("model.estiloArtistico");
+        Class<?> classeEstilo = Class.forName("model.Estilos");
         java.lang.reflect.Constructor<?> construtorMaterial =
                 classeMaterial.getConstructor(
                         String.class, String.class, classeTipoMaterial

@@ -5,8 +5,8 @@ import java.util.ArrayList;
 public class Autor {
     private int idAutor;
     private String nome;
-    private estiloArtistico estiloPrincipal;
-    private List<estiloArtistico> estiloSecundarios;
+    private Estilos estiloPrincipal;
+    private List<Estilos> estiloSecundarios;
     private String biografia;
     private String periodo;
     private String nacionalidade;
@@ -36,22 +36,22 @@ public class Autor {
         this.nome = nome;
     }
 
-    public void setEstiloPrincipal(estiloArtistico estiloPrincipal) {
+    public void setEstiloPrincipal(Estilos estiloPrincipal) {
         this.estiloPrincipal = estiloPrincipal;
     }
 
-    public void adicionarEstiloSecundario(estiloArtistico estilo) {
+    public void adicionarEstiloSecundario(Estilos estilo) {
         this.estiloSecundarios.add(estilo);
     }
 
-    public estiloArtistico getEstiloPrincipal() {
+    public Estilos getEstiloPrincipal() {
         return estiloPrincipal;
     }
 
-    public void setEstiloSecundarios(List<estiloArtistico> estiloSecundarios) {
+    public void setEstiloSecundarios(List<Estilos> estiloSecundarios) {
         this.estiloSecundarios = estiloSecundarios;
     }
-    public List<estiloArtistico> getEstiloSecundarios() {
+    public List<Estilos> getEstiloSecundarios() {
         return estiloSecundarios;
     }
 

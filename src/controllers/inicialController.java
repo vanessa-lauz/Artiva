@@ -8,6 +8,9 @@ import javafx.scene.Scene;//scene é a tela/janela mostrada
 import javafx.stage.Stage;//conteúdo dentro da tela/janela
 import javafx.event.ActionEvent;//evento q aconteceu=botão clicado
 
+import dao.ObraDAO;
+import model.Obra;
+
 import java.io.IOException;
 
 public class inicialController {
@@ -30,39 +33,36 @@ public class inicialController {
             e.printStackTrace();
         }
     }
-    //=======TO DO:   EDITAR CONTROLLER DEPOIS PARA FAZER OVERLOADING========
-    @FXML
-    private void abrirDestaque1(ActionEvent event) {//getSource=pega o objeto q causou o evento(pintura destaque/botao)
-        Stage stage=(Stage)((Node)event.getSource()).getScene().getWindow();//pega Scene onde ta o botao e janela
-        try {//tenta fazer a troca de tela/carregar nova tela .fxml
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/telasFXML/destaque1.fxml"));
-            Scene scene=new Scene(loader.load());//carrega o destaque1.fxml e cria uma scene com ele
-            stage.setScene(scene);//troca pra tela nova. stage é a tela antiga
-        } catch (Exception e) {//pega erro de exceção
+    // UM metodo só abre a tela de qualquer obra: recebe o evento e o id da obra
+    private void abrirObra(ActionEvent event, int idObra) {
+        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/telasFXML/telaObra.fxml"));
+            Scene scene = new Scene(loader.load());
+            obraController controller = loader.getController(); // pega o controller da tela carregada
+            Obra obra = new ObraDAO().buscarObraID(idObra);       // busca a obra NO BANCO
+            if (obra == null) {
+                System.out.println("Obra " + idObra + " não encontrada no banco.");
+                return;
+            }
+            controller.setObra(obra); // entrega a obra para ele preencher a tela
+            stage.setScene(scene);
+        } catch (Exception e) {
             e.printStackTrace();
         }
+    }
+    // Os 3 métodos abaixo continuam com o MESMO nome, então o telaInicial.fxml não precisa mudar
+    @FXML
+    private void abrirDestaque1(ActionEvent event) {
+        abrirObra(event, 1); // id 1 no banco: Impressão, Nascer do Sol
     }
     @FXML
     private void abrirDestaque2(ActionEvent event) {
-        Stage stage=(Stage)((Node)event.getSource()).getScene().getWindow();
-        try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/telasFXML/destaque2.fxml"));
-            Scene scene = new Scene(loader.load());
-            stage.setScene(scene);
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
+        abrirObra(event, 2); // id 2 no banco: A Noite Estrelada
     }
     @FXML
     private void abrirDestaque3(ActionEvent event) {
-        Stage stage=(Stage)((Node)event.getSource()).getScene().getWindow();
-        try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/telasFXML/destaque3.fxml"));
-            Scene scene = new Scene(loader.load());
-            stage.setScene(scene);
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
+        abrirObra(event, 3); // id 3 no banco: O Grito
     }
     @FXML
     private void abrirDestaque4(ActionEvent event) {

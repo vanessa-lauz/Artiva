@@ -7,7 +7,7 @@ import javafx.scene.image.ImageView;
 import javafx.scene.text.Text;
 import javafx.scene.image.Image;
 
-public class cardObraController {
+public class telaObraController {
     @FXML
     private Label labelTitulo;
     @FXML

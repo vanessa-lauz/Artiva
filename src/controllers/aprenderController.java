@@ -13,7 +13,7 @@ public class aprenderController {
         Stage stage=(Stage)((Node)event.getSource()).getScene().getWindow();//pega Scene onde ta o botao e janela
         try {//tenta fazer a troca de tela/carregar nova tela .fxml
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/telasFXML/telaInicial.fxml"));
-            Scene scene=new Scene(loader.load());//carrega o destaque1.fxml e cria uma scene com ele
+            Scene scene=new Scene(loader.load());//carrega a tela.fxml e cria uma scene com ele
             stage.setScene(scene);//troca pra tela nova. stage é a tela antiga
         } catch (Exception e) {//pega erro de exceção
             e.printStackTrace();

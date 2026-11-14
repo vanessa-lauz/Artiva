@@ -2,13 +2,13 @@ package model;
 
 import java.util.List;
 import java.util.ArrayList;
-public class estiloArtistico {
+public class Estilos {
     private int idEstilo;
     private String nome;
     private String descricao;
     private String nivelDificuldade;
     private List<Material>materiais;//variável materiais vai ser uma lista da classe model.Material
-    public estiloArtistico(int idEstilo, String nomeEstilo, String descricaoEstilo){//constructor
+    public Estilos(int idEstilo, String nomeEstilo, String descricaoEstilo){//constructor
         this.idEstilo = idEstilo;
         this.nome= nomeEstilo;
         this.descricao= descricaoEstilo;

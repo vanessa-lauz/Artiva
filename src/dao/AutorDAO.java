@@ -1,6 +1,6 @@
 package dao;
 
-import model.estiloArtistico;
+import model.Estilos;
 import database.Conexao;
 import model.Autor;
 
@@ -18,7 +18,7 @@ public class AutorDAO {
         List<Autor> autores = new ArrayList<>();
 
         String sql = "SELECT id_autor, nome, biografia, periodo, nacionalidade "
-                   + "FROM autores";
+                + "FROM autores";
 
         try (Connection conexao = Conexao.conectar();
              PreparedStatement stmt = conexao.prepareStatement(sql);
@@ -26,22 +26,22 @@ public class AutorDAO {
 
             while (resultado.next()) {
                 Autor autor = new Autor(
-                    resultado.getInt("id_autor"),
-                    resultado.getString("nome"),
-                    resultado.getString("biografia"),
-                    resultado.getString("periodo"),
-                    resultado.getString("nacionalidade")
+                        resultado.getInt("id_autor"),
+                        resultado.getString("nome"),
+                        resultado.getString("biografia"),
+                        resultado.getString("periodo"),
+                        resultado.getString("nacionalidade")
                 );
                 String sqlEstilos = "SELECT e.id_estilo, e.nome, e.descricao, ae.principal "
                         + "FROM autor_estilo ae "
-                        + "JOIN estilosArtisticos e ON ae.id_estilo = e.id_estilo "
+                        + "JOIN estilos e ON ae.id_estilo = e.id_estilo "
                         + "WHERE ae.id_autor = ?";
 
                 try (PreparedStatement stmtEstilos = conexao.prepareStatement(sqlEstilos)) {
                     stmtEstilos.setInt(1, autor.getIdAutor());
                     try (ResultSet resultadoEstilos = stmtEstilos.executeQuery()) {
                         while (resultadoEstilos.next()) {
-                            estiloArtistico estilo = new estiloArtistico(
+                            Estilos estilo = new Estilos(
                                     resultadoEstilos.getInt("id_estilo"),
                                     resultadoEstilos.getString("nome"),
                                     resultadoEstilos.getString("descricao"));
@@ -59,7 +59,30 @@ public class AutorDAO {
             System.out.println("Erro ao buscar autores:");
             System.out.println(e.getMessage());
         }
-
         return autores;
+    }
+
+    public Autor buscarPorId(int idAutor) {
+        String sql = "SELECT id_autor, nome, biografia, periodo, nacionalidade "
+                + "FROM autores WHERE id_autor = ?";
+        try (Connection conexao = Conexao.conectar();
+             PreparedStatement stmt = conexao.prepareStatement(sql)) {
+            stmt.setInt(1, idAutor);
+            try (ResultSet r = stmt.executeQuery()) {
+                if (r.next()) {
+                    return new Autor(
+                            r.getInt("id_autor"),
+                            r.getString("nome"),
+                            r.getString("biografia"),
+                            r.getString("periodo"),
+                            r.getString("nacionalidade")
+                    );
+                }
+            }
+        } catch (SQLException e) {
+            System.out.println("Erro ao buscar autor:");
+            System.out.println(e.getMessage());
+        }
+        return null;
     }
 }
