@@ -1,49 +1,50 @@
 package controllers;
 
-import dao.EstilosDAO;
+import dao.EstiloDAO;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.geometry.Pos;
+import javafx.scene.Cursor;
 import javafx.scene.Node;
 import javafx.scene.Scene;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
+import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.StackPane;
 import javafx.scene.layout.FlowPane;
-import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
+import model.Estilo;
 
+import java.io.InputStream;
 import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.List;
 
 public class estiloController {
-    @FXML
-    private void voltarTelaInicial(ActionEvent event) {//getSource=pega o objeto q causou o evento(pintura destaque/botao)
-        Stage stage=(Stage)((Node)event.getSource()).getScene().getWindow();//pega Scene onde ta o botao e janela
-        try {//tenta fazer a troca de tela/carregar nova tela .fxml
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/telasFXML/telaInicial.fxml"));
-            Scene scene=new Scene(loader.load());//carrega o destaque1.fxml e cria uma scene com ele
-            stage.setScene(scene);//troca pra tela nova. stage é a tela antiga
-        } catch (Exception e) {//pega erro de exceção
-            e.printStackTrace();
-        }
-    }
-    @FXML
-    private FlowPane containerEstilos;
+    private static final int COLUNAS = 3;                   // 3 cartões por linha (maiores para previews)
+    private static final int LINHAS = 2;                    // 2 linhas por página
+    private static final int POR_PAGINA = COLUNAS * LINHAS; // 6 cartões por página
 
-    @FXML
-    private Label labelNivel;
+    @FXML private FlowPane areaCartoes;
+    @FXML private Button botaoAnterior;
+    @FXML private Button botaoProximo;
+    @FXML private Label labelNivel;
 
-    private List<Object> listaEstilos;
-
-    // Nível temporário para testes
-    private String nivelUsuario = "INICIANTE";
+    private List<Object> listaEstilos = new ArrayList<>();
+    private int paginaAtual = 0;
+    private Image imgMoldura;
+    private String nivelUsuario = "INICIANTE"; // Nível temporário para testes
 
     @FXML
     public void initialize() {
         System.out.println("TELA ESTILOS CARREGADA!");
         try {
+            imgMoldura = new Image(getClass().getResourceAsStream("/resources/images/moldura.png"));
             criarEstilos();
-            exibirEstilos();
+            filtrarEExibirPagina();
         } catch (Exception e) {
             e.printStackTrace();
             if (labelNivel != null) {
@@ -51,27 +52,28 @@ public class estiloController {
             }
         }
     }
+
     private void criarEstilos() throws Exception {
-        listaEstilos = new ArrayList<>();
-        EstilosDAO dao = new EstilosDAO();// Busca os estilos cadastrados no banco
-        listaEstilos.addAll(dao.listarTodos());
+        EstiloDAO dao = new EstiloDAO();
+        listaEstilos.clear();
+        listaEstilos.addAll(dao.listarEstilos());
+
         // Classes utilizadas para criar e associar materiais
         Class<?> classeMaterial = Class.forName("model.Material");
         Class<?> classeTipoMaterial = Class.forName("model.tipoMaterial");
-        Class<?> classeEstilo = Class.forName("model.Estilos");
+        Class<?> classeEstilo = Class.forName("model.Estilo");
+
         java.lang.reflect.Constructor<?> construtorMaterial =
-                classeMaterial.getConstructor(
-                        String.class, String.class, classeTipoMaterial
-                );
-        Method adicionarMaterial = classeEstilo.getMethod(
-                "adicionarMaterial", classeMaterial
-        );
+                classeMaterial.getConstructor(String.class, String.class, classeTipoMaterial);
+        Method adicionarMaterial = classeEstilo.getMethod("adicionarMaterial", classeMaterial);
         Method getNome = classeEstilo.getMethod("getNome");
-        for (Object estilo : listaEstilos) {// Associa materiais aos estilos carregados do banco
+        // DIAGNÓSTICO: Veja no console do IntelliJ o que exatamente veio do banco
+        System.out.println("DEBUG - Total de estilos vindos do DAO: " + listaEstilos.size());
+        for (Object estilo : listaEstilos) {
             String nomeEstilo = getNome.invoke(estilo).toString();
             switch (nomeEstilo) {
                 case "Pop Art":
-                    adicionarMaterial.invoke(estilo,construtorMaterial.newInstance("Tinta guache", "Tinta para pintura.", null));
+                    adicionarMaterial.invoke(estilo, construtorMaterial.newInstance("Tinta guache", "Tinta para pintura.", null));
                     adicionarMaterial.invoke(estilo, construtorMaterial.newInstance("Papel Canson", "Papel para desenho.", null));
                     break;
                 case "Cubismo":
@@ -101,60 +103,128 @@ public class estiloController {
             }
         }
     }
-    private void exibirEstilos() throws Exception {
-        containerEstilos.getChildren().clear();
+
+    private List<Object> obterEstilosFiltrados() throws Exception {
+        List<Object> filtrados = new ArrayList<>();
         String nivelSelecionado = nivelUsuario.trim().toUpperCase();
-        labelNivel.setText("Seu nível: " + nivelSelecionado);
+
+        if (labelNivel != null) {
+            labelNivel.setText("Seu nível: " + nivelSelecionado);
+        }
+
         for (Object estilo : listaEstilos) {
             Method getNivel = estilo.getClass().getMethod("getNivelDificuldade");
-            String nivelDoEstilo = getNivel.invoke(estilo).toString()//dificuldade vem do banco como string
-                    .trim().toUpperCase();
+            String nivelDoEstilo = getNivel.invoke(estilo).toString().trim().toUpperCase();
             if (nivelDoEstilo.equals(nivelSelecionado)) {
-                VBox card = criarCard(estilo);
-                containerEstilos.getChildren().add(card);
+                filtrados.add(estilo);
             }
         }
-        System.out.println("Nível selecionado: " + nivelSelecionado);
-        System.out.println("Quantidade de estilos exibidos: "+ containerEstilos.getChildren().size());
+        return filtrados;
     }
-    private VBox criarCard(Object estilo) throws Exception {
-        VBox card = new VBox(12);
-        card.getStyleClass().add("card-estilo");
 
+    private void filtrarEExibirPagina() {
+        areaCartoes.getChildren().clear();
+        try {
+            List<Object> estilosFiltrados = obterEstilosFiltrados();
+
+            if (estilosFiltrados.isEmpty()) {
+                areaCartoes.getChildren().add(new Label("Nenhum estilo encontrado para este nível."));
+                if (botaoAnterior != null) botaoAnterior.setDisable(true);
+                if (botaoProximo != null) botaoProximo.setDisable(true);
+                return;
+            }
+
+            int inicio = paginaAtual * POR_PAGINA;
+            int fim = Math.min(inicio + POR_PAGINA, estilosFiltrados.size());
+
+            for (int i = inicio; i < fim; i++) {
+                areaCartoes.getChildren().add(criarCartao(estilosFiltrados.get(i)));
+            }
+
+            if (botaoAnterior != null) botaoAnterior.setDisable(paginaAtual == 0);
+            if (botaoProximo != null) botaoProximo.setDisable(fim >= estilosFiltrados.size());
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    // Monta o cartão grande com a moldura e a plaquinha com o nome do estilo
+    private StackPane criarCartao(Object estilo) throws Exception {
         Method getNome = estilo.getClass().getMethod("getNome");
-        Method getDescricao = estilo.getClass().getMethod("getDescricao");
-        Method getNivel = estilo.getClass().getMethod("getNivelDificuldade");
-        Method consultarMateriais = estilo.getClass().getMethod("consultarMateriais");
+        Method getImagem = null;
+        try {
+            getImagem = estilo.getClass().getMethod("getImagem"); // Se houver atributo de imagem no Estilo
+        } catch (NoSuchMethodException ignored) {}
+
+        ImageView preview = new ImageView();
+        preview.setFitWidth(240);   // Tamanho maior ajustado para os 4 previews de obras
+        preview.setFitHeight(300);
+        preview.setPreserveRatio(true);
+
+        String nomeArquivoImagem = null;
+        if (getImagem != null) {
+            Object imgRetorno = getImagem.invoke(estilo);
+            if (imgRetorno != null) nomeArquivoImagem = imgRetorno.toString();
+        }
+
+        if (nomeArquivoImagem != null && !nomeArquivoImagem.isEmpty()) {
+            InputStream arquivo = getClass().getResourceAsStream("/resources/images/" + nomeArquivoImagem);
+            if (arquivo != null) {
+                preview.setImage(new Image(arquivo));
+            } else {
+                System.out.println("Imagem de preview não encontrada: " + nomeArquivoImagem);
+            }
+        }
+
+        ImageView moldura = new ImageView(imgMoldura);
+        moldura.setFitWidth(290); // Moldura proporcionalmente maior para o cartão grande
+        moldura.setPreserveRatio(true);
+
+        StackPane quadro = new StackPane(preview, moldura);
+        quadro.setStyle("-fx-background-color: #FFF8F0; -fx-background-radius: 18;"
+                + "-fx-border-color: #E8D9C8; -fx-border-radius: 18; -fx-padding: 20;");
 
         Label nome = new Label(getNome.invoke(estilo).toString());
-        nome.getStyleClass().add("card-titulo");
+        nome.setStyle("-fx-background-color: #F3E3CC; -fx-border-color: #E0C9A6;"
+                + "-fx-text-fill: #B8702E; -fx-font-family: 'Cormorant Garamond';"
+                + "-fx-font-size: 24; -fx-font-weight: bold; -fx-padding: 2 10 2 10;"
+                + "-fx-effect: dropshadow(gaussian, rgba(0,0,0,0.25), 5, 0, 0, 2);");
+        nome.setTranslateY(16); // Posiciona a plaquinha flutuando na parte inferior
 
-        Label descricao = new Label(getDescricao.invoke(estilo).toString());
-        descricao.setWrapText(true);
-        descricao.getStyleClass().add("card-descricao");
+        StackPane cartao = new StackPane(quadro, nome);
+        StackPane.setAlignment(nome, Pos.BOTTOM_CENTER);
+        cartao.setCursor(Cursor.HAND);
+        cartao.setOnMouseClicked(e -> abrirEstilo(e, estilo));
+        return cartao;
+    }
 
-        Label nivel = new Label("Dificuldade: " + getNivel.invoke(estilo).toString());
-        nivel.getStyleClass().add("card-nivel");
+    private void abrirEstilo(MouseEvent event, Object estilo) {
+        // Implemente a navegação para a tela detalhada do estilo escolhido, se houver
+        System.out.println("Clicou no estilo");
+    }
 
-        List<?> materiais = (List<?>) consultarMateriais.invoke(estilo);
-        StringBuilder nomesMateriais = new StringBuilder();
-        for (Object material : materiais) {
-            Method getNomeMaterial = material.getClass().getMethod("getNome");
-            if (nomesMateriais.length() > 0) {
-                nomesMateriais.append(", ");
-            }
-            nomesMateriais.append(getNomeMaterial.invoke(material).toString());
+    @FXML
+    private void proximaPagina() {
+        paginaAtual++;
+        filtrarEExibirPagina();
+    }
+
+    @FXML
+    private void paginaAnterior() {
+        paginaAtual--;
+        filtrarEExibirPagina();
+    }
+
+    @FXML
+    private void voltarTelaInicial(ActionEvent event) {
+        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/telasFXML/telaInicial.fxml"));
+            Scene scene = new Scene(loader.load());
+            stage.setScene(scene);
+        } catch (Exception e) {
+            e.printStackTrace();
         }
-        if (nomesMateriais.length() == 0) {
-            nomesMateriais.append("Nenhum material cadastrado.");
-        }
-        Label materiaisLabel = new Label("Materiais: " + nomesMateriais);
-        materiaisLabel.setWrapText(true);
-        materiaisLabel.getStyleClass().add("card-materiais");
-
-        card.getChildren().addAll(nome, descricao, nivel, materiaisLabel);
-        card.setPrefWidth(300);
-        card.setMinHeight(220);
-        return card;
     }
 }

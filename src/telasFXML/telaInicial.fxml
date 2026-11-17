@@ -159,7 +159,7 @@
             </Text>
             <Text fill="#298057" strokeType="OUTSIDE" strokeWidth="0.0" style="-fx-font-size: 16;" styleClass="corpo-texto" text="Os princípios introdutórios da pintura abrangem o estudo da cor, da composição, da luz e sombra, e do espaço para construir representações visuais em uma superfície." textAlignment="JUSTIFY" wrappingWidth="350.0">
                <HBox.margin>
-                  <Insets left="-300.0" right="20.0" top="102.0" />
+                  <Insets left="-300.0" right="20.0" top="108.0" />
                </HBox.margin>
                <font>
                   <Font name="Book Antiqua" size="16.0" />
@@ -167,7 +167,7 @@
             </Text>
             <Button maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" prefHeight="39.0" prefWidth="100.0" style="-fx-background-color: transparent;" text="Ler mais" textFill="#5a7146">
                <HBox.margin>
-                  <Insets bottom="3.0" left="-383.0" top="180.0" />
+                  <Insets bottom="3.0" left="-383.0" top="200.0" />
                </HBox.margin>
                <font>
                   <Font name="Candara Bold" size="20.0" />
@@ -181,11 +181,6 @@
                   <Insets bottom="15.0" left="290.0" right="-20.0" top="30.0" />
                </HBox.margin>
             </ImageView>
-            <Button mnemonicParsing="false" style="-fx-background-color: transparent;" text="Ler mais" textFill="#5a7146">
-               <font>
-                  <Font name="Candara Bold" size="20.0" />
-               </font>
-            </Button>
          </children></HBox>
       <HBox layoutX="900.0" layoutY="800.0" prefHeight="215.0" prefWidth="529.0" style="-fx-border-radius: 17; -fx-background-radius: 17; -fx-background-color: F6F6F3;">
          <children>
@@ -236,10 +231,12 @@
             </Button>
          </children>
       </HBox>
+      <Button layoutX="1560.0" layoutY="628.0" mnemonicParsing="false" prefHeight="276.0" prefWidth="220.0" style="-fx-background-color: transparent;" />
       <Button layoutX="476.0" layoutY="214.0" mnemonicParsing="false" onAction="#abrirDestaque1" prefHeight="310.0" prefWidth="455.0" style="-fx-background-color: transparent;" />
       <Button layoutX="953.0" layoutY="220.0" mnemonicParsing="false" onAction="#abrirDestaque2" prefHeight="310.0" prefWidth="455.0" style="-fx-background-color: transparent;" />
       <Button layoutX="1430.0" layoutY="214.0" mnemonicParsing="false" onAction="#abrirDestaque3" prefHeight="310.0" prefWidth="455.0" style="-fx-background-color: transparent;" />
       <Button layoutX="521.0" layoutY="617.0" mnemonicParsing="false" onAction="#abrirDestaque4" prefHeight="234.0" prefWidth="322.0" style="-fx-background-color: transparent;" />
       <Button layoutX="591.0" layoutY="875.0" mnemonicParsing="false" onAction="#abrirDestaque4" prefHeight="25.0" prefWidth="178.0" style="-fx-background-color: transparent;" />
+      <Button layoutX="1589.0" layoutY="914.0" mnemonicParsing="false" prefHeight="40.0" prefWidth="164.0" style="-fx-background-color: transparent;" />
    </children>
 </AnchorPane>

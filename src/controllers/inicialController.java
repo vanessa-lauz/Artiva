@@ -66,6 +66,12 @@ public class inicialController {
     private void abrirDestaque3(ActionEvent event) {
         abrirObra(event, 3); // id 3 no banco: O Grito
     }
+    @FXML
+    private void abrirDestaque4(ActionEvent event) {
+        abrirAutor(event, 1); // id 1 no banco: Claude Monet
+    }
+    /*@FXML
+    private void abrirDestaque5(ActionEvent event) {}*/
     // UM metodo só abre a tela de qualquer autor: recebe o evento e o id do autor
     private void abrirAutor(ActionEvent event, int idAutor) {
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
@@ -85,8 +91,5 @@ public class inicialController {
         }
     }
     // mesmo nome de antes, então o telaInicial.fxml não precisa mudar
-    @FXML
-    private void abrirDestaque4(ActionEvent event) {
-        abrirAutor(event, 1); // id 1 no banco: Claude Monet
-    }
+
 }

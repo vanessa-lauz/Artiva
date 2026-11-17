@@ -122,20 +122,5 @@
             </ImageView>
          </children>
       </HBox>
-      <Label layoutX="582.0" layoutY="1015.0" text="obra 1" textFill="#ca5617">
-         <font>
-            <Font size="30.0" />
-         </font>
-      </Label>
-      <Label layoutX="950.0" layoutY="1025.0" text="obra 2" textFill="#ca5617">
-         <font>
-            <Font size="30.0" />
-         </font>
-      </Label>
-      <Label layoutX="1500.0" layoutY="1033.0" text="obra 3" textFill="#ca5617">
-         <font>
-            <Font size="30.0" />
-         </font>
-      </Label>
    </children>
 </AnchorPane>

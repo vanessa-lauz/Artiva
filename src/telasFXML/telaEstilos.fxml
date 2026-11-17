@@ -27,7 +27,7 @@
             <ScrollPane fitToWidth="true" hbarPolicy="NEVER" style="-fx-background-color: transparent; -fx-background: transparent;" VBox.vgrow="ALWAYS">
 
                <content>
-                  <FlowPane fx:id="containerEstilos" hgap="25" style="-fx-padding: 15 15 15 15;" vgap="25" />
+                  <FlowPane fx:id="areaCartoes" hgap="25" style="-fx-padding: 15 15 15 15;" vgap="25" />
                </content>
 
             </ScrollPane>

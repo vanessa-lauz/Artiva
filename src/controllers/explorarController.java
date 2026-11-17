@@ -22,7 +22,7 @@ import java.io.InputStream;
 import java.util.List;
 
 public class explorarController {
-    private static final int COLUNAS = 3;                   // cartões por linha
+    private static final int COLUNAS = 4;                   // cartões por linha
     private static final int LINHAS = 2;                    // linhas por página
     private static final int POR_PAGINA = COLUNAS * LINHAS; // 6 cartões por página
 
@@ -103,6 +103,7 @@ public class explorarController {
             Scene scene = new Scene(loader.load());
             autorController controller = loader.getController();
             controller.setAutor(autor);
+            controller.setOrigemRetorno("explorar");//VARIAVEL auxiliar pra troca de telas no metodo do autorcontroller
             stage.setScene(scene);
         } catch (Exception e) {
             e.printStackTrace();
@@ -123,6 +124,7 @@ public class explorarController {
 
     @FXML
     private void voltarTelaInicial(ActionEvent event) {
+        Node source=(Node)event.getSource();
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/telasFXML/telaInicial.fxml"));

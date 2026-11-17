@@ -135,15 +135,32 @@ public class autorController {
         textoNome.setFont(Font.font(familia, tamanho));
     }
 
+    private String origemRetorno = "inicial"; // Padrão
+
+    public void setOrigemRetorno(String origem) {
+        this.origemRetorno = origem;
+    }
+
     @FXML
-    private void voltarTelaInicial(ActionEvent event) {
+    private void voltarTela(ActionEvent event) {
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+        String destino = "/telasFXML/telaInicial.fxml"; // Padrão
+        // Se veio do explorar, muda o destino para voltar para o explorar!
+        if ("explorar".equalsIgnoreCase(origemRetorno)) {
+            destino = "/telasFXML/telaExplorar.fxml";
+        }
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/telasFXML/telaInicial.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource(destino));
             Scene scene = new Scene(loader.load());
             stage.setScene(scene);
         } catch (Exception e) {
             e.printStackTrace();
         }
+    }
+    // Mantemos esse caso algum botão específico do FXML chame explicitamente este nome,
+    // mas o ideal é que o botão de voltar da tela do autor aponte para o 'voltarTela' acima.
+    @FXML
+    private void voltarTelaInicial(ActionEvent event) {
+        voltarTela(event); // Redireciona para a mesma lógica inteligente
     }
 }

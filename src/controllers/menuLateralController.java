@@ -17,7 +17,6 @@ public class menuLateralController {
     @FXML private Button btnTecnicas;
     @FXML private Button btnConfiguracoes;
     private void destacarBotao(Button botaoAtivo) {
-        System.out.println("Botão selecionado: " + botaoAtivo.getText());
         List<Button>botoes=List.of(btnInicio, btnExplorar, btnAprender, btnFavoritos, btnEstilos);
         for(Button x:botoes){//Para cada botão da lista, remove a classe de destaque
             x.getStyleClass().remove("menu-ativo");
@@ -26,10 +25,8 @@ public class menuLateralController {
             }
         }
         botaoAtivo.getStyleClass().add("menu-ativo");
-        System.out.println("Classes do botão: " + botaoAtivo.getStyleClass());
     }
     public void definirBotaoAtivo(String nomeBotao) {
-        System.out.println("Botão ativo solicitado: " + nomeBotao);
         switch (nomeBotao) {
             case "inicio":
                 destacarBotao(btnInicio);

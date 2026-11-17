@@ -28,6 +28,18 @@ public class criacaoBanco {
         inserirObrasSeVazia();
     }
 
+    public static void apagarBanco(){
+        String sqlApaga="DROP DATABASE IF EXISTS artiva";
+        try(Connection conexao = DriverManager.getConnection(URL_COM_DB, USUARIO, SENHA);
+        Statement stmt = conexao.createStatement()){
+            stmt.executeUpdate(sqlApaga);
+            System.out.println("Apagando banco para criar um novo com alterações");
+        } catch (SQLException e){
+            System.out.println("Erro ao apagar database");
+            System.out.println(e.getMessage());
+        }
+    }
+
     private static void criarDatabaseSeNaoExistir() {
         String sqlDatabase = "CREATE DATABASE IF NOT EXISTS artiva";
 
@@ -35,7 +47,7 @@ public class criacaoBanco {
              Statement stmt = conexao.createStatement()) {
 
             stmt.executeUpdate(sqlDatabase);
-            System.out.println("Database 'artiva' verificado/criado com sucesso!");
+            System.out.println("\n =========Database 'artiva' verificado/criado com sucesso!========\n");
 
         } catch (SQLException e) {
             System.out.println("Erro ao criar database:");
@@ -133,6 +145,17 @@ public class criacaoBanco {
                     stmtInserir.setInt(6, 4); // id_autor = 4 (Edvard Munch)
                     stmtInserir.setInt(7, 1); //id_tecnica = ole sobre tela
                     stmtInserir.setInt(8, 3); //estilo expressionismo
+                    stmtInserir.addBatch();
+
+                    //  Obra 4
+                    stmtInserir.setString(1, "Abaporu");
+                    stmtInserir.setString(2, "Obra modernista");
+                    stmtInserir.setString(3, "1982");
+                    stmtInserir.setString(4, "tarsila1.png");
+                    stmtInserir.setString(5, "Iniciante");
+                    stmtInserir.setInt(6, 6); //Tarsila
+                    stmtInserir.setInt(7, 1); //oleo sobre tela
+                    stmtInserir.setInt(8, 11); //estilo modernismo
                     stmtInserir.addBatch();
 
                     stmtInserir.executeBatch();
@@ -235,6 +258,12 @@ public class criacaoBanco {
                     //      10
                     stmtInserir.setString(1, "Pós-Impressionismo");
                     stmtInserir.setString(2, "Estilo que expandiu o Impressionismo com cores mais vibrantes e maior ênfase em formas geométricas e expressão pessoal.");
+                    stmtInserir.setString(3, "INTERMEDIARIO");
+                    stmtInserir.addBatch();
+
+                    //      11
+                    stmtInserir.setString(1, "Modernismo");
+                    stmtInserir.setString(2, "Descrição modernismo");
                     stmtInserir.setString(3, "INTERMEDIARIO");
                     stmtInserir.addBatch();
 
@@ -358,6 +387,7 @@ public class criacaoBanco {
             if (resultado.getInt("total") == 0) {
                 try (var stmtInserir = conexao.prepareStatement(sqlInserir)) {
 
+                    //      Autor 1
                     stmtInserir.setString(1, "Claude Monet");
                     stmtInserir.setString(2, "Pintor impressionista francês, conhecido pelas séries de nenúfares e jardins.");
                     stmtInserir.setString(3, "1840-1926");
@@ -365,6 +395,7 @@ public class criacaoBanco {
                     stmtInserir.setString(5, "monet2.png");
                     stmtInserir.addBatch();
 
+                    //      Autor 2
                     stmtInserir.setString(1, "Vincent van Gogh");
                     stmtInserir.setString(2, "Pintor holandês pós-impressionista com estilo expressivo e cores vibrantes.");
                     stmtInserir.setString(3, "1853-1890");
@@ -372,14 +403,15 @@ public class criacaoBanco {
                     stmtInserir.setString(5, "vangogh2.jpg");
                     stmtInserir.addBatch();
 
+                    //      Autor 3
                     stmtInserir.setString(1, "Pablo Picasso");
                     stmtInserir.setString(2, "Pintor espanhol, co-fundador do cubismo, revolucionou a arte moderna.");
                     stmtInserir.setString(3, "1881-1973");
                     stmtInserir.setString(4, "Espanha");
                     stmtInserir.setString(5, "picasso1.jpg");
-
                     stmtInserir.addBatch();
 
+                    //      Autor 4
                     stmtInserir.setString(1, "Edvard Munch");
                     stmtInserir.setString(2, "Pintor norueguês expressionista, autor do famoso 'O Grito'.");
                     stmtInserir.setString(3, "1863-1944");
@@ -387,11 +419,20 @@ public class criacaoBanco {
                     stmtInserir.setString(5, "munch2.jpg");
                     stmtInserir.addBatch();
 
+                    //      Autor 5
                     stmtInserir.setString(1, "Frida Kahlo");
                     stmtInserir.setString(2, "Pintora mexicana conhecida por seus autorretratos e obras surrealistas.");
                     stmtInserir.setString(3, "1907-1954");
                     stmtInserir.setString(4, "México");
                     stmtInserir.setString(5, "frida1.jpg");
+                    stmtInserir.addBatch();
+
+                    //      Autor 6
+                    stmtInserir.setString(1, "Tarsila do Amaral");
+                    stmtInserir.setString(2, "Pintora e escultora brasileira");
+                    stmtInserir.setString(3, "1886-1973");
+                    stmtInserir.setString(4, "Brasil");
+                    stmtInserir.setString(5, "tarsila2.jpg");
                     stmtInserir.addBatch();
 
                     stmtInserir.executeBatch();

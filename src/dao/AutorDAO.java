@@ -1,6 +1,6 @@
 package dao;
 
-import model.Estilos;
+import model.Estilo;
 import database.Conexao;
 import model.Autor;
 
@@ -42,7 +42,7 @@ public class AutorDAO {
                     stmtEstilos.setInt(1, autor.getIdAutor());
                     try (ResultSet resultadoEstilos = stmtEstilos.executeQuery()) {
                         while (resultadoEstilos.next()) {
-                            Estilos estilo = new Estilos(
+                            Estilo estilo = new Estilo(
                                     resultadoEstilos.getInt("id_estilo"),
                                     resultadoEstilos.getString("nome"),
                                     resultadoEstilos.getString("descricao"));
