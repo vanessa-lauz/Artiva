@@ -1,16 +1,19 @@
 package controllers;
 
 import dao.AutorDAO;
+import dao.EstiloDAO;
 import javafx.fxml.FXML;//conecta controller ao fxml. permite que o FXMLLoader coisas q podem ser acessados pelo arquivo FXML.
 import javafx.fxml.FXMLLoader;//carrega um arquivo .fxml.
 import javafx.scene.Node;//classe base dos elementos de javafx(imageview, label, button)
 import javafx.scene.Parent;
 import javafx.scene.Scene;//scene é a tela/janela mostrada
+import javafx.scene.input.MouseEvent;
 import javafx.stage.Stage;//conteúdo dentro da tela/janela
 import javafx.event.ActionEvent;//evento q aconteceu=botão clicado
 
 import dao.ObraDAO;
 import model.Autor;
+import model.Estilo;
 import model.Obra;
 
 import java.io.IOException;
@@ -70,8 +73,10 @@ public class inicialController {
     private void abrirDestaque4(ActionEvent event) {
         abrirAutor(event, 1); // id 1 no banco: Claude Monet
     }
-    /*@FXML
-    private void abrirDestaque5(ActionEvent event) {}*/
+    @FXML
+    private void abrirDestaque5(ActionEvent event) {
+        abrirEstilo(event, 2);
+    }
     // UM metodo só abre a tela de qualquer autor: recebe o evento e o id do autor
     private void abrirAutor(ActionEvent event, int idAutor) {
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
@@ -90,6 +95,22 @@ public class inicialController {
             e.printStackTrace();
         }
     }
-    // mesmo nome de antes, então o telaInicial.fxml não precisa mudar
-
+    private void abrirEstilo(ActionEvent event, int idEstilo) {
+        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+        try {
+            Estilo estilo = new EstiloDAO().buscarPorId(idEstilo); // busca o autor NO BANCO
+            if (estilo == null) {
+                System.out.println(idEstilo + " não encontrado no banco.");
+                return;
+            }
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/telasFXML/telaEstilo.fxml"));
+            Scene scene = new Scene(loader.load());
+            estiloController controller = loader.getController();
+            controller.setEstilo(estilo);
+            //controller.setOrigemRetorno("explorar");//VARIAVEL auxiliar pra troca de telas no metodo do autorcontroller
+            stage.setScene(scene);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
 }

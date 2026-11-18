@@ -1,6 +1,7 @@
 package controllers;
 
 import dao.EstiloDAO;
+import dao.ObraDAO;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -13,10 +14,14 @@ import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.FlowPane;
+import javafx.scene.text.Text;
 import javafx.stage.Stage;
+import model.Autor;
 import model.Estilo;
+import model.Obra;
 
 import java.io.InputStream;
 import java.lang.reflect.Method;
@@ -28,6 +33,10 @@ public class estiloController {
     private static final int LINHAS = 2;                    // 2 linhas por página
     private static final int POR_PAGINA = COLUNAS * LINHAS; // 6 cartões por página
 
+    @FXML private Text txtNome;
+    @FXML private ImageView imgEstilo;
+    @FXML private Text txtDescricao;
+    @FXML private HBox caixaObras;
     @FXML private FlowPane areaCartoes;
     @FXML private Button botaoAnterior;
     @FXML private Button botaoProximo;
@@ -37,6 +46,31 @@ public class estiloController {
     private int paginaAtual = 0;
     private Image imgMoldura;
     private String nivelUsuario = "INICIANTE"; // Nível temporário para testes
+
+    public void setEstilo(Estilo estilo) {
+        String nome = estilo.getNome();           //+ " (" + estilo.getPeriodo() + ")";
+        txtNome.setText(nome);
+        //preencherImagem(estilo);
+        txtDescricao.setText(estilo.getDescricao());
+
+        // busca no banco TODAS as obras DESTE autor (pelo id_autor)
+       /* List<Obra> obras = new ObraDAO().listarPorAutor(estilo.getIdEstilo());
+        preencherEstilo(estilo);
+        preencherObras(estilo);*/
+    }
+
+   /* private void preencherImagem(Estilo estilo) {
+        InputStream arquivo = null;
+        if (estilo.getImagem() != null) { // autor sem imagem no banco: imagem = NULL
+            arquivo = getClass().getResourceAsStream("/resources/images/" + estilo.getImagem());
+        }
+        if (arquivo != null) {
+            imagemEstilo.setImage(new Image(arquivo));
+        } else {
+            System.out.println("Imagem não encontrada para o autor: " + estilo.getNome());
+            imagemEstilo.setImage(null); // sem imagem, mas a tela não quebra
+        }
+    }*/
 
     @FXML
     public void initialize() {
@@ -138,7 +172,7 @@ public class estiloController {
             int fim = Math.min(inicio + POR_PAGINA, estilosFiltrados.size());
 
             for (int i = inicio; i < fim; i++) {
-                areaCartoes.getChildren().add(criarCartao(estilosFiltrados.get(i)));
+                areaCartoes.getChildren().add(criarCartao((Estilo) estilosFiltrados.get(i)));
             }
 
             if (botaoAnterior != null) botaoAnterior.setDisable(paginaAtual == 0);
@@ -150,7 +184,7 @@ public class estiloController {
     }
 
     // Monta o cartão grande com a moldura e a plaquinha com o nome do estilo
-    private StackPane criarCartao(Object estilo) throws Exception {
+    private StackPane criarCartao(Estilo estilo) throws Exception {
         Method getNome = estilo.getClass().getMethod("getNome");
         Method getImagem = null;
         try {
@@ -200,20 +234,51 @@ public class estiloController {
     }
 
     private void abrirEstilo(MouseEvent event, Object estilo) {
-        // Implemente a navegação para a tela detalhada do estilo escolhido, se houver
-        System.out.println("Clicou no estilo");
+        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/telasFXML/telaEstilo.fxml"));
+            Scene scene = new Scene(loader.load());
+            estiloController controller = loader.getController();
+            controller.setEstilo((Estilo) estilo);
+            stage.setScene(scene);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 
     @FXML
     private void proximaPagina() {
         paginaAtual++;
-        filtrarEExibirPagina();
+        //filtrarEExibirPagina();
     }
 
     @FXML
     private void paginaAnterior() {
         paginaAtual--;
-        filtrarEExibirPagina();
+        //filtrarEExibirPagina();
+    }
+
+    private String origemRetorno = "inicial"; // Padrão
+
+    public void setOrigemRetorno(String origem) {
+        this.origemRetorno = origem;
+    }
+
+    @FXML
+    private void voltarTela(ActionEvent event) {
+        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+        String destino = "/telasFXML/telaInicial.fxml"; // Padrão
+        // Se veio do estilos, muda o destino para voltar para o estilos!
+        if ("estilos".equalsIgnoreCase(origemRetorno)) {
+            destino = "/telasFXML/telaEstilos.fxml";
+        }
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource(destino));
+            Scene scene = new Scene(loader.load());
+            stage.setScene(scene);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 
     @FXML

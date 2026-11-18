@@ -231,12 +231,12 @@
             </Button>
          </children>
       </HBox>
-      <Button layoutX="1560.0" layoutY="628.0" mnemonicParsing="false" prefHeight="276.0" prefWidth="220.0" style="-fx-background-color: transparent;" />
+      <Button layoutX="1560.0" layoutY="628.0" mnemonicParsing="false" onAction="#abrirDestaque5" prefHeight="276.0" prefWidth="220.0" style="-fx-background-color: transparent;" />
       <Button layoutX="476.0" layoutY="214.0" mnemonicParsing="false" onAction="#abrirDestaque1" prefHeight="310.0" prefWidth="455.0" style="-fx-background-color: transparent;" />
       <Button layoutX="953.0" layoutY="220.0" mnemonicParsing="false" onAction="#abrirDestaque2" prefHeight="310.0" prefWidth="455.0" style="-fx-background-color: transparent;" />
       <Button layoutX="1430.0" layoutY="214.0" mnemonicParsing="false" onAction="#abrirDestaque3" prefHeight="310.0" prefWidth="455.0" style="-fx-background-color: transparent;" />
       <Button layoutX="521.0" layoutY="617.0" mnemonicParsing="false" onAction="#abrirDestaque4" prefHeight="234.0" prefWidth="322.0" style="-fx-background-color: transparent;" />
       <Button layoutX="591.0" layoutY="875.0" mnemonicParsing="false" onAction="#abrirDestaque4" prefHeight="25.0" prefWidth="178.0" style="-fx-background-color: transparent;" />
-      <Button layoutX="1589.0" layoutY="914.0" mnemonicParsing="false" prefHeight="40.0" prefWidth="164.0" style="-fx-background-color: transparent;" />
+      <Button layoutX="1589.0" layoutY="914.0" mnemonicParsing="false" onAction="#abrirDestaque5" prefHeight="40.0" prefWidth="164.0" style="-fx-background-color: transparent;" />
    </children>
 </AnchorPane>

@@ -57,6 +57,10 @@ public class autorController {
         }
         if (arquivo != null) {
             imagemAutor.setImage(new Image(arquivo));
+            // LIMITES PARA A FOTO NÃO ESTOURAR A TELA:
+            imagemAutor.setFitWidth(700);   // Largura máxima fixa
+            imagemAutor.setFitHeight(400);  // Altura máxima fixa
+            imagemAutor.setPreserveRatio(true); // Mantém a proporção original sem distorcer
         } else {
             System.out.println("Imagem não encontrada para o autor: " + autor.getNome());
             imagemAutor.setImage(null); // sem imagem, mas a tela não quebra

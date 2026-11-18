@@ -33,7 +33,7 @@ public class criacaoBanco {
         try(Connection conexao = DriverManager.getConnection(URL_COM_DB, USUARIO, SENHA);
         Statement stmt = conexao.createStatement()){
             stmt.executeUpdate(sqlApaga);
-            System.out.println("Apagando banco para criar um novo com alterações");
+            System.out.println("BANCO APAGADO para criar um novo com ALTERAÇÕES");
         } catch (SQLException e){
             System.out.println("Erro ao apagar database");
             System.out.println(e.getMessage());
@@ -114,7 +114,7 @@ public class criacaoBanco {
 
             if (resultado.getInt("total") == 0) {
                 try (var stmtInserir = conexao.prepareStatement(sqlInserir)) {
-                    // Obra 1
+                    //      Obra 1
                     stmtInserir.setString(1, "Impressão, Nascer do Sol");
                     stmtInserir.setString(2, "Pintura que retrata o porto de Le Havre ao amanhecer, com pinceladas soltas e atmosfera luminosa.");
                     stmtInserir.setString(3, "1872");
@@ -125,7 +125,7 @@ public class criacaoBanco {
                     stmtInserir.setInt(8, 1); //id_estilo = 1 (impressionismo)
                     stmtInserir.addBatch();
 
-                    // Obra 2
+                    //      Obra 2
                     stmtInserir.setString(1, "A Noite Estrelada");
                     stmtInserir.setString(2, "Paisagem noturna marcada por um céu expressivo, estrelas brilhantes e movimentos circulares.");
                     stmtInserir.setString(3, "1889");
@@ -136,7 +136,7 @@ public class criacaoBanco {
                     stmtInserir.setInt(8, 10); //pós-impressionismo
                     stmtInserir.addBatch();
 
-                    // Obra 3
+                    //      Obra 3
                     stmtInserir.setString(1, "O Grito");
                     stmtInserir.setString(2, "Obra expressionista que representa uma figura em desespero diante de uma paisagem intensa.");
                     stmtInserir.setString(3, "1893");
@@ -147,7 +147,7 @@ public class criacaoBanco {
                     stmtInserir.setInt(8, 3); //estilo expressionismo
                     stmtInserir.addBatch();
 
-                    //  Obra 4
+                    //      Obra 4
                     stmtInserir.setString(1, "Abaporu");
                     stmtInserir.setString(2, "Obra modernista");
                     stmtInserir.setString(3, "1982");
@@ -156,6 +156,39 @@ public class criacaoBanco {
                     stmtInserir.setInt(6, 6); //Tarsila
                     stmtInserir.setInt(7, 1); //oleo sobre tela
                     stmtInserir.setInt(8, 11); //estilo modernismo
+                    stmtInserir.addBatch();
+
+                    //      Obra 5
+                    stmtInserir.setString(1, "Pote, copo e livro");
+                    stmtInserir.setString(2, "Obra cubista");
+                    stmtInserir.setString(3, "1908");
+                    stmtInserir.setString(4, "picasso3.jpg");
+                    stmtInserir.setString(5, "Iniciante");
+                    stmtInserir.setInt(6, 3);   //picasso
+                    stmtInserir.setInt(7, 1);
+                    stmtInserir.setInt(8, 2);   //cubismo
+                    stmtInserir.addBatch();
+
+                    //      Obra 6
+                    stmtInserir.setString(1, "Palmeiras");
+                    stmtInserir.setString(2, "Obra cubista");
+                    stmtInserir.setString(3, "1925");
+                    stmtInserir.setString(4, "tarsila3.jpg");
+                    stmtInserir.setString(5, "Iniciante");
+                    stmtInserir.setInt(6, 6);   //tarsila
+                    stmtInserir.setInt(7, 1);
+                    stmtInserir.setInt(8, 2);   //cubismo
+                    stmtInserir.addBatch();
+
+                    //      Obra 7
+                    stmtInserir.setString(1, "Duas meninas lendo");
+                    stmtInserir.setString(2, "Obra cubista");
+                    stmtInserir.setString(3, "1934");
+                    stmtInserir.setString(4, "picasso4.jpg");
+                    stmtInserir.setString(5, "Iniciante");
+                    stmtInserir.setInt(6, 3);   //picasso
+                    stmtInserir.setInt(7, 1);
+                    stmtInserir.setInt(8, 2);   //cubismo
                     stmtInserir.addBatch();
 
                     stmtInserir.executeBatch();

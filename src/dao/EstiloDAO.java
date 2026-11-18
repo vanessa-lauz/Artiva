@@ -1,6 +1,7 @@
 package dao;
 
 import database.Conexao;
+import model.Autor;
 import model.Estilo;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -27,5 +28,26 @@ public class EstiloDAO {
             System.out.println(e.getMessage());
         }
         return estilos;
+    }
+    public Estilo buscarPorId(int idEstilo) {
+        String sql = "SELECT id_estilo, nome, descricao "
+                + "FROM estilos WHERE id_estilo = ?";
+        try (Connection conexao = Conexao.conectar();
+             PreparedStatement stmt = conexao.prepareStatement(sql)) {
+            stmt.setInt(1, idEstilo);
+            try (ResultSet r = stmt.executeQuery()) {
+                if (r.next()) {
+                    return new Estilo(
+                            r.getInt("id_estilo"),
+                            r.getString("nome"),
+                            r.getString("descricao")
+                    );
+                }
+            }
+        } catch (SQLException e) {
+            System.out.println("Erro ao buscar autor:");
+            System.out.println(e.getMessage());
+        }
+        return null;
     }
 }
