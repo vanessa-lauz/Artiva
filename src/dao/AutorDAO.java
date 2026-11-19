@@ -45,7 +45,8 @@ public class AutorDAO {
                             Estilo estilo = new Estilo(
                                     resultadoEstilos.getInt("id_estilo"),
                                     resultadoEstilos.getString("nome"),
-                                    resultadoEstilos.getString("descricao"));
+                                    resultadoEstilos.getString("descricao"),
+                                    resultadoEstilos.getString("imagem"));
                             if (resultadoEstilos.getBoolean("principal")) {
                                 autor.setEstiloPrincipal(estilo);
                             } else {

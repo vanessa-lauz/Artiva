@@ -206,7 +206,8 @@ public class criacaoBanco {
                 "id_estilo INT AUTO_INCREMENT PRIMARY KEY," +
                 "nome VARCHAR(100) NOT NULL," +
                 "descricao TEXT NOT NULL," +
-                "nivel_dificuldade VARCHAR(50) NOT NULL" +
+                "nivel_dificuldade VARCHAR(50) NOT NULL," +
+                "imagem VARCHAR(100)" +
                 ")";
 
         try (Connection conexao = Conexao.conectar();
@@ -223,7 +224,7 @@ public class criacaoBanco {
 
     private static void inserirEstilosSeVazia() {
         String sqlVerificar = "SELECT COUNT(*) as total FROM estilos";
-        String sqlInserir = "INSERT INTO estilos (nome, descricao, nivel_dificuldade) VALUES (?, ?, ?)";
+        String sqlInserir = "INSERT INTO estilos (nome, descricao, nivel_dificuldade, imagem) VALUES (?, ?, ?, ?)";
 
         try (Connection conexao = Conexao.conectar();
              Statement stmt = conexao.createStatement()) {
@@ -238,66 +239,77 @@ public class criacaoBanco {
                     stmtInserir.setString(1, "Impressionismo");
                     stmtInserir.setString(2, "Estilo focado em capturar luz e movimento com pinceladas soltas.");
                     stmtInserir.setString(3, "INICIANTE");
+                    stmtInserir.setString(4, null);
                     stmtInserir.addBatch();
 
                     //      2
                     stmtInserir.setString(1, "Cubismo");
                     stmtInserir.setString(2, "Estilo que decompõe formas em formas geométricas.");
                     stmtInserir.setString(3, "INTERMEDIARIO");
+                    stmtInserir.setString(4, "cubismoPreview.png");
                     stmtInserir.addBatch();
 
                     //      3
                     stmtInserir.setString(1, "Expressionismo");
                     stmtInserir.setString(2, "Estilo que busca expressar emoções através de cores e formas distorcidas.");
                     stmtInserir.setString(3, "AVANÇADO");
+                    stmtInserir.setString(4, null);
                     stmtInserir.addBatch();
 
                     //      4
                     stmtInserir.setString(1, "Realismo");
                     stmtInserir.setString(2, "Estilo que busca representar a realidade com fidelidade.");
                     stmtInserir.setString(3, "INTERMEDIARIO");
+                    stmtInserir.setString(4, null);
                     stmtInserir.addBatch();
 
                     //      5
                     stmtInserir.setString(1, "Surrealismo");
                     stmtInserir.setString(2, "Estilo focado em explorar o inconsciente e criar mundos imaginários.");
                     stmtInserir.setString(3, "AVANÇADO");
+                    stmtInserir.setString(4, null);
                     stmtInserir.addBatch();
 
                     //      6
                     stmtInserir.setString(1, "Pop Art");
                     stmtInserir.setString(2, "Movimento artístico que utiliza cores vibrantes e elementos da cultura popular.");
                     stmtInserir.setString(3, "INICIANTE");
+                    stmtInserir.setString(4, null);
                     stmtInserir.addBatch();
 
                     //      7
                     stmtInserir.setString(1, "Arte Naïf");
                     stmtInserir.setString(2, "Arte caracterizada pela espontaneidade, simplicidade e representação intuitiva.");
                     stmtInserir.setString(3, "INTERMEDIARIO");
+                    stmtInserir.setString(4, null);
                     stmtInserir.addBatch();
 
                     //      8
                     stmtInserir.setString(1, "Arte Metafísica");
                     stmtInserir.setString(2, "Estilo que explora cenários misteriosos, perspectivas incomuns e atmosferas enigmáticas.");
                     stmtInserir.setString(3, "INTERMEDIARIO");
+                    stmtInserir.setString(4, null);
                     stmtInserir.addBatch();
 
                     //      9
                     stmtInserir.setString(1, "Romantismo");
                     stmtInserir.setString(2, "Movimento que valoriza emoções, sentimentos, natureza e dramaticidade.");
                     stmtInserir.setString(3, "AVANCADO");
+                    stmtInserir.setString(4, null);
                     stmtInserir.addBatch();
 
                     //      10
                     stmtInserir.setString(1, "Pós-Impressionismo");
                     stmtInserir.setString(2, "Estilo que expandiu o Impressionismo com cores mais vibrantes e maior ênfase em formas geométricas e expressão pessoal.");
                     stmtInserir.setString(3, "INTERMEDIARIO");
+                    stmtInserir.setString(4, null);
                     stmtInserir.addBatch();
 
                     //      11
                     stmtInserir.setString(1, "Modernismo");
                     stmtInserir.setString(2, "Descrição modernismo");
                     stmtInserir.setString(3, "INTERMEDIARIO");
+                    stmtInserir.setString(4, null);
                     stmtInserir.addBatch();
 
                     stmtInserir.executeBatch();

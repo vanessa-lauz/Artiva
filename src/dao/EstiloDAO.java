@@ -13,13 +13,13 @@ import java.util.List;
 public class EstiloDAO {
     public List<Estilo> listarEstilos() {
         List<Estilo> estilos = new ArrayList<>();
-        String sql = "SELECT id_estilo, nome, descricao, nivel_dificuldade "
+        String sql = "SELECT id_estilo, nome, descricao, nivel_dificuldade, imagem "
                 + "FROM estilos";
         try (Connection conexao = Conexao.conectar();
              PreparedStatement stmt = conexao.prepareStatement(sql);
              ResultSet resultado = stmt.executeQuery()) {
             while (resultado.next()) {
-                Estilo estilo = new Estilo(resultado.getInt("id_estilo"), resultado.getString("nome"), resultado.getString("descricao"));
+                Estilo estilo = new Estilo(resultado.getInt("id_estilo"), resultado.getString("nome"), resultado.getString("descricao"), resultado.getString("imagem"));
                 estilo.setNivelDificuldade(resultado.getString("nivel_dificuldade"));
                 estilos.add(estilo);
             }
@@ -30,7 +30,7 @@ public class EstiloDAO {
         return estilos;
     }
     public Estilo buscarPorId(int idEstilo) {
-        String sql = "SELECT id_estilo, nome, descricao "
+        String sql = "SELECT id_estilo, nome, descricao, imagem "
                 + "FROM estilos WHERE id_estilo = ?";
         try (Connection conexao = Conexao.conectar();
              PreparedStatement stmt = conexao.prepareStatement(sql)) {
@@ -40,7 +40,8 @@ public class EstiloDAO {
                     return new Estilo(
                             r.getInt("id_estilo"),
                             r.getString("nome"),
-                            r.getString("descricao")
+                            r.getString("descricao"),
+                            r.getString("imagem")
                     );
                 }
             }

@@ -13,7 +13,7 @@
 <AnchorPane prefHeight="1080.0" prefWidth="1920.0" style="-fx-background-color: #E2E4DD; -fx-font-size: 50;" styleClass="fundo-principal" stylesheets="@../resources/style.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.estiloController">
    <children>
       <fx:include source="menuLateral.fxml" />
-      <ImageView fx:id="imgEstilo" fitHeight="545.0" fitWidth="612.0" layoutX="494.0" layoutY="250.0" pickOnBounds="true" preserveRatio="true" />
+      <ImageView fx:id="imgEstilo" fitHeight="545.0" fitWidth="612.0" layoutX="492.0" layoutY="176.0" pickOnBounds="true" preserveRatio="true" />
       <Button contentDisplay="TOP" layoutX="467.0" layoutY="22.0" mnemonicParsing="false" onAction="#voltarTelaInicial" prefHeight="81.0" prefWidth="114.0" style="-fx-background-radius: 40; -fx-font-size: 38;" text="←" textFill="#d59c30">
          <font>
             <Font size="55.0" />
@@ -103,11 +103,11 @@
             </Text>
          </children>
       </VBox>
-      <Label layoutX="518.0" layoutY="786.0" styleClass="subtitulo" text="Suas obras" textFill="#ca5617">
+      <Label layoutX="514.0" layoutY="755.0" styleClass="subtitulo" text="Suas obras" textFill="#ca5617">
          <font>
             <Font size="40.0" />
          </font></Label>
-      <HBox fx:id="caixaObras" layoutX="553.0" layoutY="860.0" prefHeight="199.0" prefWidth="1094.0">
+      <HBox fx:id="caixaObras" layoutX="513.0" layoutY="836.0" prefHeight="199.0" prefWidth="1094.0">
          <children>
             <ImageView fitHeight="163.0" fitWidth="213.0" pickOnBounds="true" preserveRatio="true" />
             <ImageView fitHeight="186.0" fitWidth="273.0" pickOnBounds="true" preserveRatio="true">

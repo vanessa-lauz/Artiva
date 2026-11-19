@@ -14,10 +14,9 @@ import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
-import javafx.scene.layout.HBox;
-import javafx.scene.layout.StackPane;
-import javafx.scene.layout.FlowPane;
+import javafx.scene.layout.*;
 import javafx.scene.text.Text;
+import javafx.scene.text.TextAlignment;
 import javafx.stage.Stage;
 import model.Autor;
 import model.Estilo;
@@ -33,6 +32,7 @@ public class estiloController {
     private static final int LINHAS = 2;                    // 2 linhas por página
     private static final int POR_PAGINA = COLUNAS * LINHAS; // 6 cartões por página
 
+    @FXML private VBox obraFrame;
     @FXML private Text txtNome;
     @FXML private ImageView imgEstilo;
     @FXML private Text txtDescricao;
@@ -50,7 +50,8 @@ public class estiloController {
     public void setEstilo(Estilo estilo) {
         String nome = estilo.getNome();           //+ " (" + estilo.getPeriodo() + ")";
         txtNome.setText(nome);
-        //preencherImagem(estilo);
+        preencherImagem(estilo);
+        preencherObras(estilo);
         txtDescricao.setText(estilo.getDescricao());
 
         // busca no banco TODAS as obras DESTE autor (pelo id_autor)
@@ -59,18 +60,18 @@ public class estiloController {
         preencherObras(estilo);*/
     }
 
-   /* private void preencherImagem(Estilo estilo) {
+   private void preencherImagem(Estilo estilo) {
         InputStream arquivo = null;
-        if (estilo.getImagem() != null) { // autor sem imagem no banco: imagem = NULL
+        if (estilo.getImagem() != null) { // estilo sem imagem no banco: imagem = NULL
             arquivo = getClass().getResourceAsStream("/resources/images/" + estilo.getImagem());
         }
         if (arquivo != null) {
-            imagemEstilo.setImage(new Image(arquivo));
+            imgEstilo.setImage(new Image(arquivo));
         } else {
             System.out.println("Imagem não encontrada para o autor: " + estilo.getNome());
-            imagemEstilo.setImage(null); // sem imagem, mas a tela não quebra
+            imgEstilo.setImage(null); // sem imagem, mas a tela não quebra
         }
-    }*/
+    }
 
     @FXML
     public void initialize() {
@@ -245,6 +246,44 @@ public class estiloController {
             e.printStackTrace();
         }
     }
+    private void preencherObras(Estilo estilo) {
+        caixaObras.getChildren().clear();
+        caixaObras.setSpacing(15);
+        List<Obra> obras = new ObraDAO().listarPorEstilo(estilo.getIdEstilo());
+        if (obras.isEmpty()) {
+            caixaObras.getChildren().add(new Label("Nenhuma obra cadastrada para este estilo."));
+            return;
+        }
+        for (Obra obra : obras) {
+            caixaObras.getChildren().add(criarCartaoObra(obra));
+        }
+    }
+    private VBox criarCartaoObra(Obra obra) {
+        ImageView img = new ImageView();
+        img.setFitWidth(160);
+        img.setFitHeight(200);
+        img.setPreserveRatio(true);
+
+        if (obra.getImagem() != null) {
+            InputStream arquivo = getClass().getResourceAsStream("/resources/images/" + obra.getImagem());
+            if (arquivo != null) {
+                img.setImage(new Image(arquivo));
+            } else {
+                System.out.println("Imagem da obra não encontrada: " + obra.getImagem());
+            }
+        }
+        Label nomeObra = new Label(obra.getNome());
+        nomeObra.setWrapText(true);
+        nomeObra.setMinHeight(Region.USE_PREF_SIZE);
+        nomeObra.setMaxWidth(180);
+        nomeObra.setTextAlignment(TextAlignment.CENTER);
+        nomeObra.setStyle("-fx-font-size: 18;");
+
+        obraFrame = new VBox(8, img, nomeObra);
+        obraFrame.setAlignment(Pos.CENTER);
+        return obraFrame;
+    }
+
 
     @FXML
     private void proximaPagina() {

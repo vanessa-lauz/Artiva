@@ -7,12 +7,14 @@ public class Estilo {
     private String nome;
     private String descricao;
     private String nivelDificuldade;
+    private String imagem;
     private List<Material>materiais;//variável materiais vai ser uma lista da classe model.Material
-    public Estilo(int idEstilo, String nomeEstilo, String descricaoEstilo){//constructor
+    public Estilo(int idEstilo, String nomeEstilo, String descricaoEstilo, String imagem){//constructor
         this.idEstilo = idEstilo;
         this.nome= nomeEstilo;
         this.descricao= descricaoEstilo;
         this.materiais=new ArrayList<>();
+        this.imagem=imagem;
     }
     public String getNivelDificuldade() {
         return nivelDificuldade;
@@ -40,6 +42,12 @@ public class Estilo {
     }
     public int getIdEstilo() {
         return idEstilo;
+    }
+    public String getImagem() {
+        return imagem;
+    }
+    public void setImagem(String imagem) {
+        this.imagem = imagem;
     }
     public List<Material> consultarMateriais(){
         for (int i=0; i< materiais.size(); i++){
