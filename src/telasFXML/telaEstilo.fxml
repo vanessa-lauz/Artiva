@@ -42,32 +42,6 @@
                </children>
             </VBox>
             <HBox prefHeight="145.0" prefWidth="700.0" spacing="50.0">
-               <children>
-                  <VBox prefHeight="145.0" prefWidth="413.0">
-                     <children>
-                        <VBox prefHeight="145.0" prefWidth="443.0">
-                           <children>
-                              <Label prefHeight="70.0" prefWidth="115.0" styleClass="subtitulo" text="Estilo" textFill="#1e1e1e">
-                                 <font>
-                                    <Font name="Candara" size="36.0" />
-                                 </font>
-                                 <VBox.margin>
-                                    <Insets />
-                                 </VBox.margin>
-                              </Label>
-                              <Label prefHeight="68.0" prefWidth="348.0" styleClass="subtitulo2" text="nome" textFill="#1e1e1e">
-                                 <font>
-                                    <Font name="Century Gothic" size="33.0" />
-                                 </font>
-                                 <padding>
-                                    <Insets top="-30.0" />
-                                 </padding>
-                              </Label>
-                           </children>
-                        </VBox>
-                     </children>
-                  </VBox>
-               </children>
                <VBox.margin>
                   <Insets top="12.0" />
                </VBox.margin>

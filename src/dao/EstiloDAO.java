@@ -51,4 +51,29 @@ public class EstiloDAO {
         }
         return null;
     }
+    public List<Estilo> listarPorNivel(String nivel) {
+        List<Estilo> lista = new ArrayList<>();
+        String sql = "SELECT * FROM estilos WHERE nivel_dificuldade = ?";
+
+        try (Connection conn = Conexao.conectar();// o mesmo que o AutorDAO usa
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+
+            stmt.setString(1, nivel);
+            ResultSet rs = stmt.executeQuery();
+
+            while (rs.next()) {
+                Estilo estilo = new Estilo(
+                        rs.getInt("id_estilo"),
+                        rs.getString("nome"),
+                        rs.getString("descricao"),
+                        rs.getString("imagem")
+                );
+                estilo.setNivelDificuldade(rs.getString("nivel_dificuldade"));
+                lista.add(estilo);
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return lista;   // lista vazia se não achar
+    }
 }

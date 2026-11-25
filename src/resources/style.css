@@ -1,66 +1,82 @@
 .titulo {
-    -fx-font-family: "Viaoda Libre";
-    -fx-font-size: 65px;
-    -fx-text-fill: #ca5617;
+   -fx-font-family: "Viaoda Libre";
+   -fx-font-size: 65px;
+   -fx-text-fill: #ca5617;
 }
 .subtitulo {
-    -fx-font-family: "Cormorant Garamond";
-    -fx-font-size: 48px;
+   -fx-font-family: "Cormorant Garamond";
+   -fx-font-size: 48px;
 }
 .subtitulo2 {
-    -fx-font-family: "Cormorant Garamond";
-    -fx-font-size: 38px;
+   -fx-font-family: "Cormorant Garamond";
+   -fx-font-size: 38px;
 }
 .corpo-texto {/*classe css para corpo do texto*/
-    -fx-font-family: "Open Sans";
-    -fx-font-size: 26px;
+   -fx-font-family: "Open Sans";
+   -fx-font-size: 26px;
 }
+.nomeVbox{
+   -fx-font-family: "Cormorant Garamond";
+   -fx-font-size: 16px;
+   -fx-text-fill: #BF7432;
+   -fx-font-weight: 800;
+}
+
 .corpo-texto-negrito{
-    -fx-font-family: "Open Sans";
-    -fx-font-size: 26px;
-    -fx-font-weight: 800;
+   -fx-font-family: "Open Sans";
+   -fx-font-size: 26px;
+   -fx-font-weight: 800;
 }
 .fundo-principal {
-    -fx-background-color: #E2E4DD;
+   -fx-background-color: #E2E4DD;
 }
 .menuLateral-container {
-    -fx-background-color: #F2F3F1;
+   -fx-background-color: #F2F3F1;
 }
 .menu-botao {
-    -fx-alignment: CENTER-LEFT;
-    -fx-text-alignment: LEFT;
-    -fx-font-family: "Cormorant Garamond";
-    -fx-background-color: transparent;
-    -fx-text-fill: #BF7432;
-    -fx-min-height: 45px;
-    -fx-pref-height: 45px;
-    -fx-pref-width: 430px;
-    -fx-max-width: 430px;
-    -fx-padding: 5px 0px 5px 5px;
-    -fx-font-size: 25px;
+   -fx-alignment: CENTER-LEFT;
+   -fx-text-alignment: LEFT;
+   -fx-font-family: "Cormorant Garamond";
+   -fx-background-color: transparent;
+   -fx-text-fill: #BF7432;
+   -fx-min-height: 45px;
+   -fx-pref-height: 45px;
+   -fx-pref-width: 430px;
+   -fx-max-width: 430px;
+   -fx-padding: 5px 0px 5px 5px;
+   -fx-font-size: 25px;
 }
+
 
 .menu-botao:hover {
-    -fx-background-color: #F4E6D5;
+   -fx-background-color: #F4E6D5;
 }
+
 
 .menu-ativo {
-    -fx-background-color: #D59030 !important;
-    -fx-text-fill: white;
+   -fx-background-color: #D59030 !important;
+   -fx-text-fill: white;
 }
 
+
 #btnConfiguracoes {
-    -fx-font-weight: bold;
-    -fx-padding: 5px 0px 5px 5px;
-    -fx-pref-width: 420px;
-    -fx-max-width: 420px;
+   -fx-font-weight: bold;
+   -fx-padding: 5px 0px 5px 5px;
+   -fx-pref-width: 420px;
+   -fx-max-width: 420px;
+}
+
+.botao-normal{
+-fx-font-family: "Cormorant Garamond";
+-fx-font-size: 20px;
+-fx-font-weight: 700;
 }
 
 .tela-visual {
-    -fx-background-color: #F2F3F1;
-    -fx-background-radius: 12px;
-    -fx-border-radius: 12px;
-    -fx-border-color: #D59030;
-    -fx-border-width: 1px;
-    -fx-padding: 15px;
+   -fx-background-color: #F2F3F1;
+   -fx-background-radius: 12px;
+   -fx-border-radius: 12px;
+   -fx-border-color: #D59030;
+   -fx-border-width: 1px;
+   -fx-padding: 15px;
 }

@@ -22,7 +22,7 @@ import java.io.InputStream;
 import java.util.List;
 
 public class explorarController {
-    private static final int COLUNAS = 4;                   // cartões por linha
+    private static final int COLUNAS = 3;                   // cartões por linha
     private static final int LINHAS = 2;                    // linhas por página
     private static final int POR_PAGINA = COLUNAS * LINHAS; // 6 cartões por página
 

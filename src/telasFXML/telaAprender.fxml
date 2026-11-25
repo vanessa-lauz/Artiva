@@ -18,25 +18,50 @@
             <Font size="55.0" />
          </font>
       </Button>
-      <Label layoutX="537.0" layoutY="132.0" styleClass="titulo" stylesheets="@../resources/style.css" text="Recomendações" />
-      <HBox layoutX="515.0" layoutY="232.0" prefHeight="286.0" prefWidth="1248.0">
+      <Label layoutX="499.0" layoutY="137.0" styleClass="titulo" stylesheets="@../resources/style.css" text="Recomendações" />
+      <HBox layoutX="481.0" layoutY="232.0" prefHeight="620.0" prefWidth="1404.0" spacing="50.0">
          <children>
-            <Pane prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: FFF8F2;">
+            <Pane prefHeight="618.0" prefWidth="434.0" style="-fx-background-color: FFF8F2;">
                <children>
-                  <ImageView fitHeight="324.0" fitWidth="242.0" layoutX="-33.0" layoutY="-24.0" pickOnBounds="true" preserveRatio="true">
+                  <ImageView fitHeight="618.0" fitWidth="434.0" pickOnBounds="true" preserveRatio="true">
                      <image>
-                        <Image url="@../resources/images/moldura.png" />
+                        <Image url="@../resources/images/Rectangle%202.png" />
                      </image>
                   </ImageView>
+                  <ImageView fx:id="estiloPreview" fitHeight="505.0" fitWidth="361.0" layoutX="36.0" layoutY="86.0" pickOnBounds="true" preserveRatio="true" />
+                  <Label fx:id="nomeEstilo" alignment="CENTER" layoutX="10.0" layoutY="17.0" maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="57.0" prefWidth="411.0" styleClass="titulo" stylesheets="@../resources/style.css" text="Label" textAlignment="CENTER" />
                </children>
             </Pane>
-            <Pane prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: FFF8F2;">
+            <Pane prefHeight="618.0" prefWidth="434.0" style="-fx-background-color: FFF8F2;">
                <opaqueInsets>
                   <Insets />
                </opaqueInsets>
                <HBox.margin>
-                  <Insets left="100.0" />
+                  <Insets />
                </HBox.margin>
+               <children>
+                  <ImageView fitHeight="618.0" fitWidth="434.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../resources/images/Rectangle%202.png" />
+                     </image>
+                  </ImageView>
+                  <ImageView fx:id="estiloPreview1" fitHeight="516.0" fitWidth="361.0" layoutX="36.0" layoutY="86.0" pickOnBounds="true" preserveRatio="true" />
+                  <Label fx:id="nomeEstilo2" alignment="CENTER" layoutX="10.0" layoutY="17.0" maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="57.0" prefWidth="411.0" styleClass="titulo" stylesheets="@../resources/style.css" text="Label" textAlignment="CENTER" />
+               </children>
+            </Pane>
+            <Pane prefHeight="618.0" prefWidth="434.0" style="-fx-background-color: FFF8F2;">
+               <opaqueInsets>
+                  <Insets />
+               </opaqueInsets>
+               <children>
+                  <ImageView fitHeight="618.0" fitWidth="434.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../resources/images/Rectangle%202.png" />
+                     </image>
+                  </ImageView>
+                  <ImageView fx:id="estiloPreview2" fitHeight="516.0" fitWidth="361.0" layoutX="36.0" layoutY="86.0" pickOnBounds="true" preserveRatio="true" />
+                  <Label fx:id="nomeEstilo3" alignment="CENTER" layoutX="10.0" layoutY="17.0" maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="57.0" prefWidth="411.0" styleClass="titulo" stylesheets="@../resources/style.css" text="Label" textAlignment="CENTER" />
+               </children>
             </Pane>
          </children></HBox>
    </children>

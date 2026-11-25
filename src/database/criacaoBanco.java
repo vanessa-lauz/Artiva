@@ -239,13 +239,13 @@ public class criacaoBanco {
                     stmtInserir.setString(1, "Impressionismo");
                     stmtInserir.setString(2, "Estilo focado em capturar luz e movimento com pinceladas soltas.");
                     stmtInserir.setString(3, "INICIANTE");
-                    stmtInserir.setString(4, null);
+                    stmtInserir.setString(4, "impressionismoPreview.png");
                     stmtInserir.addBatch();
 
                     //      2
                     stmtInserir.setString(1, "Cubismo");
                     stmtInserir.setString(2, "Estilo que decompõe formas em formas geométricas.");
-                    stmtInserir.setString(3, "INTERMEDIARIO");
+                    stmtInserir.setString(3, "INICIANTE");
                     stmtInserir.setString(4, "cubismoPreview.png");
                     stmtInserir.addBatch();
 
@@ -274,7 +274,7 @@ public class criacaoBanco {
                     stmtInserir.setString(1, "Pop Art");
                     stmtInserir.setString(2, "Movimento artístico que utiliza cores vibrantes e elementos da cultura popular.");
                     stmtInserir.setString(3, "INICIANTE");
-                    stmtInserir.setString(4, null);
+                    stmtInserir.setString(4, "popArt1.jpg");
                     stmtInserir.addBatch();
 
                     //      7
@@ -294,7 +294,7 @@ public class criacaoBanco {
                     //      9
                     stmtInserir.setString(1, "Romantismo");
                     stmtInserir.setString(2, "Movimento que valoriza emoções, sentimentos, natureza e dramaticidade.");
-                    stmtInserir.setString(3, "AVANCADO");
+                    stmtInserir.setString(3, "AVANÇADO");
                     stmtInserir.setString(4, null);
                     stmtInserir.addBatch();
 
@@ -319,6 +319,100 @@ public class criacaoBanco {
 
         } catch (SQLException e) {
             System.out.println("Erro ao inserir estilos:");
+            System.out.println(e.getMessage());
+        }
+    }
+
+    private static void criarTabelaAutores() {
+        String sqlAutores = "CREATE TABLE IF NOT EXISTS autores (" +
+                "id_autor INT AUTO_INCREMENT PRIMARY KEY," +
+                "nome VARCHAR(100) NOT NULL," +
+                "biografia TEXT NOT NULL," +
+                "periodo VARCHAR(100) NOT NULL," +
+                "nacionalidade VARCHAR(50) NOT NULL," +
+                "imagem VARCHAR(100) NOT NULL" +
+                ")";
+
+        try (Connection conexao = Conexao.conectar();
+             Statement stmt = conexao.createStatement()) {
+
+            stmt.executeUpdate(sqlAutores);
+            System.out.println("Tabela 'autores' verificada/criada com sucesso!");
+
+        } catch (SQLException e) {
+            System.out.println("Erro ao criar tabela autores:");
+            System.out.println(e.getMessage());
+        }
+    }
+
+    private static void inserirAutoresSeVazia() {
+        String sqlVerificar = "SELECT COUNT(*) as total FROM autores";
+        String sqlInserir = "INSERT INTO autores (nome, biografia, periodo, nacionalidade, imagem) VALUES (?, ?, ?, ?, ?)";
+
+        try (Connection conexao = Conexao.conectar();
+             Statement stmt = conexao.createStatement()) {
+
+            var resultado = stmt.executeQuery(sqlVerificar);
+            resultado.next();
+
+            if (resultado.getInt("total") == 0) {
+                try (var stmtInserir = conexao.prepareStatement(sqlInserir)) {
+
+                    //      Autor 1
+                    stmtInserir.setString(1, "Claude Monet");
+                    stmtInserir.setString(2, "Pintor impressionista francês, conhecido pelas séries de nenúfares e jardins.");
+                    stmtInserir.setString(3, "1840-1926");
+                    stmtInserir.setString(4, "França");
+                    stmtInserir.setString(5, "monet5.jpg");
+                    stmtInserir.addBatch();
+
+                    //      Autor 2
+                    stmtInserir.setString(1, "Vincent van Gogh");
+                    stmtInserir.setString(2, "Pintor holandês pós-impressionista com estilo expressivo e cores vibrantes.");
+                    stmtInserir.setString(3, "1853-1890");
+                    stmtInserir.setString(4, "Holanda");
+                    stmtInserir.setString(5, "vangogh2.jpg");
+                    stmtInserir.addBatch();
+
+                    //      Autor 3
+                    stmtInserir.setString(1, "Pablo Picasso");
+                    stmtInserir.setString(2, "Pintor espanhol, co-fundador do cubismo, revolucionou a arte moderna.");
+                    stmtInserir.setString(3, "1881-1973");
+                    stmtInserir.setString(4, "Espanha");
+                    stmtInserir.setString(5, "picasso1.jpg");
+                    stmtInserir.addBatch();
+
+                    //      Autor 4
+                    stmtInserir.setString(1, "Edvard Munch");
+                    stmtInserir.setString(2, "Pintor norueguês expressionista, autor do famoso 'O Grito'.");
+                    stmtInserir.setString(3, "1863-1944");
+                    stmtInserir.setString(4, "Noruega");
+                    stmtInserir.setString(5, "munch2.jpg");
+                    stmtInserir.addBatch();
+
+                    //      Autor 5
+                    stmtInserir.setString(1, "Frida Kahlo");
+                    stmtInserir.setString(2, "Pintora mexicana conhecida por seus autorretratos e obras surrealistas.");
+                    stmtInserir.setString(3, "1907-1954");
+                    stmtInserir.setString(4, "México");
+                    stmtInserir.setString(5, "frida1.jpg");
+                    stmtInserir.addBatch();
+
+                    //      Autor 6
+                    stmtInserir.setString(1, "Tarsila do Amaral");
+                    stmtInserir.setString(2, "Pintora e escultora brasileira");
+                    stmtInserir.setString(3, "1886-1973");
+                    stmtInserir.setString(4, "Brasil");
+                    stmtInserir.setString(5, "tarsila2.jpg");
+                    stmtInserir.addBatch();
+
+                    stmtInserir.executeBatch();
+                    System.out.println("Autores inseridos com sucesso!");
+                }
+            }
+
+        } catch (SQLException e) {
+            System.out.println("Erro ao inserir autores:");
             System.out.println(e.getMessage());
         }
     }
@@ -396,101 +490,6 @@ public class criacaoBanco {
             System.out.println(e.getMessage());
         }
     }
-
-    private static void criarTabelaAutores() {
-        String sqlAutores = "CREATE TABLE IF NOT EXISTS autores (" +
-                "id_autor INT AUTO_INCREMENT PRIMARY KEY," +
-                "nome VARCHAR(100) NOT NULL," +
-                "biografia TEXT NOT NULL," +
-                "periodo VARCHAR(100) NOT NULL," +
-                "nacionalidade VARCHAR(50) NOT NULL," +
-                "imagem VARCHAR(100) NOT NULL" +
-                ")";
-
-        try (Connection conexao = Conexao.conectar();
-             Statement stmt = conexao.createStatement()) {
-
-            stmt.executeUpdate(sqlAutores);
-            System.out.println("Tabela 'autores' verificada/criada com sucesso!");
-
-        } catch (SQLException e) {
-            System.out.println("Erro ao criar tabela autores:");
-            System.out.println(e.getMessage());
-        }
-    }
-
-    private static void inserirAutoresSeVazia() {
-        String sqlVerificar = "SELECT COUNT(*) as total FROM autores";
-        String sqlInserir = "INSERT INTO autores (nome, biografia, periodo, nacionalidade, imagem) VALUES (?, ?, ?, ?, ?)";
-
-        try (Connection conexao = Conexao.conectar();
-             Statement stmt = conexao.createStatement()) {
-
-            var resultado = stmt.executeQuery(sqlVerificar);
-            resultado.next();
-
-            if (resultado.getInt("total") == 0) {
-                try (var stmtInserir = conexao.prepareStatement(sqlInserir)) {
-
-                    //      Autor 1
-                    stmtInserir.setString(1, "Claude Monet");
-                    stmtInserir.setString(2, "Pintor impressionista francês, conhecido pelas séries de nenúfares e jardins.");
-                    stmtInserir.setString(3, "1840-1926");
-                    stmtInserir.setString(4, "França");
-                    stmtInserir.setString(5, "monet2.png");
-                    stmtInserir.addBatch();
-
-                    //      Autor 2
-                    stmtInserir.setString(1, "Vincent van Gogh");
-                    stmtInserir.setString(2, "Pintor holandês pós-impressionista com estilo expressivo e cores vibrantes.");
-                    stmtInserir.setString(3, "1853-1890");
-                    stmtInserir.setString(4, "Holanda");
-                    stmtInserir.setString(5, "vangogh2.jpg");
-                    stmtInserir.addBatch();
-
-                    //      Autor 3
-                    stmtInserir.setString(1, "Pablo Picasso");
-                    stmtInserir.setString(2, "Pintor espanhol, co-fundador do cubismo, revolucionou a arte moderna.");
-                    stmtInserir.setString(3, "1881-1973");
-                    stmtInserir.setString(4, "Espanha");
-                    stmtInserir.setString(5, "picasso1.jpg");
-                    stmtInserir.addBatch();
-
-                    //      Autor 4
-                    stmtInserir.setString(1, "Edvard Munch");
-                    stmtInserir.setString(2, "Pintor norueguês expressionista, autor do famoso 'O Grito'.");
-                    stmtInserir.setString(3, "1863-1944");
-                    stmtInserir.setString(4, "Noruega");
-                    stmtInserir.setString(5, "munch2.jpg");
-                    stmtInserir.addBatch();
-
-                    //      Autor 5
-                    stmtInserir.setString(1, "Frida Kahlo");
-                    stmtInserir.setString(2, "Pintora mexicana conhecida por seus autorretratos e obras surrealistas.");
-                    stmtInserir.setString(3, "1907-1954");
-                    stmtInserir.setString(4, "México");
-                    stmtInserir.setString(5, "frida1.jpg");
-                    stmtInserir.addBatch();
-
-                    //      Autor 6
-                    stmtInserir.setString(1, "Tarsila do Amaral");
-                    stmtInserir.setString(2, "Pintora e escultora brasileira");
-                    stmtInserir.setString(3, "1886-1973");
-                    stmtInserir.setString(4, "Brasil");
-                    stmtInserir.setString(5, "tarsila2.jpg");
-                    stmtInserir.addBatch();
-
-                    stmtInserir.executeBatch();
-                    System.out.println("Autores inseridos com sucesso!");
-                }
-            }
-
-        } catch (SQLException e) {
-            System.out.println("Erro ao inserir autores:");
-            System.out.println(e.getMessage());
-        }
-    }
-
 
     private static void criarTabelaTecnicas() {
         String sqlTecnicas = "CREATE TABLE IF NOT EXISTS tecnicas (" +

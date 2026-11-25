@@ -21,7 +21,7 @@
                   <Insets />
                </VBox.margin>
             </Button>
-            <Button fx:id="btnExplorar" alignment="BOTTOM_LEFT" layoutX="10.0" layoutY="10.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#btnExplorar" prefHeight="48.0" prefWidth="469.0" style="-fx-background-color: transparent;" styleClass="menu-botao" text="Explorar" textFill="#bf7432">
+            <Button fx:id="btnExplorar" alignment="BOTTOM_LEFT" layoutX="10.0" layoutY="10.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#btnExplorar" prefHeight="48.0" prefWidth="426.0" style="-fx-background-color: transparent;" styleClass="menu-botao" text="Explorar" textFill="#bf7432">
                <font>
                   <Font name="Bodoni Bk BT Book" size="25.0" />
                </font>
