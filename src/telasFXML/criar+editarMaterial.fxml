@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.VBox?>
+
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="1080.0" prefWidth="1920.0" styleClass="fundo-principal" stylesheets="@../resources/style.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.criarMaterial">
+    <children>
+        <fx:include source="menuLateral.fxml" />
+      <VBox layoutX="620.0" layoutY="173.0" prefHeight="524.0" prefWidth="745.0" spacing="10.0">
+         <children>
+            <Pane prefHeight="164.0" prefWidth="736.0">
+               <children>
+                  <VBox prefHeight="169.0" prefWidth="732.0">
+                     <children>
+                        <Label prefHeight="96.0" prefWidth="231.0" styleClass="titulo" stylesheets="@../resources/style.css" text="Nome  *" />
+                        <TextField fx:id="txtNome" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="60.0" prefWidth="716.0" />
+                     </children>
+                  </VBox>
+               </children>
+            </Pane>
+            <Pane prefHeight="164.0" prefWidth="736.0">
+               <children>
+                  <VBox prefHeight="169.0" prefWidth="732.0">
+                     <children>
+                        <Label prefHeight="96.0" prefWidth="273.0" styleClass="titulo" stylesheets="@../resources/style.css" text="Descrição" />
+                        <TextField fx:id="txtDescricao" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="60.0" prefWidth="716.0" />
+                     </children>
+                  </VBox>
+               </children>
+            </Pane>
+            <Pane prefHeight="164.0" prefWidth="736.0">
+               <children>
+                  <VBox prefHeight="169.0" prefWidth="732.0">
+                     <children>
+                        <Label prefHeight="96.0" prefWidth="234.0" styleClass="titulo" stylesheets="@../resources/style.css" text="Tipo" />
+                        <ComboBox fx:id="comboTipo" prefHeight="57.0" prefWidth="337.0" />
+                     </children>
+                  </VBox>
+               </children>
+            </Pane>
+         </children>
+      </VBox>
+      <HBox layoutX="1517.0" layoutY="32.0" prefHeight="143.0" prefWidth="367.0" spacing="70.0">
+         <children>
+            <Pane prefHeight="143.0" prefWidth="150.0">
+               <children>
+                  <ImageView fitHeight="150.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../resources/images/Save.png" />
+                     </image>
+                  </ImageView>
+                  <Button fx:id="btnSalvar" mnemonicParsing="false" prefHeight="143.0" prefWidth="150.0" style="-fx-background-color: transparent;" />
+               </children>
+            </Pane>
+            <Pane prefHeight="143.0" prefWidth="150.0">
+               <children>
+                  <ImageView fitHeight="150.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../resources/images/cancel.png" />
+                     </image>
+                  </ImageView>
+                  <Button fx:id="btnCancelar" mnemonicParsing="false" prefHeight="143.0" prefWidth="150.0" style="-fx-background-color: transparent;" />
+               </children>
+            </Pane>
+         </children>
+      </HBox>
+      <VBox layoutX="1425.0" layoutY="258.0" prefHeight="432.0" prefWidth="430.0">
+         <children>
+            <BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="252.0" prefWidth="410.0">
+               <center>
+                  <ImageView fitHeight="272.0" fitWidth="300.0" pickOnBounds="true" preserveRatio="true" BorderPane.alignment="CENTER">
+                     <image>
+                        <Image url="@../resources/images/imageIcon2.png" />
+                     </image>
+                  </ImageView>
+               </center>
+               <top>
+                  <Pane prefHeight="5.0" prefWidth="272.0" style="-fx-background-color: D59C30;" BorderPane.alignment="CENTER" />
+               </top>
+               <left>
+                  <Pane prefHeight="272.0" prefWidth="5.0" style="-fx-background-color: D59C30;" BorderPane.alignment="CENTER" />
+               </left>
+               <right>
+                  <Pane prefHeight="272.0" prefWidth="5.0" style="-fx-background-color: D59C30;" BorderPane.alignment="CENTER" />
+               </right>
+               <bottom>
+                  <Pane prefHeight="5.0" prefWidth="430.0" style="-fx-background-color: D59C30;" BorderPane.alignment="CENTER" />
+               </bottom>
+            </BorderPane>
+            <HBox prefHeight="143.0" prefWidth="432.0" spacing="70.0">
+               <children>
+                  <Pane prefHeight="143.0" prefWidth="150.0">
+                     <children>
+                        <ImageView fitHeight="150.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@../resources/images/addIcon.png" />
+                           </image>
+                        </ImageView>
+                        <Button fx:id="btnEscolherIMG" mnemonicParsing="false" prefHeight="143.0" prefWidth="169.0" style="-fx-background-color: transparent;" />
+                     </children>
+                  </Pane>
+                  <Pane prefHeight="143.0" prefWidth="150.0">
+                     <children>
+                        <ImageView fitHeight="150.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@../resources/images/removerIcon.png" />
+                           </image>
+                        </ImageView>
+                        <Button fx:id="btnRemoverIMG" mnemonicParsing="false" prefHeight="143.0" prefWidth="150.0" style="-fx-background-color: transparent;" />
+                     </children>
+                  </Pane>
+               </children>
+               <VBox.margin>
+                  <Insets left="30.0" top="30.0" />
+               </VBox.margin>
+            </HBox>
+         </children>
+      </VBox>
+    </children>
+</AnchorPane>

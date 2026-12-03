@@ -27,6 +27,12 @@
    -fx-font-size: 26px;
    -fx-font-weight: 800;
 }
+.labelNomes{
+-fx-font-family: "Cormorant Garamond";
+-fx-font-size: 30px;
+-fx-font-weight: 800;
+-fx-text-fill: #B8702D;
+}
 .fundo-principal {
    -fx-background-color: #E2E4DD;
 }
@@ -47,7 +53,6 @@
    -fx-font-size: 25px;
 }
 
-
 .menu-botao:hover {
    -fx-background-color: #F4E6D5;
 }
@@ -57,7 +62,6 @@
    -fx-background-color: #D59030 !important;
    -fx-text-fill: white;
 }
-
 
 #btnConfiguracoes {
    -fx-font-weight: bold;

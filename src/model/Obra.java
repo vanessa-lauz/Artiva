@@ -27,6 +27,9 @@ public class Obra {
         this.idTecnica = idTecnica;
         this.tecnica = tecnica;
     }
+    public Obra(String nome){
+        this.nome= nome;
+    }
     public int getIdObra() {
         return idObra;
     }

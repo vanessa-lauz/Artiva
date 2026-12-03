@@ -1,3 +1,4 @@
+import dao.AutorDAO;
 import database.criacaoBanco;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
@@ -5,6 +6,7 @@ import javafx.scene.Scene;
 import javafx.scene.text.Font;
 import javafx.stage.Stage;
 import dao.sessaoUsuario;
+import model.Autor;
 
 public class Main extends Application {
     private void carregarFontes(){
@@ -14,7 +16,7 @@ public class Main extends Application {
     }
     @Override
     public void start(Stage stage) {
-        //criacaoBanco.apagarBanco();
+        criacaoBanco.apagarBanco();
         criacaoBanco.criarTabelasSeNaoExistem();
         carregarFontes();
         stage.setTitle("Artiva");

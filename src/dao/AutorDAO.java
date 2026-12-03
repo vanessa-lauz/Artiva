@@ -1,5 +1,6 @@
 package dao;
 
+import util.daoUtil;
 import model.Estilo;
 import database.Conexao;
 import model.Autor;
@@ -12,13 +13,14 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class AutorDAO {
-
     public List<Autor> listarTodos() {
-
         List<Autor> autores = new ArrayList<>();
-
-        String sql = "SELECT id_autor, nome, biografia, periodo, nacionalidade, imagem "
-                + "FROM autores";
+        String sql = "SELECT id_autor, nome, biografia, periodo, nacionalidade, imagem FROM autores";
+        String sqlEstilos = "SELECT e.id_estilo, e.nome, e.descricao, e.periodo, e.imagem, "
+                + "e.nivel_dificuldade, ae.principal "
+                + "FROM autor_estilo ae "
+                + "JOIN estilos e ON ae.id_estilo = e.id_estilo "
+                + "WHERE ae.id_autor = ?";
 
         try (Connection conexao = Conexao.conectar();
              PreparedStatement stmt = conexao.prepareStatement(sql);
@@ -33,29 +35,28 @@ public class AutorDAO {
                         resultado.getString("nacionalidade"),
                         resultado.getString("imagem")
                 );
-                String sqlEstilos = "SELECT e.id_estilo, e.nome, e.descricao, ae.principal "
-                        + "FROM autor_estilo ae "
-                        + "JOIN estilos e ON ae.id_estilo = e.id_estilo "
-                        + "WHERE ae.id_autor = ?";
 
                 try (PreparedStatement stmtEstilos = conexao.prepareStatement(sqlEstilos)) {
                     stmtEstilos.setInt(1, autor.getIdAutor());
-                    try (ResultSet resultadoEstilos = stmtEstilos.executeQuery()) {
-                        while (resultadoEstilos.next()) {
+                    try (ResultSet rs = stmtEstilos.executeQuery()) {
+                        while (rs.next()) {
                             Estilo estilo = new Estilo(
-                                    resultadoEstilos.getInt("id_estilo"),
-                                    resultadoEstilos.getString("nome"),
-                                    resultadoEstilos.getString("descricao"),
-                                    resultadoEstilos.getString("imagem"));
-                            if (resultadoEstilos.getBoolean("principal")) {
+                                    rs.getInt("id_estilo"),
+                                    rs.getString("nome"),
+                                    rs.getString("descricao"),
+                                    rs.getString("periodo"),
+                                    rs.getString("imagem"),
+                                    rs.getString("nivel_dificuldade")
+                            );
+                            if (rs.getBoolean("principal")) {
                                 autor.setEstiloPrincipal(estilo);
                             } else {
                                 autor.adicionarEstiloSecundario(estilo);
                             }
                         }
-                        autores.add(autor);
                     }
                 }
+                autores.add(autor);   // fora do laço dos estilos, uma vez por autor
             }
         } catch (SQLException e) {
             System.out.println("Erro ao buscar autores:");
@@ -108,5 +109,55 @@ public class AutorDAO {
             System.out.println(e.getMessage());
         }
         return autores;
+    }
+
+    // CRIAR
+    public boolean criar(Autor autor) {
+        String sql = "INSERT INTO autores (nome, biografia, periodo, nacionalidade, imagem) "
+                + "VALUES (?, ?, ?, ?, ?)";
+        try (Connection conn = Conexao.conectar();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, autor.getNome());
+            ps.setString(2, daoUtil.vazioParaNull(autor.getBiografia()));
+            ps.setString(3, daoUtil.vazioParaNull(autor.getPeriodo()));
+            ps.setString(4, daoUtil.vazioParaNull(autor.getNacionalidade()));
+            ps.setString(5, daoUtil.vazioParaNull(autor.getImagem()));
+            return ps.executeUpdate() > 0;
+        } catch (SQLException e) {
+            System.out.println("Erro ao criar autor: " + e.getMessage());
+            return false;
+        }
+    }
+
+    // EDITAR
+    public boolean editar(Autor autor) {
+        String sql = "UPDATE autores SET nome = ?, biografia = ?, periodo = ?, "
+                + "nacionalidade = ?, imagem = ? WHERE id_autor = ?";
+        try (Connection conn = Conexao.conectar();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, autor.getNome());
+            ps.setString(2, daoUtil.vazioParaNull(autor.getBiografia()));
+            ps.setString(3, daoUtil.vazioParaNull(autor.getPeriodo()));
+            ps.setString(4, daoUtil.vazioParaNull(autor.getNacionalidade()));
+            ps.setString(5, daoUtil.vazioParaNull(autor.getImagem()));
+            ps.setInt(6, autor.getIdAutor());
+            return ps.executeUpdate() > 0;
+        } catch (SQLException e) {
+            System.out.println("Erro ao editar autor: " + e.getMessage());
+            return false;
+        }
+    }
+
+    // DELETAR
+    public boolean deletar(int idAutor) {
+        String sql = "DELETE FROM autores WHERE id_autor = ?";
+        try (Connection conn = Conexao.conectar();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setInt(1, idAutor);
+            return ps.executeUpdate() > 0;
+        } catch (SQLException e) {
+            System.out.println("Erro ao deletar autor: " + e.getMessage());
+            return false;
+        }
     }
 }

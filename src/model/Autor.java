@@ -22,6 +22,9 @@ public class Autor {
         this.imagem = imagem;
     }
 
+    public Autor(String nome) {
+        this.nome = nome;
+    }
     public int getIdAutor() {
         return idAutor;
     }

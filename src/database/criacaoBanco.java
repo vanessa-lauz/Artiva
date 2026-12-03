@@ -22,10 +22,12 @@ public class criacaoBanco {
         inserirMateriaisSeVazia();
         criarTabelaAutores();
         inserirAutoresSeVazia();
+        criarTabelaAutorEstilos();
         criarTabelaTecnicas();
         inserirTecnicasSeVazia();
         criarTabelaObras();
         inserirObrasSeVazia();
+        criarTabelaImagens();
     }
 
     public static void apagarBanco(){
@@ -80,14 +82,14 @@ public class criacaoBanco {
                 + "nome VARCHAR(250) NOT NULL, "
                 + "descricao TEXT, "
                 + "ano VARCHAR(20),"
-                + "imagem VARCHAR(100) NOT NULL, "
+                + "imagem VARCHAR(100) NULL, "
                 + "dificuldade VARCHAR(50), "
-                + "id_autor INT NOT NULL, "
-                + "id_tecnica INT NOT NULL, "
-                + "id_estilo INT NOT NULL, "
-                + "FOREIGN KEY (id_autor) REFERENCES autores(id_autor), "
-                + "FOREIGN KEY (id_estilo) REFERENCES estilos(id_estilo), "
-                + "FOREIGN KEY (id_tecnica) REFERENCES tecnicas(id_tecnica)"
+                + "id_autor INT NULL, "
+                + "id_tecnica INT NULL, "
+                + "id_estilo INT NULL, "
+                + "FOREIGN KEY (id_autor) REFERENCES autores(id_autor) ON DELETE SET NULL, "//se deleta obra, mantem as FK como NULL sem deletá-las
+                + "FOREIGN KEY (id_estilo) REFERENCES estilos(id_estilo) ON DELETE SET NULL, "
+                + "FOREIGN KEY (id_tecnica) REFERENCES tecnicas(id_tecnica) ON DELETE SET NULL"
                 + ") ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;";
 
         try (Connection conexao = Conexao.conectar();
@@ -150,7 +152,7 @@ public class criacaoBanco {
                     //      Obra 4
                     stmtInserir.setString(1, "Abaporu");
                     stmtInserir.setString(2, "Obra modernista");
-                    stmtInserir.setString(3, "1982");
+                    stmtInserir.setString(3, "1928");
                     stmtInserir.setString(4, "tarsila1.png");
                     stmtInserir.setString(5, "Iniciante");
                     stmtInserir.setInt(6, 6); //Tarsila
@@ -201,136 +203,14 @@ public class criacaoBanco {
         }
     }
 
-    private static void criarTabelaEstilos() {
-        String sqlEstilos = "CREATE TABLE IF NOT EXISTS estilos (" +
-                "id_estilo INT AUTO_INCREMENT PRIMARY KEY," +
-                "nome VARCHAR(100) NOT NULL," +
-                "descricao TEXT NOT NULL," +
-                "nivel_dificuldade VARCHAR(50) NOT NULL," +
-                "imagem VARCHAR(100)" +
-                ")";
-
-        try (Connection conexao = Conexao.conectar();
-             Statement stmt = conexao.createStatement()) {
-
-            stmt.executeUpdate(sqlEstilos);
-            System.out.println("Tabela 'estilos' verificada/criada com sucesso!");
-
-        } catch (SQLException e) {
-            System.out.println("Erro ao criar tabela estilos:");
-            System.out.println(e.getMessage());
-        }
-    }
-
-    private static void inserirEstilosSeVazia() {
-        String sqlVerificar = "SELECT COUNT(*) as total FROM estilos";
-        String sqlInserir = "INSERT INTO estilos (nome, descricao, nivel_dificuldade, imagem) VALUES (?, ?, ?, ?)";
-
-        try (Connection conexao = Conexao.conectar();
-             Statement stmt = conexao.createStatement()) {
-
-            var resultado = stmt.executeQuery(sqlVerificar);
-            resultado.next();
-
-            if (resultado.getInt("total") == 0) {
-                try (var stmtInserir = conexao.prepareStatement(sqlInserir)) {
-
-                    //      1
-                    stmtInserir.setString(1, "Impressionismo");
-                    stmtInserir.setString(2, "Estilo focado em capturar luz e movimento com pinceladas soltas.");
-                    stmtInserir.setString(3, "INICIANTE");
-                    stmtInserir.setString(4, "impressionismoPreview.png");
-                    stmtInserir.addBatch();
-
-                    //      2
-                    stmtInserir.setString(1, "Cubismo");
-                    stmtInserir.setString(2, "Estilo que decompõe formas em formas geométricas.");
-                    stmtInserir.setString(3, "INICIANTE");
-                    stmtInserir.setString(4, "cubismoPreview.png");
-                    stmtInserir.addBatch();
-
-                    //      3
-                    stmtInserir.setString(1, "Expressionismo");
-                    stmtInserir.setString(2, "Estilo que busca expressar emoções através de cores e formas distorcidas.");
-                    stmtInserir.setString(3, "AVANÇADO");
-                    stmtInserir.setString(4, null);
-                    stmtInserir.addBatch();
-
-                    //      4
-                    stmtInserir.setString(1, "Realismo");
-                    stmtInserir.setString(2, "Estilo que busca representar a realidade com fidelidade.");
-                    stmtInserir.setString(3, "INTERMEDIARIO");
-                    stmtInserir.setString(4, null);
-                    stmtInserir.addBatch();
-
-                    //      5
-                    stmtInserir.setString(1, "Surrealismo");
-                    stmtInserir.setString(2, "Estilo focado em explorar o inconsciente e criar mundos imaginários.");
-                    stmtInserir.setString(3, "AVANÇADO");
-                    stmtInserir.setString(4, null);
-                    stmtInserir.addBatch();
-
-                    //      6
-                    stmtInserir.setString(1, "Pop Art");
-                    stmtInserir.setString(2, "Movimento artístico que utiliza cores vibrantes e elementos da cultura popular.");
-                    stmtInserir.setString(3, "INICIANTE");
-                    stmtInserir.setString(4, "popArt1.jpg");
-                    stmtInserir.addBatch();
-
-                    //      7
-                    stmtInserir.setString(1, "Arte Naïf");
-                    stmtInserir.setString(2, "Arte caracterizada pela espontaneidade, simplicidade e representação intuitiva.");
-                    stmtInserir.setString(3, "INTERMEDIARIO");
-                    stmtInserir.setString(4, null);
-                    stmtInserir.addBatch();
-
-                    //      8
-                    stmtInserir.setString(1, "Arte Metafísica");
-                    stmtInserir.setString(2, "Estilo que explora cenários misteriosos, perspectivas incomuns e atmosferas enigmáticas.");
-                    stmtInserir.setString(3, "INTERMEDIARIO");
-                    stmtInserir.setString(4, null);
-                    stmtInserir.addBatch();
-
-                    //      9
-                    stmtInserir.setString(1, "Romantismo");
-                    stmtInserir.setString(2, "Movimento que valoriza emoções, sentimentos, natureza e dramaticidade.");
-                    stmtInserir.setString(3, "AVANÇADO");
-                    stmtInserir.setString(4, null);
-                    stmtInserir.addBatch();
-
-                    //      10
-                    stmtInserir.setString(1, "Pós-Impressionismo");
-                    stmtInserir.setString(2, "Estilo que expandiu o Impressionismo com cores mais vibrantes e maior ênfase em formas geométricas e expressão pessoal.");
-                    stmtInserir.setString(3, "INTERMEDIARIO");
-                    stmtInserir.setString(4, null);
-                    stmtInserir.addBatch();
-
-                    //      11
-                    stmtInserir.setString(1, "Modernismo");
-                    stmtInserir.setString(2, "Descrição modernismo");
-                    stmtInserir.setString(3, "INTERMEDIARIO");
-                    stmtInserir.setString(4, null);
-                    stmtInserir.addBatch();
-
-                    stmtInserir.executeBatch();
-                    System.out.println("Estilos inseridos com sucesso!");
-                }
-            }
-
-        } catch (SQLException e) {
-            System.out.println("Erro ao inserir estilos:");
-            System.out.println(e.getMessage());
-        }
-    }
-
     private static void criarTabelaAutores() {
         String sqlAutores = "CREATE TABLE IF NOT EXISTS autores (" +
                 "id_autor INT AUTO_INCREMENT PRIMARY KEY," +
                 "nome VARCHAR(100) NOT NULL," +
-                "biografia TEXT NOT NULL," +
-                "periodo VARCHAR(100) NOT NULL," +
-                "nacionalidade VARCHAR(50) NOT NULL," +
-                "imagem VARCHAR(100) NOT NULL" +
+                "biografia TEXT NULL," +
+                "periodo VARCHAR(100) NULL," +
+                "nacionalidade VARCHAR(50) NULL," +
+                "imagem VARCHAR(100) NULL" +
                 ")";
 
         try (Connection conexao = Conexao.conectar();
@@ -417,12 +297,167 @@ public class criacaoBanco {
         }
     }
 
+
+    private static void criarTabelaEstilos() {
+        String sqlEstilos = "CREATE TABLE IF NOT EXISTS estilos (" +
+                "id_estilo INT AUTO_INCREMENT PRIMARY KEY," +
+                "nome VARCHAR(100) NOT NULL," +
+                "descricao TEXT NULL," +
+                "periodo VARCHAR(30) NULL," +
+                "nivel_dificuldade VARCHAR(50) NULL," +
+                "imagem VARCHAR(100) NULL" +
+                ")";
+
+        try (Connection conexao = Conexao.conectar();
+             Statement stmt = conexao.createStatement()) {
+
+            stmt.executeUpdate(sqlEstilos);
+            System.out.println("Tabela 'estilos' verificada/criada com sucesso!");
+
+        } catch (SQLException e) {
+            System.out.println("Erro ao criar tabela estilos:");
+            System.out.println(e.getMessage());
+        }
+    }
+
+    private static void inserirEstilosSeVazia() {
+        String sqlVerificar = "SELECT COUNT(*) as total FROM estilos";
+        String sqlInserir = "INSERT INTO estilos (nome, descricao, periodo, nivel_dificuldade, imagem) VALUES (?, ?, ?, ?, ?)";
+
+        try (Connection conexao = Conexao.conectar();
+             Statement stmt = conexao.createStatement()) {
+
+            var resultado = stmt.executeQuery(sqlVerificar);
+            resultado.next();
+
+            if (resultado.getInt("total") == 0) {
+                try (var stmtInserir = conexao.prepareStatement(sqlInserir)) {
+
+                    //      1
+                    stmtInserir.setString(1, "Impressionismo");
+                    stmtInserir.setString(2, "Estilo focado em capturar luz e movimento com pinceladas soltas.");
+                    stmtInserir.setString(3, "periodo x");
+                    stmtInserir.setString(4, "INICIANTE");
+                    stmtInserir.setString(5, "impressionismoPreview.png");
+                    stmtInserir.addBatch();
+
+                    //      2
+                    stmtInserir.setString(1, "Cubismo");
+                    stmtInserir.setString(2, "Estilo que decompõe formas em formas geométricas.");
+                    stmtInserir.setString(3, "periodo x");
+                    stmtInserir.setString(4, "INICIANTE");
+                    stmtInserir.setString(5, "cubismoPreview.png");
+                    stmtInserir.addBatch();
+
+                    //      3
+                    stmtInserir.setString(1, "Expressionismo");
+                    stmtInserir.setString(2, "Estilo que busca expressar emoções através de cores e formas distorcidas.");
+                    stmtInserir.setString(3, "periodo x");
+                    stmtInserir.setString(4, "AVANÇADO");
+                    stmtInserir.setString(5, null);
+                    stmtInserir.addBatch();
+
+                    //      4
+                    stmtInserir.setString(1, "Realismo");
+                    stmtInserir.setString(2, "Estilo que busca representar a realidade com fidelidade.");
+                    stmtInserir.setString(3, "periodo x");
+                    stmtInserir.setString(4, "INTERMEDIARIO");
+                    stmtInserir.setString(5, null);
+                    stmtInserir.addBatch();
+
+                    //      5
+                    stmtInserir.setString(1, "Surrealismo");
+                    stmtInserir.setString(2, "Estilo focado em explorar o inconsciente e criar mundos imaginários.");
+                    stmtInserir.setString(3, "periodo x");
+                    stmtInserir.setString(4, "AVANÇADO");
+                    stmtInserir.setString(5, null);
+                    stmtInserir.addBatch();
+
+                    //      6
+                    stmtInserir.setString(1, "Pop Art");
+                    stmtInserir.setString(2, "Movimento artístico que utiliza cores vibrantes e elementos da cultura popular.");
+                    stmtInserir.setString(3, "periodo x");
+                    stmtInserir.setString(4, "INICIANTE");
+                    stmtInserir.setString(5, "popArt1.jpg");
+                    stmtInserir.addBatch();
+
+                    //      7
+                    stmtInserir.setString(1, "Arte Naïf");
+                    stmtInserir.setString(2, "Arte caracterizada pela espontaneidade, simplicidade e representação intuitiva.");
+                    stmtInserir.setString(3, "periodo x");
+                    stmtInserir.setString(4, "INTERMEDIARIO");
+                    stmtInserir.setString(5, null);
+                    stmtInserir.addBatch();
+
+                    //      8
+                    stmtInserir.setString(1, "Arte Metafísica");
+                    stmtInserir.setString(2, "Estilo que explora cenários misteriosos, perspectivas incomuns e atmosferas enigmáticas.");
+                    stmtInserir.setString(3, "periodo x");
+                    stmtInserir.setString(4, "INTERMEDIARIO");
+                    stmtInserir.setString(5, null);
+                    stmtInserir.addBatch();
+
+                    //      9
+                    stmtInserir.setString(1, "Romantismo");
+                    stmtInserir.setString(2, "Movimento que valoriza emoções, sentimentos, natureza e dramaticidade.");
+                    stmtInserir.setString(3, "periodo x");
+                    stmtInserir.setString(4, "AVANÇADO");
+                    stmtInserir.setString(5, null);
+                    stmtInserir.addBatch();
+
+                    //      10
+                    stmtInserir.setString(1, "Pós-Impressionismo");
+                    stmtInserir.setString(2, "Estilo que expandiu o Impressionismo com cores mais vibrantes e maior ênfase em formas geométricas e expressão pessoal.");
+                    stmtInserir.setString(3, "periodo x");
+                    stmtInserir.setString(4, "INTERMEDIARIO");
+                    stmtInserir.setString(5, null);
+                    stmtInserir.addBatch();
+
+                    //      11
+                    stmtInserir.setString(1, "Modernismo");
+                    stmtInserir.setString(2, "Descrição modernismo");
+                    stmtInserir.setString(3, "periodo x");
+                    stmtInserir.setString(4, "INTERMEDIARIO");
+                    stmtInserir.setString(5, null);
+                    stmtInserir.addBatch();
+
+                    stmtInserir.executeBatch();
+                    System.out.println("Estilos inseridos com sucesso!");
+                }
+            }
+
+        } catch (SQLException e) {
+            System.out.println("Erro ao inserir estilos:");
+            System.out.println(e.getMessage());
+        }
+    }
+
+    private static void criarTabelaAutorEstilos() {
+        String sql = "CREATE TABLE IF NOT EXISTS autor_estilo ("
+                + "id_autor INT NOT NULL, "
+                + "id_estilo INT NOT NULL, "
+                + "principal BOOLEAN NOT NULL DEFAULT FALSE, "
+                + "PRIMARY KEY (id_autor, id_estilo), "
+                + "FOREIGN KEY (id_autor) REFERENCES autores(id_autor) ON DELETE CASCADE, "
+                + "FOREIGN KEY (id_estilo) REFERENCES estilos(id_estilo) ON DELETE CASCADE"
+                + ") ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;";
+
+        try (Connection conexao = Conexao.conectar();
+             Statement stmt = conexao.createStatement()) {
+            stmt.executeUpdate(sql);
+            System.out.println("Tabela 'autor_estilo' verificada/criada com sucesso!");
+        } catch (SQLException e) {
+            System.out.println("Erro ao criar tabela autor_estilo:");
+            System.out.println(e.getMessage());
+        }
+    }
+
     private static void criarTabelaMateriais() {
         String sqlMateriais = "CREATE TABLE IF NOT EXISTS materiais (" +
                 "id_material INT AUTO_INCREMENT PRIMARY KEY," +
                 "nome VARCHAR(100) NOT NULL," +
-                "descricao TEXT NOT NULL," +
-                "tipo VARCHAR(50) NOT NULL" +
+                "descricao TEXT NULL," +
+                "tipo VARCHAR(50) NULL" +
                 ")";
 
         try (Connection conexao = Conexao.conectar();
@@ -491,11 +526,12 @@ public class criacaoBanco {
         }
     }
 
+
     private static void criarTabelaTecnicas() {
         String sqlTecnicas = "CREATE TABLE IF NOT EXISTS tecnicas (" +
                 "id_tecnica INT AUTO_INCREMENT PRIMARY KEY," +
                 "nome VARCHAR(100) NOT NULL," +
-                "descricao TEXT NOT NULL" +
+                "descricao TEXT NULL" +
                 ") ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;";
 
         try (Connection conexao = Conexao.conectar();
@@ -540,4 +576,22 @@ public class criacaoBanco {
             System.out.println(e.getMessage());
         }
     }
+
+    private static void criarTabelaImagens() {
+        String sql = "CREATE TABLE IF NOT EXISTS imagens ("
+                + "id_imagem INT AUTO_INCREMENT PRIMARY KEY, "
+                + "entidade VARCHAR(30) NOT NULL, "       // 'OBRA', 'AUTOR', 'ESTILO', material
+                + "id_entidade INT NOT NULL, "
+                + "caminho VARCHAR(255) NOT NULL, "
+                + "INDEX idx_entidade (entidade, id_entidade)"
+                + ") ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;";
+        try (Connection conexao = Conexao.conectar();
+             Statement stmt = conexao.createStatement()) {
+            stmt.executeUpdate(sql);
+            System.out.println("Tabela 'imagens' verificada/criada com sucesso!");
+        } catch (SQLException e) {
+            System.out.println("Erro ao criar tabela imagens:");
+            System.out.println(e.getMessage());
+        }
     }
+}

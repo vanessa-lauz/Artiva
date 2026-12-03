@@ -1,6 +1,7 @@
 package dao;
 
 import database.Conexao;
+import util.daoUtil;
 import model.Tecnica;
 
 import java.sql.Connection;
@@ -48,5 +49,44 @@ public class TecnicaDAO {
             System.out.println("Erro ao listar técnicas: " + e.getMessage());
         }
         return lista;
+    }
+
+    public boolean criar(String nome, String descricao) {
+        String sql = "INSERT INTO tecnicas (nome, descricao) VALUES (?, ?)";
+        try (Connection conn = Conexao.conectar();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, nome);
+            ps.setString(2, daoUtil.vazioParaNull(descricao));
+            return ps.executeUpdate() > 0;
+        } catch (SQLException e) {
+            System.out.println("Erro ao criar técnica: " + e.getMessage());
+            return false;
+        }
+    }
+
+    public boolean editar(int idTecnica, String nome, String descricao) {
+        String sql = "UPDATE tecnicas SET nome = ?, descricao = ? WHERE id_tecnica = ?";
+        try (Connection conn = Conexao.conectar();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, nome);
+            ps.setString(2, daoUtil.vazioParaNull(descricao));
+            ps.setInt(3, idTecnica);
+            return ps.executeUpdate() > 0;
+        } catch (SQLException e) {
+            System.out.println("Erro ao editar técnica: " + e.getMessage());
+            return false;
+        }
+    }
+
+    public boolean deletar(int idTecnica) {
+        String sql = "DELETE FROM tecnicas WHERE id_tecnica = ?";
+        try (Connection conn = Conexao.conectar();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setInt(1, idTecnica);
+            return ps.executeUpdate() > 0;
+        } catch (SQLException e) {
+            System.out.println("Erro ao deletar técnica: " + e.getMessage());
+            return false;
+        }
     }
 }

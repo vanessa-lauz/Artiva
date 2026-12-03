@@ -13,6 +13,8 @@ import javafx.scene.layout.Region;
 import javafx.scene.text.TextAlignment;
 import javafx.stage.Stage;
 import model.Estilo;
+import util.SeletorImagem;
+
 import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.List;
@@ -68,15 +70,17 @@ public class aprenderController {
     }
 
     private Image carregarImagem(Estilo e) {
-        InputStream arquivo = getClass().getResourceAsStream("/resources/images/" + e.getImagem());
-        if (arquivo == null) {
-            System.out.println("Imagem não encontrada para o estilo '" + e.getNome() + "': " + e.getImagem());
-            Image img = new Image(arquivo);
-            System.out.println("Imagem de '" + e.getNome() + "' (" + e.getImagem() + "): erro=" + img.isError()
-                    + ", tamanho=" + img.getWidth() + "x" + img.getHeight());
-            return img;
+        Image img = SeletorImagem.carregar(e.getImagem());
+        if (img == null) {
+            if (e.getImagem() != null && !e.getImagem().isBlank()) {
+                System.out.println("Imagem não encontrada para o estilo '" + e.getNome() + "': " + e.getImagem());
+            }
+            return null;
         }
-        return new Image(arquivo);
+        if (img.isError()) {
+            System.out.println("Imagem inválida para o estilo '" + e.getNome() + "' (" + e.getImagem() + ")");
+        }
+        return img;
     }
 
     @FXML

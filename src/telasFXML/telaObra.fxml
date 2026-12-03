@@ -23,7 +23,7 @@
          <children>
             <VBox prefHeight="130.0" prefWidth="700.0">
                <children>
-                  <Text fx:id="textoNome" fill="#ca5617" strokeType="OUTSIDE" strokeWidth="0.0" text="obra" wrappingWidth="699.4700298309326">
+                  <Text fx:id="textoNome" fill="#ca5617" strokeType="OUTSIDE" strokeWidth="0.0" text="Nome da obra" wrappingWidth="699.4700298309326">
                      <font>
                         <Font name="Viaoda Libre Regular" size="64.0" />
                      </font>
@@ -31,7 +31,7 @@
                         <Insets bottom="-10.0" />
                      </VBox.margin>
                   </Text>
-                  <Label fx:id="labelAutor" onMouseClicked="#abrirAutor" prefHeight="70.0" prefWidth="387.0" styleClass="subtitulo" text="artista" textFill="#1e1e1e">
+                  <Label fx:id="labelAutor" onMouseClicked="#abrirAutor" prefHeight="70.0" prefWidth="387.0" styleClass="subtitulo" text="Nome do autor" textFill="#1e1e1e">
                      <font>
                         <Font size="38.0" />
                      </font>
@@ -53,7 +53,7 @@
                               <Insets />
                            </VBox.margin>
                         </Label>
-                        <Label fx:id="labelTecnica" prefHeight="60.0" prefWidth="266.0" styleClass="subtitulo2" text="nome" textFill="#1e1e1e">
+                        <Label fx:id="labelTecnica" prefHeight="60.0" prefWidth="266.0" styleClass="subtitulo2" text="Nome da tẽcnica" textFill="#1e1e1e">
                            <font>
                               <Font name="Century Gothic" size="33.0" />
                            </font>
@@ -95,7 +95,7 @@
                         <Insets />
                      </VBox.margin>
                   </Label>
-                  <Label fx:id="labelDificuldade" prefHeight="44.0" prefWidth="420.0" styleClass="subtitulo2" text="Nível: Intermediário ◆◆" textFill="#8c2f13">
+                  <Label fx:id="labelDificuldade" prefHeight="44.0" prefWidth="420.0" styleClass="subtitulo2" text="Nível:" textFill="#8c2f13">
                      <font>
                         <Font name="Century Gothic" size="24.0" />
                      </font>

@@ -10,7 +10,9 @@ public class Tecnica {
         this.nome = nome;
         this.descricao = descricao;
     }
-
+    public Tecnica(String nome){
+        this.nome = nome;
+    }
     public int getIdTecnica() {
         return idTecnica;
     }

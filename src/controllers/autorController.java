@@ -1,5 +1,6 @@
 package controllers;
 
+import dao.AutorDAO;
 import dao.ObraDAO;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -7,6 +8,9 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Cursor;
 import javafx.scene.Node;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
+import javafx.scene.control.ButtonType;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
@@ -18,8 +22,8 @@ import javafx.scene.text.Text;
 import javafx.stage.Stage;
 import model.Autor;
 import model.Obra;
-
-import java.io.InputStream;
+import util.SeletorImagem;
+import util.trocaTela;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
@@ -33,10 +37,17 @@ public class autorController {
     @FXML private Label labelEstilo;
     @FXML private Text textoBiografia;
     @FXML private HBox caixaObras; // aqui dentro entram os cartões da seção "Suas obras"
+    @FXML private Button editAutor, excluirAutor;
+
+    private Autor autorAtual;
 
     // quem abre a tela chama isso, passando o autor que veio do banco
     public void setAutor(Autor autor) {
-        String titulo = autor.getNome() + " (" + autor.getPeriodo() + ")";
+        this.autorAtual = autor;
+        String titulo = autor.getNome();
+        if (autor.getPeriodo() != null && !autor.getPeriodo().isBlank()) {
+            titulo += " (" + autor.getPeriodo() + ")";
+        }
         textoNome.setText(titulo);
         ajustarTamanhoTitulo(titulo);
         preencherImagem(autor);
@@ -49,29 +60,21 @@ public class autorController {
         preencherObras(obras);
     }
 
-    // a imagem fica em src/resources/images; o banco guarda só o nome do arquivo
     private void preencherImagem(Autor autor) {
-        InputStream arquivo = null;
-        if (autor.getImagem() != null) { // autor sem imagem no banco: imagem = NULL
-            arquivo = getClass().getResourceAsStream("/resources/images/" + autor.getImagem());
-        }
-        if (arquivo != null) {
-            imagemAutor.setImage(new Image(arquivo));
-            // LIMITES PARA A FOTO NÃO ESTOURAR A TELA:
-            imagemAutor.setFitWidth(700);   // Largura máxima fixa
-            imagemAutor.setFitHeight(400);  // Altura máxima fixa
-            imagemAutor.setPreserveRatio(true); // Mantém a proporção original sem distorcer
-        } else {
+        Image img = SeletorImagem.carregar(autor.getImagem());
+        if (img == null) {
             System.out.println("Imagem não encontrada para o autor: " + autor.getNome());
-            imagemAutor.setImage(null); // sem imagem, mas a tela não quebra
         }
+        imagemAutor.setImage(img);
+        imagemAutor.setFitWidth(700);
+        imagemAutor.setFitHeight(400);
+        imagemAutor.setPreserveRatio(true);
     }
-
     // o estilo do autor é o conjunto dos estilos das obras dele (sem repetir)
     private void preencherEstilo(List<Obra> obras) {
         Set<String> estilos = new LinkedHashSet<>(); // Set não guarda repetidos
         for (Obra obra : obras) {
-            estilos.add(obra.getEstilo());
+            if (obra.getEstilo() != null) estilos.add(obra.getEstilo());
         }
         labelEstilo.setText(estilos.isEmpty() ? "-" : String.join(", ", estilos));
     }
@@ -88,10 +91,7 @@ public class autorController {
             imagem.setFitWidth(213);
             imagem.setFitHeight(150);
             imagem.setPreserveRatio(true);
-            InputStream arquivo = getClass().getResourceAsStream("/resources/images/" + obra.getImagem());
-            if (arquivo != null) {
-                imagem.setImage(new Image(arquivo));
-            }
+            imagem.setImage(SeletorImagem.carregar(obra.getImagem()));
 
             Label nome = new Label(obra.getNome());
             nome.setStyle("-fx-text-fill: #ca5617; -fx-font-size: 22;");
@@ -139,12 +139,6 @@ public class autorController {
         textoNome.setFont(Font.font(familia, tamanho));
     }
 
-    private String origemRetorno = "inicial"; // Padrão
-
-    public void setOrigemRetorno(String origem) {
-        this.origemRetorno = origem;
-    }
-
     @FXML
     private void voltarTela(ActionEvent event) {
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
@@ -161,6 +155,60 @@ public class autorController {
             e.printStackTrace();
         }
     }
+
+    // ---------- CRUD: abrir formulário, editar e deletar ----------
+
+    // autor == null: criar. origem: qualquer botão da tela atual (para achar a Scene)
+    private void criarAutor(Autor autor, Node origem) {
+        Scene cena = origem.getScene();
+        Runnable voltar = () -> trocaTela.<Object>trocarTela(cena, "/telasFXML/telaExplorar.fxml", null);
+        trocaTela.<criarAutor>trocarTela(cena, "/telasFXML/criar+editarAutor.fxml", ctrl -> {
+            if (autor == null) ctrl.prepararCriacao(voltar);
+            else ctrl.prepararEdicao(autor, voltar);
+        });
+    }
+
+    private void editarAutorAtual() {
+        if (autorAtual == null) return;
+        Autor completo = new AutorDAO().buscarPorId(autorAtual.getIdAutor());
+        criarAutor(completo != null ? completo : autorAtual, editAutor);
+    }
+
+    private void deletarAutorAtual() {
+        if (autorAtual == null) return;
+        Alert conf = new Alert(Alert.AlertType.CONFIRMATION,
+                "Deletar o autor \"" + autorAtual.getNome() + "\"?", ButtonType.YES, ButtonType.NO);
+        conf.showAndWait().filter(b -> b == ButtonType.YES).ifPresent(b -> {
+            if (new AutorDAO().deletar(autorAtual.getIdAutor())) {
+                trocaTela.<Object>trocarTela(excluirAutor.getScene(), "/telasFXML/telaExplorar.fxml", null);
+            } else {
+                new Alert(Alert.AlertType.ERROR, "Erro ao deletar o AUTOR.").show();
+            }
+        });
+    }
+
+    @FXML
+    public void initialize() {
+        try {
+            if (editAutor != null) editAutor.setOnAction(e -> editarAutorAtual());
+            if (excluirAutor != null) excluirAutor.setOnAction(e -> deletarAutorAtual());
+        } catch (Exception e) {
+            e.printStackTrace();
+            if (textoNome != null) {
+                textoNome.setText("Erro ao carregar os autores.");
+            }
+        }
+        System.out.println("telaAutor -> editAutor=" + editAutor + " | excluirAutor=" + excluirAutor);
+    }
+
+    // ---------- navegação ----------
+
+    private String origemRetorno = "inicial";
+
+    public void setOrigemRetorno(String origem) {
+        this.origemRetorno = origem;
+    }
+
     // Mantemos esse caso algum botão específico do FXML chame explicitamente este nome,
     // mas o ideal é que o botão de voltar da tela do autor aponte para o 'voltarTela' acima.
     @FXML

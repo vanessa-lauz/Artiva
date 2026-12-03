@@ -146,5 +146,29 @@
             <Insets />
          </opaqueInsets>
       </HBox>
+      <HBox layoutX="1518.0" layoutY="24.0" prefHeight="89.0" prefWidth="251.0" spacing="70.0">
+         <children>
+            <Pane prefHeight="93.0" prefWidth="93.0">
+               <children>
+                  <ImageView fitHeight="93.0" fitWidth="134.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../resources/images/Plus%20circle.png" />
+                     </image>
+                  </ImageView>
+                  <Button fx:id="addTecnica" mnemonicParsing="false" prefHeight="93.0" prefWidth="93.0" style="-fx-background-color: transparent;" />
+               </children>
+            </Pane>
+            <Pane prefHeight="93.0" prefWidth="93.0">
+               <children>
+                  <ImageView fitHeight="94.0" fitWidth="93.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../resources/images/edit.png" />
+                     </image>
+                  </ImageView>
+                  <Button fx:id="editTecnica" mnemonicParsing="false" prefHeight="93.0" prefWidth="93.0" style="-fx-background-color: transparent;" />
+               </children>
+            </Pane>
+         </children>
+      </HBox>
    </children>
 </AnchorPane>
