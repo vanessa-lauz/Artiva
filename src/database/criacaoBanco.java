@@ -531,7 +531,8 @@ public class criacaoBanco {
         String sqlTecnicas = "CREATE TABLE IF NOT EXISTS tecnicas (" +
                 "id_tecnica INT AUTO_INCREMENT PRIMARY KEY," +
                 "nome VARCHAR(100) NOT NULL," +
-                "descricao TEXT NULL" +
+                "descricao TEXT NULL," +
+                "imagem VARCHAR(100) NULL" +
                 ") ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;";
 
         try (Connection conexao = Conexao.conectar();
@@ -546,7 +547,7 @@ public class criacaoBanco {
 
     private static void inserirTecnicasSeVazia() {
         String sqlVerificar = "SELECT COUNT(*) as total FROM tecnicas";
-        String sqlInserir = "INSERT INTO tecnicas (nome, descricao) VALUES (?, ?)";
+        String sqlInserir = "INSERT INTO tecnicas (nome, descricao, imagem) VALUES (?, ?, ?)";
 
         try (Connection conexao = Conexao.conectar();
              Statement stmt = conexao.createStatement()) {
@@ -557,14 +558,42 @@ public class criacaoBanco {
                 try (var stmtInserir = conexao.prepareStatement(sqlInserir)) {
                     stmtInserir.setString(1, "Óleo sobre tela");
                     stmtInserir.setString(2, "Tinta à base de óleo aplicada sobre tecido esticado.");
+                    stmtInserir.setString(3, null);
                     stmtInserir.addBatch();
 
                     stmtInserir.setString(1, "Aquarela");
                     stmtInserir.setString(2, "Tinta diluída em água aplicada sobre papel de alta gramatura.");
+                    stmtInserir.setString(3, "aquarela.png");
                     stmtInserir.addBatch();
 
                     stmtInserir.setString(1, "Acrílica sobre tela");
                     stmtInserir.setString(2, "Tinta sintética de secagem rápida à base de água.");
+                    stmtInserir.setString(3, null);
+                    stmtInserir.addBatch();
+
+                    stmtInserir.setString(1, "Impasto");
+                    stmtInserir.setString(2, "descricao");
+                    stmtInserir.setString(3, "impasto.png");
+                    stmtInserir.addBatch();
+
+                    stmtInserir.setString(1, "Pincelada");
+                    stmtInserir.setString(2, "descricao");
+                    stmtInserir.setString(3, "pincelada.png");
+                    stmtInserir.addBatch();
+
+                    stmtInserir.setString(1, "Veladura");
+                    stmtInserir.setString(2, "descricao");
+                    stmtInserir.setString(3, "veladura.png");
+                    stmtInserir.addBatch();
+
+                    stmtInserir.setString(1, "Esfumado");
+                    stmtInserir.setString(2, "descricao");
+                    stmtInserir.setString(3, "esfumado.png");
+                    stmtInserir.addBatch();
+
+                    stmtInserir.setString(1, "Pontilhismo");
+                    stmtInserir.setString(2, "descricao");
+                    stmtInserir.setString(3, "pontilhismo.png");
                     stmtInserir.addBatch();
 
                     stmtInserir.executeBatch();

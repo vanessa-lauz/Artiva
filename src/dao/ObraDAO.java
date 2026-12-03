@@ -149,6 +149,29 @@ public class ObraDAO {
         }
     }
 
+    public List<Obra> listarPorTecnica(int idTecnica) {
+        List<Obra> obras = new ArrayList<>();
+        String sql = sqlPegaDados + "WHERE o.id_tecnica=?";
+
+        try (Connection conexao = Conexao.conectar();
+             PreparedStatement stmt = conexao.prepareStatement(sql)) {
+
+            stmt.setInt(1, idTecnica);
+
+            try (ResultSet resultado = stmt.executeQuery()) {
+                while (resultado.next()) {
+                    obras.add(pegaObra(resultado));
+                }
+            }
+
+        } catch (SQLException e) {
+            System.out.println("Erro ao buscar obras da técnica:");
+            System.out.println(e.getMessage());
+        }
+
+        return obras;
+    }
+
     public List<String> listarImagens(int idObra) {
         return new ImagemDAO().listar("OBRA", idObra);
     }

@@ -22,7 +22,7 @@
       </Button>
       <TilePane fx:id="areaCartoes" hgap="60.0" layoutX="740.0" layoutY="150.0" prefColumns="3" vgap="60.0" />
       <Button fx:id="botaoAnterior" layoutX="467.0" layoutY="480.0" mnemonicParsing="false" onAction="#paginaAnterior" prefHeight="81.0" prefWidth="80.0" style="-fx-background-radius: 40; -fx-font-size: 38;" text="‹" textFill="#d59c30" />
-      <Button fx:id="botaoProximo" layoutX="1760.0" layoutY="480.0" mnemonicParsing="false" onAction="#proximaPagina" prefHeight="81.0" prefWidth="80.0" style="-fx-background-radius: 40; -fx-font-size: 38;" text="›" textFill="#d59c30" />
+      <Button fx:id="botaoProximo" layoutX="1819.0" layoutY="486.0" mnemonicParsing="false" onAction="#proximaPagina" prefHeight="81.0" prefWidth="80.0" style="-fx-background-radius: 40; -fx-font-size: 38;" text="›" textFill="#d59c30" />
       <HBox layoutX="607.0" layoutY="139.0" prefHeight="418.0" prefWidth="1168.0" spacing="100.0">
          <children>
             <Pane fx:id="quadroObra" maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="471.0" prefWidth="349.0">

@@ -4,11 +4,13 @@ public class Tecnica {
     private int idTecnica;
     private String nome;
     private String descricao;
+    private String imagem;
 
-    public Tecnica(int idTecnica, String nome, String descricao) {
+    public Tecnica(int idTecnica, String nome, String descricao, String imagem) {
         this.idTecnica = idTecnica;
         this.nome = nome;
         this.descricao = descricao;
+        this.imagem = imagem;
     }
     public Tecnica(String nome){
         this.nome = nome;
@@ -35,5 +37,11 @@ public class Tecnica {
 
     public void setDescricao(String descricao) {
         this.descricao = descricao;
+    }
+    public String getImagem() {
+        return imagem;
+    }
+    public void setImagem(String imagem) {
+        this.imagem = imagem;
     }
 }

@@ -3,6 +3,7 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.ButtonBar?>
+<?import javafx.scene.control.Label?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
@@ -18,7 +19,7 @@
             <Font size="55.0" />
          </font>
       </Button>
-      <HBox layoutX="534.0" layoutY="205.0" prefHeight="216.0" prefWidth="1274.0" spacing="50.0">
+      <HBox fx:id="linhaTecnicas1" layoutX="534.0" layoutY="205.0" prefHeight="216.0" prefWidth="1274.0" spacing="50.0">
          <children>
             <Pane prefHeight="213.0" prefWidth="400.0">
                <children>
@@ -27,14 +28,10 @@
                         <Image url="@../resources/images/Rectangle%2025.png" />
                      </image>
                   </ImageView>
-                  <ButtonBar layoutX="32.0" layoutY="34.0" prefHeight="145.0" prefWidth="336.0">
+                  <ButtonBar layoutX="-2.0" layoutY="-2.0" prefHeight="216.0" prefWidth="400.0">
                     <buttons>
-                        <ImageView fitHeight="145.0" fitWidth="147.0" pickOnBounds="true" preserveRatio="true">
-                           <image>
-                              <Image url="@../resources/images/impasto.png" />
-                           </image>
-                        </ImageView>
-                      <Button mnemonicParsing="false" prefHeight="25.0" style="-fx-font-size: 26; -fx-background-color: transparent;" styleClass="subtitulo2" stylesheets="@../resources/style.css" text="Impasto" textFill="#02053a" />
+                        <ImageView fitHeight="145.0" fitWidth="147.0" pickOnBounds="true" preserveRatio="true" />
+                        <Label fx:id="lblNome" style="-fx-font-size: 26;" styleClass="subtitulo2" stylesheets="@../resources/style.css" text="Label" />
                     </buttons>
                   </ButtonBar>
                </children>
@@ -48,12 +45,8 @@
                   </ImageView>
                   <ButtonBar layoutX="32.0" layoutY="34.0" prefHeight="145.0" prefWidth="336.0">
                      <buttons>
-                        <ImageView fitHeight="145.0" fitWidth="147.0" pickOnBounds="true" preserveRatio="true">
-                           <image>
-                              <Image url="@../resources/images/pincelada.png" />
-                           </image>
-                        </ImageView>
-                        <Button mnemonicParsing="false" prefHeight="56.0" prefWidth="184.0" style="-fx-font-size: 26; -fx-background-color: transparent;" styleClass="subtitulo2" stylesheets="@../resources/style.css" text="Pincelada" textFill="#aa0202" />
+                        <ImageView fitHeight="145.0" fitWidth="147.0" pickOnBounds="true" preserveRatio="true" />
+                        <Label fx:id="lblNome2" style="-fx-font-size: 26;" styleClass="subtitulo2" stylesheets="@../resources/style.css" text="Label" />
                      </buttons>
                   </ButtonBar>
                </children>
@@ -67,12 +60,8 @@
                   </ImageView>
                   <ButtonBar layoutX="32.0" layoutY="34.0" prefHeight="145.0" prefWidth="336.0">
                      <buttons>
-                        <ImageView fitHeight="145.0" fitWidth="147.0" pickOnBounds="true" preserveRatio="true">
-                           <image>
-                              <Image url="@../resources/images/veladura.png" />
-                           </image>
-                        </ImageView>
-                        <Button mnemonicParsing="false" prefHeight="25.0" style="-fx-font-size: 26; -fx-background-color: transparent;" styleClass="subtitulo2" stylesheets="@../resources/style.css" text="Veladura" textFill="#668a9a" />
+                        <ImageView fitHeight="145.0" fitWidth="147.0" pickOnBounds="true" preserveRatio="true" />
+                        <Label fx:id="lblNome4" style="-fx-font-size: 26;" styleClass="subtitulo2" stylesheets="@../resources/style.css" text="Label" />
                      </buttons>
                   </ButtonBar>
                </children>
@@ -82,7 +71,7 @@
             <Insets />
          </opaqueInsets>
       </HBox>
-      <HBox layoutX="534.0" layoutY="551.0" prefHeight="216.0" prefWidth="1274.0" spacing="50.0">
+      <HBox fx:id="linhaTecnicas2" layoutX="534.0" layoutY="551.0" prefHeight="216.0" prefWidth="1274.0" spacing="50.0">
          <children>
             <Pane prefHeight="213.0" prefWidth="400.0">
                <children>
@@ -93,12 +82,8 @@
                   </ImageView>
                   <ButtonBar layoutX="32.0" layoutY="34.0" prefHeight="145.0" prefWidth="336.0">
                      <buttons>
-                        <ImageView fitHeight="145.0" fitWidth="147.0" pickOnBounds="true" preserveRatio="true">
-                           <image>
-                              <Image url="@../resources/images/aquarela.png" />
-                           </image>
-                        </ImageView>
-                        <Button mnemonicParsing="false" prefHeight="25.0" style="-fx-font-size: 26; -fx-background-color: transparent;" styleClass="subtitulo2" stylesheets="@../resources/style.css" text="Aquarela" textFill="#016ac4" />
+                        <ImageView fitHeight="145.0" fitWidth="147.0" pickOnBounds="true" preserveRatio="true" />
+                        <Label fx:id="lblNome1" style="-fx-font-size: 26;" styleClass="subtitulo2" stylesheets="@../resources/style.css" text="Label" />
                      </buttons>
                   </ButtonBar>
                </children>
@@ -112,12 +97,8 @@
                   </ImageView>
                   <ButtonBar layoutX="32.0" layoutY="34.0" prefHeight="145.0" prefWidth="336.0">
                      <buttons>
-                        <ImageView fitHeight="145.0" fitWidth="147.0" pickOnBounds="true" preserveRatio="true">
-                           <image>
-                              <Image url="@../resources/images/esfumado.png" />
-                           </image>
-                        </ImageView>
-                        <Button mnemonicParsing="false" prefHeight="56.0" prefWidth="184.0" style="-fx-font-size: 26; -fx-background-color: transparent;" styleClass="subtitulo2" stylesheets="@../resources/style.css" text="Esfumado" textFill="#1d1e1a" />
+                        <ImageView fitHeight="145.0" fitWidth="147.0" pickOnBounds="true" preserveRatio="true" />
+                        <Label fx:id="lblNome3" style="-fx-font-size: 26;" styleClass="subtitulo2" stylesheets="@../resources/style.css" text="Label" />
                      </buttons>
                   </ButtonBar>
                </children>
@@ -131,12 +112,8 @@
                   </ImageView>
                   <ButtonBar layoutX="30.0" layoutY="34.0" prefHeight="145.0" prefWidth="363.0">
                      <buttons>
-                        <ImageView fitHeight="145.0" fitWidth="163.0" pickOnBounds="true" preserveRatio="true">
-                           <image>
-                              <Image url="@../resources/images/pontilhismo.png" />
-                           </image>
-                        </ImageView>
-                        <Button mnemonicParsing="false" prefHeight="25.0" style="-fx-font-size: 26; -fx-background-color: transparent;" styleClass="subtitulo2" stylesheets="@../resources/style.css" text="Pontilhismo" textFill="#421f1e" />
+                        <ImageView fitHeight="145.0" fitWidth="163.0" pickOnBounds="true" preserveRatio="true" />
+                        <Label fx:id="lblNome5" style="-fx-font-size: 26;" styleClass="subtitulo2" stylesheets="@../resources/style.css" text="Label" />
                      </buttons>
                   </ButtonBar>
                </children>
@@ -180,5 +157,7 @@
             </Pane>
          </children>
       </HBox>
+      <Button fx:id="botaoAnterior" layoutX="477.0" layoutY="456.0" mnemonicParsing="false" onAction="#paginaAnterior" prefHeight="81.0" prefWidth="80.0" style="-fx-background-radius: 40; -fx-font-size: 38;" text="‹" textFill="#d59c30" />
+      <Button fx:id="botaoProximo" layoutX="1798.0" layoutY="456.0" mnemonicParsing="false" onAction="#proximaPagina" prefHeight="81.0" prefWidth="80.0" style="-fx-background-radius: 40; -fx-font-size: 38;" text="›" textFill="#d59c30" />
    </children>
 </AnchorPane>

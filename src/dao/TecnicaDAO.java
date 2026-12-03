@@ -23,7 +23,8 @@ public class TecnicaDAO {
                 return new Tecnica(
                         rs.getInt("id_tecnica"),
                         rs.getString("nome"),
-                        rs.getString("descricao")
+                        rs.getString("descricao"),
+                        rs.getString("imagem")
                 );
             }
         } catch (SQLException e) {
@@ -42,7 +43,8 @@ public class TecnicaDAO {
                 lista.add(new Tecnica(
                         rs.getInt("id_tecnica"),
                         rs.getString("nome"),
-                        rs.getString("descricao")
+                        rs.getString("descricao"),
+                        rs.getString("imagem")
                 ));
             }
         } catch (SQLException e) {
@@ -51,12 +53,13 @@ public class TecnicaDAO {
         return lista;
     }
 
-    public boolean criar(String nome, String descricao) {
-        String sql = "INSERT INTO tecnicas (nome, descricao) VALUES (?, ?)";
+    public boolean criar(String nome, String descricao, String imagem) {
+        String sql = "INSERT INTO tecnicas (nome, descricao, imagem) VALUES (?, ?, ?)";
         try (Connection conn = Conexao.conectar();
              PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, nome);
             ps.setString(2, daoUtil.vazioParaNull(descricao));
+            ps.setString(3, daoUtil.vazioParaNull(imagem));
             return ps.executeUpdate() > 0;
         } catch (SQLException e) {
             System.out.println("Erro ao criar técnica: " + e.getMessage());
@@ -64,13 +67,14 @@ public class TecnicaDAO {
         }
     }
 
-    public boolean editar(int idTecnica, String nome, String descricao) {
-        String sql = "UPDATE tecnicas SET nome = ?, descricao = ? WHERE id_tecnica = ?";
+    public boolean editar(int idTecnica, String nome, String descricao, String imagem) {
+        String sql = "UPDATE tecnicas SET nome = ?, descricao = ?, imagem = ? WHERE id_tecnica = ?";
         try (Connection conn = Conexao.conectar();
              PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, nome);
             ps.setString(2, daoUtil.vazioParaNull(descricao));
-            ps.setInt(3, idTecnica);
+            ps.setString(3, daoUtil.vazioParaNull(imagem));
+            ps.setInt(4, idTecnica);
             return ps.executeUpdate() > 0;
         } catch (SQLException e) {
             System.out.println("Erro ao editar técnica: " + e.getMessage());

@@ -56,7 +56,6 @@ public class explorarController {
 
     @FXML
     public void initialize() {
-
         quadrosAutores = new Pane[]{quadroAutor, quadroAutor2, quadroAutor3, quadroAutor4, quadroAutor5, quadroAutor6};
         fotosAutores = new ImageView[]{fotoAutor, fotoAutor2, fotoAutor3, fotoAutor4, fotoAutor5, fotoAutor6};
         nomesAutores = new Label[]{nomeAutor, nomeAutor2, nomeAutor3, nomeAutor4, nomeAutor5, nomeAutor6};
@@ -198,7 +197,6 @@ public class explorarController {
 
     private void abrirCriacaoObra(Node origem) {
         Scene cena = origem.getScene();
-
         Runnable voltar = () ->
                 trocaTela.<Object>trocarTela(
                         cena,
