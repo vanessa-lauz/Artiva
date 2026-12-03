@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ContextMenu?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.MenuItem?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
@@ -149,7 +151,7 @@
             </Pane>
          </children>
       </HBox>
-      <HBox layoutX="1508.0" layoutY="14.0" prefHeight="89.0" prefWidth="336.0" spacing="30.0">
+      <HBox layoutX="1538.0" layoutY="14.0" prefHeight="89.0" prefWidth="336.0" spacing="30.0">
          <children>
             <Pane prefHeight="89.0" prefWidth="138.0">
                <children>
@@ -183,5 +185,22 @@
             </Pane>
          </children>
       </HBox>
+      <Pane layoutX="1302.0" layoutY="14.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="93.0" prefWidth="82.0">
+         <children>
+            <ImageView fitHeight="76.0" fitWidth="93.0" layoutY="8.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../resources/images/grid.png" />
+               </image>
+            </ImageView>
+            <Button fx:id="escolherTipo" mnemonicParsing="false" prefHeight="93.0" prefWidth="89.0" style="-fx-background-color: transparent;">
+               <contextMenu>
+                  <ContextMenu fx:id="menuTipo">
+                    <items>
+                      <MenuItem mnemonicParsing="false" text="Unspecified Action" />
+                    </items>
+                  </ContextMenu>
+               </contextMenu></Button>
+         </children>
+      </Pane>
    </children>
 </AnchorPane>

@@ -162,8 +162,9 @@ public class estiloController {
             labelNivel.setText("Seu nível: " + nivelSelecionado);
         }
         for (Estilo estilo : listaEstilos) {
-            String nivelDoEstilo = estilo.getNivelDificuldade();     // pode ser null
-            if (nivelDoEstilo != null && nivelDoEstilo.trim().toUpperCase().equals(nivelSelecionado)) {
+            String nivelDoEstilo = estilo.getNivelDificuldade();
+            boolean semNivel = nivelDoEstilo == null || nivelDoEstilo.isBlank();
+            if (semNivel || nivelDoEstilo.trim().toUpperCase().equals(nivelSelecionado)) {
                 filtrados.add(estilo);
             }
         }

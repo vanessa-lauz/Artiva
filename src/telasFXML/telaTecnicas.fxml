@@ -146,9 +146,9 @@
             <Insets />
          </opaqueInsets>
       </HBox>
-      <HBox layoutX="1518.0" layoutY="24.0" prefHeight="89.0" prefWidth="251.0" spacing="70.0">
+      <HBox layoutX="1528.0" layoutY="34.0" prefHeight="89.0" prefWidth="336.0" spacing="30.0">
          <children>
-            <Pane prefHeight="93.0" prefWidth="93.0">
+            <Pane prefHeight="89.0" prefWidth="138.0">
                <children>
                   <ImageView fitHeight="93.0" fitWidth="134.0" pickOnBounds="true" preserveRatio="true">
                      <image>
@@ -158,14 +158,24 @@
                   <Button fx:id="addTecnica" mnemonicParsing="false" prefHeight="93.0" prefWidth="93.0" style="-fx-background-color: transparent;" />
                </children>
             </Pane>
-            <Pane prefHeight="93.0" prefWidth="93.0">
+            <Pane prefHeight="89.0" prefWidth="134.0">
                <children>
-                  <ImageView fitHeight="94.0" fitWidth="93.0" pickOnBounds="true" preserveRatio="true">
+                  <ImageView fitHeight="94.0" fitWidth="98.0" pickOnBounds="true" preserveRatio="true">
                      <image>
                         <Image url="@../resources/images/edit.png" />
                      </image>
                   </ImageView>
-                  <Button fx:id="editTecnica" mnemonicParsing="false" prefHeight="93.0" prefWidth="93.0" style="-fx-background-color: transparent;" />
+                  <Button fx:id="editTecnica" mnemonicParsing="false" prefHeight="93.0" prefWidth="94.0" style="-fx-background-color: transparent;" />
+               </children>
+            </Pane>
+            <Pane prefHeight="89.0" prefWidth="133.0">
+               <children>
+                  <ImageView fitHeight="93.0" fitWidth="134.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../resources/images/excluirIcon.png" />
+                     </image>
+                  </ImageView>
+                  <Button fx:id="excluirTecnica" mnemonicParsing="false" prefHeight="93.0" prefWidth="93.0" style="-fx-background-color: transparent;" />
                </children>
             </Pane>
          </children>

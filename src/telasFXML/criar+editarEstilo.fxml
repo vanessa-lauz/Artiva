@@ -136,7 +136,7 @@
             </HBox>
          </children>
       </VBox>
-      <Label fx:id="lblTitulo" layoutX="908.0" layoutY="53.0" prefHeight="105.0" prefWidth="184.0" style="-fx-text-fill: #ca5617; -fx-font-size: 72;" styleClass="subtitulo" text="Label" />
+      <Label fx:id="lblTitulo" layoutX="908.0" layoutY="53.0" maxWidth="1.7976931348623157E308" prefHeight="105.0" prefWidth="184.0" style="-fx-text-fill: #ca5617; -fx-font-size: 72;" styleClass="subtitulo" text="Label" />
       <Label fx:id="lblErro" layoutX="1210.0" layoutY="150.0" text="Label" />
     </children>
 </AnchorPane>

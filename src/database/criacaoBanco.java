@@ -26,8 +26,8 @@ public class criacaoBanco {
         criarTabelaTecnicas();
         inserirTecnicasSeVazia();
         criarTabelaObras();
-        inserirObrasSeVazia();
         criarTabelaImagens();
+        inserirObrasSeVazia();
     }
 
     public static void apagarBanco(){

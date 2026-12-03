@@ -53,7 +53,16 @@ public class ObraDAO {
              PreparedStatement stmt = conexao.prepareStatement(sqlPegaDados);
              ResultSet resultado = stmt.executeQuery()) {
             while (resultado.next()) {
-                obras.add(pegaObra(resultado));
+                Obra obra = pegaObra(resultado);
+
+                System.out.println(
+                        "ID: " + obra.getIdObra()
+                                + " | NOME: " + obra.getNome()
+                                + " | ANO: " + obra.getAno()
+                                + " | IMAGEM: " + obra.getImagem()
+                );
+
+                obras.add(obra);
             }
         } catch (SQLException e) {
             System.out.println("Erro ao buscar obras:");
@@ -140,23 +149,50 @@ public class ObraDAO {
         }
     }
 
+    public List<String> listarImagens(int idObra) {
+        return new ImagemDAO().listar("OBRA", idObra);
+    }
+
     public boolean editar(int idObra, String nome, String descricao, String ano, String dificuldade,
-                          Integer idAutor, Integer idTecnica, Integer idEstilo) {
-        String sql = "UPDATE obras SET nome = ?, descricao = ?, ano = ?, dificuldade = ?, "
+                          Integer idAutor, Integer idTecnica, Integer idEstilo, List<String> imagens) {
+        String sql = "UPDATE obras SET nome = ?, descricao = ?, ano = ?, imagem = ?, dificuldade = ?, "
                 + "id_autor = ?, id_tecnica = ?, id_estilo = ? WHERE id_obra = ?";
-        try (Connection conn = Conexao.conectar();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
-            ps.setString(1, nome);
-            ps.setString(2, daoUtil.vazioParaNull(descricao));
-            ps.setString(3, daoUtil.vazioParaNull(ano));
-            ps.setString(4, daoUtil.vazioParaNull(dificuldade));
-            daoUtil.setIntOuNull(ps, 5, idAutor);
-            daoUtil.setIntOuNull(ps, 6, idTecnica);
-            daoUtil.setIntOuNull(ps, 7, idEstilo);
-            ps.setInt(8, idObra);
-            return ps.executeUpdate() > 0;
+        String sqlApagaImagens = "DELETE FROM imagens WHERE entidade = 'OBRA' AND id_entidade = ?";
+        String capa = (imagens == null || imagens.isEmpty()) ? null : imagens.get(0);
+
+        try (Connection conn = Conexao.conectar()) {
+            conn.setAutoCommit(false);
+            try (PreparedStatement ps = conn.prepareStatement(sql);
+                 PreparedStatement apaga = conn.prepareStatement(sqlApagaImagens)) {
+                ps.setString(1, nome);
+                ps.setString(2, daoUtil.vazioParaNull(descricao));
+                ps.setString(3, daoUtil.vazioParaNull(ano));
+                ps.setString(4, capa);
+                ps.setString(5, daoUtil.vazioParaNull(dificuldade));
+                daoUtil.setIntOuNull(ps, 6, idAutor);
+                daoUtil.setIntOuNull(ps, 7, idTecnica);
+                daoUtil.setIntOuNull(ps, 8, idEstilo);
+                ps.setInt(9, idObra);
+                ps.executeUpdate();
+
+                apaga.setInt(1, idObra);
+                apaga.executeUpdate();
+
+                if (imagens != null) {
+                    ImagemDAO imagemDAO = new ImagemDAO();
+                    for (String caminho : imagens) {
+                        imagemDAO.adicionar(conn, "OBRA", idObra, caminho);
+                    }
+                }
+                conn.commit();
+                return true;
+            } catch (SQLException e) {
+                conn.rollback();
+                System.out.println("Erro ao editar obra: " + e.getMessage());
+                return false;
+            }
         } catch (SQLException e) {
-            System.out.println("Erro ao editar obra: " + e.getMessage());
+            System.out.println("Erro de conexão ao editar obra: " + e.getMessage());
             return false;
         }
     }

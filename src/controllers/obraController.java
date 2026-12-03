@@ -15,6 +15,7 @@ import javafx.stage.Stage;
 import dao.AutorDAO;
 import model.Autor;
 import model.Obra;
+import util.SeletorImagem;
 
 import java.io.InputStream;
 
@@ -34,6 +35,8 @@ public class obraController {
     // quem abre a tela chama isso, passando a obra que veio do banco
     public void setObra(Obra obra) {
         this.obraAtual = obra;
+        System.out.println("Obra recebida: " + obra.getNome());
+        System.out.println("textoNome: " + textoNome);
         String titulo = obra.getNome() + " - " + obra.getAno();
         textoNome.setText(titulo);
         ajustarTamanhoTitulo(titulo); // título longo: diminui a fonte para caber em UMA linha
@@ -43,13 +46,12 @@ public class obraController {
         labelDificuldade.setText(obra.getDificuldade());
         textoDescricao.setText(obra.getDescricao());
 
-        // a imagem fica em src/resources/images; o banco guarda só o nome do arquivo
-        InputStream arquivo = getClass().getResourceAsStream("/resources/images/" + obra.getImagem());
-        if (arquivo != null) {
-            imagemObra.setImage(new Image(arquivo));
+        Image imagem = SeletorImagem.carregar(obra.getImagem());
+        if (imagem != null) {
+            imagemObra.setImage(imagem);
         } else {
             System.out.println("Imagem não encontrada: " + obra.getImagem());
-            imagemObra.setImage(null); // sem imagem, mas a tela não quebra
+            imagemObra.setImage(null);
         }
     }
 
