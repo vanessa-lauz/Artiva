@@ -16,13 +16,10 @@ import java.io.InputStream;
 public class criarTecnica {
 
     @FXML private TextField txtNome, txtDescricao;
-
     @FXML private ImageView imgTecnica;
-
     @FXML private Button btnSalvar, btnCancelar, btnEscolherIMG, btnRemoverIMG;
 
     private final TecnicaDAO tecnicaDAO = new TecnicaDAO();
-
     private Tecnica tecnicaEmEdicao;
     private String caminhoImagem;
     private Runnable aoConcluir;
@@ -59,7 +56,6 @@ public class criarTecnica {
 
     // Preparar edição
     public void prepararEdicao(Tecnica tecnica, Runnable aoConcluir) {
-
         this.aoConcluir = aoConcluir;
         this.tecnicaEmEdicao = tecnica;
 

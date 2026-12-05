@@ -26,7 +26,7 @@ import model.Material;
 import model.Obra;
 import util.SeletorImagem;
 import util.trocaTela;
-
+import model.tipoMaterial;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
@@ -120,39 +120,39 @@ public class estiloController {
         for (Estilo estilo : listaEstilos) {
             switch (estilo.getNome()) {
                 case "Pop Art":
-                    estilo.adicionarMaterial(novoMaterial("Tinta guache", "Tinta para pintura."));
-                    estilo.adicionarMaterial(novoMaterial("Papel Canson", "Papel para desenho."));
+                    estilo.adicionarMaterial(novoMaterial("Tinta guache", "Tinta para pintura.", tipoMaterial.TINTA, null));
+                    estilo.adicionarMaterial(novoMaterial("Papel Canson", "Papel para desenho.", tipoMaterial.SUPORTE, null));
                     break;
                 case "Cubismo":
-                    estilo.adicionarMaterial(novoMaterial("Lápis grafite", "Material para esboços."));
-                    estilo.adicionarMaterial(novoMaterial("Régua", "Auxilia na construção das formas."));
+                    estilo.adicionarMaterial(novoMaterial("Lápis grafite", "Material para esboços.", null, null));
+                    estilo.adicionarMaterial(novoMaterial("Régua", "Auxilia na construção das formas.", null, null));
                     break;
                 case "Arte Naïf":
-                    estilo.adicionarMaterial(novoMaterial("Tintas acrílicas", "Tintas para pintura."));
-                    estilo.adicionarMaterial(novoMaterial("Pincéis", "Instrumentos para pintura."));
+                    estilo.adicionarMaterial(novoMaterial("Tintas acrílicas", "Tintas para pintura.", tipoMaterial.TINTA, "tintaAcrilica.jpg"));
+                    estilo.adicionarMaterial(novoMaterial("Pincéis", "Instrumentos para pintura.", tipoMaterial.PINCEL, "pinceis.jpg"));
                     break;
                 case "Arte Metafísica":
-                    estilo.adicionarMaterial(novoMaterial("Tela", "Superfície para pintura."));
-                    estilo.adicionarMaterial(novoMaterial("Tinta a óleo", "Material para pintura."));
+                    estilo.adicionarMaterial(novoMaterial("Tela", "Superfície para pintura.", tipoMaterial.SUPORTE, "tela30x40.jpg"));
+                    estilo.adicionarMaterial(novoMaterial("Tinta a óleo", "Material para pintura.", tipoMaterial.TINTA, "tintaOleo.jpg"));
                     break;
                 case "Expressionismo":
-                    estilo.adicionarMaterial(novoMaterial("Tinta guache", "Material para pintura."));
+                    estilo.adicionarMaterial(novoMaterial("Tinta guache", "Material para pintura.", tipoMaterial.TINTA, null));
                     break;
                 case "Impressionismo":
-                    estilo.adicionarMaterial(novoMaterial("Tintas a óleo", "Tintas para pintura."));
+                    estilo.adicionarMaterial(novoMaterial("Tintas a óleo", "Tintas para pintura.", tipoMaterial.TINTA, "tintaOleo.jpg"));
                     break;
                 case "Surrealismo":
-                    estilo.adicionarMaterial(novoMaterial("Lápis de cor", "Material para ilustração."));
+                    estilo.adicionarMaterial(novoMaterial("Lápis de cor", "Material para ilustração.", null, null));
                     break;
                 case "Romantismo":
-                    estilo.adicionarMaterial(novoMaterial("Tela", "Superfície para pintura."));
+                    estilo.adicionarMaterial(novoMaterial("Tela", "Superfície para pintura.", tipoMaterial.SUPORTE, "tela30x40.jpg"));
                     break;
             }
         }
     }
 
-    private Material novoMaterial(String nome, String descricao) {
-        return new Material(0, nome, descricao, null);
+    private Material novoMaterial(String nome, String descricao, tipoMaterial tipo, String imagem) {
+        return new Material(0, nome, descricao, tipo, imagem);
     }
 
     private List<Estilo> obterEstilosFiltrados() {

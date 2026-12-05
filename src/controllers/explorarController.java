@@ -79,17 +79,20 @@ public class explorarController {
             caixas[i].setOnMouseClicked(e -> aoClicarAutor(e, posicao));
 
         }
-
         menuTipo = new ContextMenu();
         MenuItem itemObras = new MenuItem("Obras");
         MenuItem itemEstilo = new MenuItem("Estilo");
         MenuItem itemAutores = new MenuItem("Autores");
+        MenuItem itemTecnicas = new MenuItem("Técnicas");
+        MenuItem itemMateriais = new MenuItem("Materiais");
 
         itemObras.setOnAction(e -> selecionarTipoExplorar("OBRAS"));
         itemEstilo.setOnAction(e -> selecionarTipoExplorar("ESTILO"));
         itemAutores.setOnAction(e -> selecionarTipoExplorar("AUTORES"));
+        itemTecnicas.setOnAction(e -> selecionarTipoExplorar("TECNICAS"));
+        itemMateriais.setOnAction(e -> selecionarTipoExplorar("MATERIAIS"));
 
-        menuTipo.getItems().addAll(itemObras, itemEstilo, itemAutores);
+        menuTipo.getItems().addAll(itemObras, itemEstilo, itemAutores, itemTecnicas, itemMateriais);
         if (escolherTipo != null) {
             escolherTipo.setOnAction(e -> menuTipo.show(escolherTipo, Side.BOTTOM, 0, 4));
         }
@@ -265,7 +268,6 @@ public class explorarController {
 
     private void selecionarTipoExplorar(String tipo) {
         Scene cena = escolherTipo.getScene();
-
         switch (tipo) {
             case "OBRAS" -> {
                 trocaTela.<Object>trocarTela(
@@ -285,6 +287,8 @@ public class explorarController {
                 autorAtual = null;
                 recarregarAutores();
             }
+            case "TECNICAS" -> trocaTela.<Object>trocarTela(cena, "/telasFXML/telaTecnicas.fxml", null);
+            case "MATERIAIS" -> trocaTela.<Object>trocarTela(cena, "/telasFXML/telaMateriais.fxml", null);
         }
     }
 

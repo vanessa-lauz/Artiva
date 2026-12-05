@@ -1,9 +1,6 @@
-
 package controllers;
 
 import dao.TecnicaDAO;
-import model.Tecnica;
-import util.SeletorImagem;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Cursor;
@@ -13,104 +10,147 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.Label;
-import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-import javafx.scene.layout.HBox;
+import javafx.scene.input.MouseButton;
+import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.Pane;
-
+import model.Tecnica;
+import util.SeletorImagem;
+import javafx.scene.effect.DropShadow;
+import javafx.scene.paint.Color;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
-import java.io.IOException;
 
 public class tecnicasController {
+    private static final int POR_PAGINA = 6;
+    private static final String BORDA_SELECIONADO =
+            "-fx-border-color: #CA5617; -fx-border-width: 3px; -fx-border-radius: 10px;";
 
-    @FXML private HBox linhaTecnicas1;
-    @FXML private HBox linhaTecnicas2;
+    // os 6 cartões que você desenhou no FXML
+    @FXML private Pane quadroTecnica, quadroTecnica2, quadroTecnica3, quadroTecnica4, quadroTecnica5, quadroTecnica6;
+    @FXML private ImageView imgTecnica, imgTecnica2, imgTecnica3, imgTecnica4, imgTecnica5, imgTecnica6;
+    @FXML private Label nomeTecnica, nomeTecnica2, nomeTecnica3, nomeTecnica4, nomeTecnica5, nomeTecnica6;
+    @FXML private Button botaoAnterior, botaoProximo, addTecnica, editTecnica, excluirTecnica;
 
-    @FXML private Button botaoAnterior;
-    @FXML private Button botaoProximo;
-
-    @FXML private Button addTecnica;
-    @FXML private Button editTecnica;
-    @FXML private Button excluirTecnica;
     private final TecnicaDAO tecnicaDAO = new TecnicaDAO();
     private List<Tecnica> tecnicas = new ArrayList<>();
-    private Pane cardSelecionado;
-    private Tecnica tecnicaSelecionada = null;
-    @FXML
+    private Tecnica tecnicaSelecionada;
     private int paginaAtual = 0;
-
-    private static final int TECNICAS_POR_PAGINA = 6;
+    private static final DropShadow BRILHO = new DropShadow(20, Color.web("#CA5617"));
+    private Pane[] quadros;
+    private ImageView[] imagens;
+    private Label[] nomes;
+    private String[] estiloBase;        // o estilo que cada cartão já tinha no FXML
 
     @FXML
     public void initialize() {
-        carregarTecnicas();
-        addTecnica.setOnAction(e -> aoAdicionar());
+        quadros = new Pane[]{quadroTecnica, quadroTecnica2, quadroTecnica3, quadroTecnica4, quadroTecnica5, quadroTecnica6};
+        imagens = new ImageView[]{imgTecnica, imgTecnica2, imgTecnica3, imgTecnica4, imgTecnica5, imgTecnica6};
+        nomes = new Label[]{nomeTecnica, nomeTecnica2, nomeTecnica3, nomeTecnica4, nomeTecnica5, nomeTecnica6};
+        estiloBase = new String[POR_PAGINA];
+
+        for (int i = 0; i < POR_PAGINA; i++) {
+            final int posicao = i;
+            estiloBase[i] = quadros[i].getStyle();
+            quadros[i].setCursor(Cursor.HAND);
+            quadros[i].setPickOnBounds(true);
+            // filtro: recebe o clique mesmo que um botão ou imagem por cima o consuma
+            quadros[i].addEventFilter(MouseEvent.MOUSE_CLICKED, e -> aoClicarTecnica(e, posicao));
+        }
+
+        addTecnica.setOnAction(e -> abrirFormulario(null));
         editTecnica.setOnAction(e -> aoEditar());
         excluirTecnica.setOnAction(e -> aoExcluir());
+
+        carregarTecnicas();
     }
 
     private void carregarTecnicas() {
-
         tecnicas = tecnicaDAO.listarTodas();
-
         paginaAtual = 0;
-
         mostrarPagina();
     }
 
-    // ADICIONAR TÉCNICA
-    private void aoAdicionar() {
-        abrirEdicaoCriacao(null);
+    // preenche os cartões do FXML; os que sobram ficam escondidos
+    private void mostrarPagina() {
+        int inicio = paginaAtual * POR_PAGINA;
+
+        for (int i = 0; i < POR_PAGINA; i++) {
+            int indice = inicio + i;
+            if (indice < tecnicas.size()) {
+                Tecnica t = tecnicas.get(indice);
+                nomes[i].setText(t.getNome());
+                imagens[i].setImage(SeletorImagem.carregar(t.getImagem()));
+                quadros[i].setVisible(true);
+
+                boolean selecionada = tecnicaSelecionada != null
+                        && tecnicaSelecionada.getIdTecnica() == t.getIdTecnica();
+                aplicarDestaque(i, selecionada);
+            } else {
+                quadros[i].setVisible(false);
+            }
+        }
+        botaoAnterior.setDisable(paginaAtual == 0);
+        botaoProximo.setDisable((paginaAtual + 1) * POR_PAGINA >= tecnicas.size());
+    }
+
+    // borda + brilho no cartão selecionado; a borda soma ao estilo que o cartão já tinha no FXML
+    private void aplicarDestaque(int i, boolean selecionado) {
+        String base = (estiloBase[i] == null) ? "" : estiloBase[i].trim();
+        if (selecionado) {
+            if (!base.isEmpty() && !base.endsWith(";")) base += ";";
+            base += BORDA_SELECIONADO;
+        }
+        quadros[i].setStyle(base);
+        quadros[i].setEffect(selecionado ? BRILHO : null);
+    }
+
+    // um clique seleciona, dois cliques abrem
+    private void aoClicarTecnica(MouseEvent e, int posicao) {
+        int indice = paginaAtual * POR_PAGINA + posicao;
+        if (indice >= tecnicas.size() || e.getButton() != MouseButton.PRIMARY) return;
+
+        Tecnica t = tecnicas.get(indice);
+        tecnicaSelecionada = t;
+        if (e.getClickCount() == 2) {
+            abrirTecnica(t);
+        } else {
+            mostrarPagina();
+        }
     }
 
     private void abrirTecnica(Tecnica tecnica) {
         try {
-            Scene cena = linhaTecnicas1.getScene();
+            Scene cena = addTecnica.getScene();
             Parent telaAnterior = cena.getRoot();
 
-            FXMLLoader loader = new FXMLLoader(
-                    getClass().getResource("/telasFXML/telaTecnica.fxml")
-            );
-
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/telasFXML/telaTecnica.fxml"));
             Parent tela = loader.load();
-
             tecnicaController controller = loader.getController();
-
             controller.prepararTela(tecnica, () -> {
                 cena.setRoot(telaAnterior);
                 carregarTecnicas();
             });
-
             cena.setRoot(tela);
-
         } catch (IOException e) {
             e.printStackTrace();
-
-            new Alert(
-                    Alert.AlertType.ERROR,
-                    "Não foi possível abrir os detalhes da técnica."
-            ).showAndWait();
+            new Alert(Alert.AlertType.ERROR, "Não foi possível abrir os detalhes da técnica.").showAndWait();
         }
     }
 
-
-    // EDITAR TÉCNICA
     private void aoEditar() {
         if (tecnicaSelecionada == null) {
-            new Alert(Alert.AlertType.WARNING,
-                    "Selecione uma técnica para editar.").showAndWait();
+            new Alert(Alert.AlertType.WARNING, "Selecione uma técnica para editar.").showAndWait();
             return;
         }
-
-        abrirEdicaoCriacao(tecnicaSelecionada);
+        abrirFormulario(tecnicaSelecionada);
     }
 
-
-    // ABRIR FORMULÁRIO PARA CRIAR OU EDITAR
-    private void abrirEdicaoCriacao(Tecnica tecnica) {
+    // null = criar
+    private void abrirFormulario(Tecnica tecnica) {
         try {
-            Scene cena = linhaTecnicas1.getScene();
+            Scene cena = addTecnica.getScene();
             Parent telaAnterior = cena.getRoot();
 
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/telasFXML/criar+editarTecnica.fxml"));
@@ -119,33 +159,22 @@ public class tecnicasController {
             Runnable aoConcluir = () -> {
                 cena.setRoot(telaAnterior);
                 tecnicaSelecionada = null;
-                cardSelecionado = null;
                 carregarTecnicas();
             };
-            if (tecnica == null) {
-                controller.prepararCriacao(aoConcluir);
-            } else {
-                controller.prepararEdicao(tecnica, aoConcluir);
-            }
-
+            if (tecnica == null) controller.prepararCriacao(aoConcluir);
+            else controller.prepararEdicao(tecnica, aoConcluir);
             cena.setRoot(tela);
-
         } catch (IOException e) {
             e.printStackTrace();
-            new Alert(Alert.AlertType.ERROR,
-                    "Não foi possível abrir o formulário de técnica.").showAndWait();
+            new Alert(Alert.AlertType.ERROR, "Não foi possível abrir o formulário de técnica.").showAndWait();
         }
     }
 
-
-    // EXCLUIR TÉCNICA
     private void aoExcluir() {
         if (tecnicaSelecionada == null) {
-            new Alert(Alert.AlertType.WARNING,
-                    "Selecione uma técnica para excluir.").showAndWait();
+            new Alert(Alert.AlertType.WARNING, "Selecione uma técnica para excluir.").showAndWait();
             return;
         }
-
         Alert confirmacao = new Alert(Alert.AlertType.CONFIRMATION);
         confirmacao.setTitle("Excluir técnica");
         confirmacao.setHeaderText("Deseja realmente excluir esta técnica?");
@@ -153,121 +182,14 @@ public class tecnicasController {
 
         confirmacao.showAndWait().ifPresent(resposta -> {
             if (resposta == ButtonType.OK) {
-
-                boolean excluiu = tecnicaDAO.deletar(
-                        tecnicaSelecionada.getIdTecnica()
-                );
-
-                if (excluiu) {
+                if (tecnicaDAO.deletar(tecnicaSelecionada.getIdTecnica())) {
                     tecnicaSelecionada = null;
-                    cardSelecionado = null;
                     carregarTecnicas();
-
-                    new Alert(Alert.AlertType.INFORMATION,
-                            "Técnica excluída com sucesso.").showAndWait();
-
                 } else {
-                    new Alert(Alert.AlertType.ERROR,
-                            "Não foi possível excluir a técnica.").showAndWait();
+                    new Alert(Alert.AlertType.ERROR, "Não foi possível excluir a técnica.").showAndWait();
                 }
             }
         });
-    }
-
-    private void mostrarPagina() {
-
-        linhaTecnicas1.getChildren().clear();
-        linhaTecnicas2.getChildren().clear();
-
-        int inicio = paginaAtual * TECNICAS_POR_PAGINA;
-
-        int fim = Math.min(
-                inicio + TECNICAS_POR_PAGINA,
-                tecnicas.size()
-        );
-
-        for (int i = inicio; i < fim; i++) {
-
-            Tecnica tecnica = tecnicas.get(i);
-
-            Pane card = criarCard(tecnica);
-
-            if (i - inicio < 3) {
-                linhaTecnicas1.getChildren().add(card);
-            } else {
-                linhaTecnicas2.getChildren().add(card);
-            }
-        }
-
-        botaoAnterior.setDisable(paginaAtual == 0);
-        botaoProximo.setDisable(fim >= tecnicas.size());
-    }
-
-    private Pane criarCard(Tecnica tecnica) {
-        Pane card = new Pane();
-        card.setPrefSize(400, 213);
-        card.setMinSize(400, 213);
-        card.setMaxSize(400, 213);
-
-        card.setCursor(Cursor.HAND);
-        ImageView fundo = new ImageView(new Image(getClass().getResource("/resources/images/Rectangle 25.png").toExternalForm()));
-
-        fundo.setFitWidth(400);
-        fundo.setFitHeight(213);
-        fundo.setPreserveRatio(false);
-
-        ImageView imagem = new ImageView(SeletorImagem.carregar(tecnica.getImagem()));
-
-        imagem.setFitWidth(147);
-        imagem.setFitHeight(145);
-        imagem.setPreserveRatio(true);
-        imagem.setLayoutX(32);
-        imagem.setLayoutY(34);
-
-        Label nome = new Label(tecnica.getNome());
-        nome.setLayoutX(190);
-        nome.setLayoutY(34);
-        nome.setPrefWidth(180);
-        nome.setPrefHeight(145);
-        nome.setWrapText(true);
-
-        nome.setStyle(
-                "-fx-font-size: 26px;" +
-                        "-fx-alignment: center;" +
-                        "-fx-text-fill: #02053a;"
-        );
-
-        card.getChildren().addAll(fundo, imagem, nome);
-        card.setOnMouseClicked(event -> {
-            if (event.getClickCount() == 1) {
-                tecnicaSelecionada = tecnica;
-
-                if (cardSelecionado != null) {
-                    cardSelecionado.setStyle("");
-                }
-                cardSelecionado = card;
-                card.setStyle(
-                        "-fx-border-color: #CA5617;" +
-                                "-fx-border-width: 3px;" +
-                                "-fx-border-radius: 10px;"
-                );
-
-            } else if (event.getClickCount() == 2) {
-                abrirTecnica(tecnica);
-            }
-        });
-        return card;
-    }
-
-
-    private void voltarParaLista(Scene cena) {
-        try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/telasFXML/telaTecnicas.fxml"));
-            Parent raiz = loader.load();
-            cena.setRoot(raiz);
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
     }
 
     @FXML
@@ -275,17 +197,15 @@ public class tecnicasController {
         if (paginaAtual > 0) {
             paginaAtual--;
             tecnicaSelecionada = null;
-            cardSelecionado = null;
             mostrarPagina();
         }
     }
 
     @FXML
     private void proximaPagina() {
-        if ((paginaAtual + 1) * TECNICAS_POR_PAGINA < tecnicas.size()) {
+        if ((paginaAtual + 1) * POR_PAGINA < tecnicas.size()) {
             paginaAtual++;
             tecnicaSelecionada = null;
-            cardSelecionado = null;
             mostrarPagina();
         }
     }
@@ -295,8 +215,7 @@ public class tecnicasController {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/telasFXML/telaInicial.fxml"));
             Parent tela = loader.load();
-            Scene cena = linhaTecnicas1.getScene();
-            cena.setRoot(tela);
+            addTecnica.getScene().setRoot(tela);
         } catch (IOException e) {
             e.printStackTrace();
         }

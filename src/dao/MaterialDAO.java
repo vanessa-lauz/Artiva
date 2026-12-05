@@ -16,7 +16,7 @@ public class MaterialDAO {
 
     public List<Material> listarTodas() {
         List<Material> lista = new ArrayList<>();
-        String sql = "SELECT * FROM materias";
+        String sql = "SELECT * FROM materiais";
         try (Connection conn = Conexao.conectar();
              PreparedStatement stmt = conn.prepareStatement(sql);
              ResultSet rs = stmt.executeQuery()) {
@@ -25,7 +25,8 @@ public class MaterialDAO {
                         rs.getInt("id_material"),
                         rs.getString("nome"),
                         rs.getString("descricao"),
-                        converterTipo(rs.getString("tipo"))
+                        converterTipo(rs.getString("tipo")),
+                        rs.getString("imagem")
                 ));
             }
         } catch (SQLException e) {
@@ -42,13 +43,14 @@ public class MaterialDAO {
         }
     }
 
-    public boolean criar(String nome, String descricao, tipoMaterial tipo) {
-        String sql = "INSERT INTO materiais (nome, descricao, tipo) VALUES (?, ?, ?)";
+    public boolean criar(String nome, String descricao, tipoMaterial tipo, String imagem) {
+        String sql = "INSERT INTO materiais (nome, descricao, tipo, imagem) VALUES (?, ?, ?, ?)";
         try (Connection conn = Conexao.conectar();
              PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, nome);
             ps.setString(2, daoUtil.vazioParaNull(descricao));
-            ps.setString(3, tipo == null ? null : tipo.name());   // enum -> texto
+            ps.setString(3, tipo == null ? null : tipo.name());
+            ps.setString(4, imagem);
             return ps.executeUpdate() > 0;
         } catch (SQLException e) {
             System.out.println("Erro ao criar material: " + e.getMessage());
@@ -56,28 +58,30 @@ public class MaterialDAO {
         }
     }
 
-    public boolean editar(int idMaterial, String nome, String descricao) {
-        String sql = "UPDATE materiais SET nome = ?, descricao = ? WHERE id_material = ?";
+    public boolean editar(int idMaterial, String nome, String descricao, tipoMaterial tipo, String imagem) {
+        String sql = "UPDATE materiais SET nome = ?, descricao = ?, tipo = ?, imagem=? WHERE id_material = ?";
         try (Connection conn = Conexao.conectar();
              PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, nome);
             ps.setString(2, daoUtil.vazioParaNull(descricao));
-            ps.setInt(3, idMaterial);
+            ps.setString(3, tipo == null ? null : tipo.name());
+            ps.setString(4, imagem);
+            ps.setInt(5, idMaterial);
             return ps.executeUpdate() > 0;
         } catch (SQLException e) {
-            System.out.println("Erro ao editar técnica: " + e.getMessage());
+            System.out.println("Erro ao editar material: " + e.getMessage());
             return false;
         }
     }
 
     public boolean deletar(int idMaterial) {
-        String sql = "DELETE FROM tecnicas WHERE id_tecnica = ?";
+        String sql = "DELETE FROM materiais WHERE id_material = ?";
         try (Connection conn = Conexao.conectar();
              PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setInt(1, idMaterial);
             return ps.executeUpdate() > 0;
         } catch (SQLException e) {
-            System.out.println("Erro ao deletar técnica: " + e.getMessage());
+            System.out.println("Erro ao deletar material: " + e.getMessage());
             return false;
         }
     }

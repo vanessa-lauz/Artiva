@@ -90,7 +90,7 @@ public class menuLateralController {
             menuLateralController menu=(menuLateralController) loader.getNamespace().get("menuLateralController");
             menu.definirBotaoAtivo("aprender");
             aprenderController controller=loader.getController();
-            controller.setNivel(sessaoUsuario.getUsuarioAtual().getNivel());
+            //controller.setNivel(sessaoUsuario.getUsuarioAtual().getNivel());
             stage.setScene(telaNova);
         } catch (Exception e){
             e.printStackTrace();

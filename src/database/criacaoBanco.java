@@ -457,7 +457,8 @@ public class criacaoBanco {
                 "id_material INT AUTO_INCREMENT PRIMARY KEY," +
                 "nome VARCHAR(100) NOT NULL," +
                 "descricao TEXT NULL," +
-                "tipo VARCHAR(50) NULL" +
+                "tipo VARCHAR(50) NULL," +
+                "imagem VARCHAR(70) NULL"+
                 ")";
 
         try (Connection conexao = Conexao.conectar();
@@ -474,7 +475,7 @@ public class criacaoBanco {
 
     private static void inserirMateriaisSeVazia() {
         String sqlVerificar = "SELECT COUNT(*) as total FROM materiais";
-        String sqlInserir = "INSERT INTO materiais (nome, descricao, tipo) VALUES (?, ?, ?)";
+        String sqlInserir = "INSERT INTO materiais (nome, descricao, tipo, imagem) VALUES (?, ?, ?, ?)";
 
         try (Connection conexao = Conexao.conectar();
              Statement stmt = conexao.createStatement()) {
@@ -488,31 +489,37 @@ public class criacaoBanco {
                     stmtInserir.setString(1, "Tinta Acrílica");
                     stmtInserir.setString(2, "Tinta versátil e de secagem rápida");
                     stmtInserir.setString(3, "TINTA");
+                    stmtInserir.setString(4, "tintaAcrilica.jpg");
                     stmtInserir.addBatch();
 
                     stmtInserir.setString(1, "Tinta a Óleo");
                     stmtInserir.setString(2, "Tinta de alta qualidade para pinturas clássicas");
                     stmtInserir.setString(3, "TINTA");
+                    stmtInserir.setString(4, "tintaOleo.jpg");
                     stmtInserir.addBatch();
 
                     stmtInserir.setString(1, "Pincel Redondo");
                     stmtInserir.setString(2, "Pincel ideal para detalhes e traços finos");
                     stmtInserir.setString(3, "PINCEL");
-                    stmtInserir.addBatch();
+                    stmtInserir.setString(4, "pincelRedondo.png");
+                   stmtInserir.addBatch();
 
                     stmtInserir.setString(1, "Pincel Chato");
                     stmtInserir.setString(2, "Pincel para coberturas amplas");
                     stmtInserir.setString(3, "PINCEL");
+                    stmtInserir.setString(4, "pincelChato.jpg");
                     stmtInserir.addBatch();
 
                     stmtInserir.setString(1, "Tela 30x40");
                     stmtInserir.setString(2, "Tela de linho pré-preparada");
                     stmtInserir.setString(3, "SUPORTE");
+                    stmtInserir.setString(4, "tela30x40.jpg");
                     stmtInserir.addBatch();
 
                     stmtInserir.setString(1, "Papel Aquarela");
                     stmtInserir.setString(2, "Papel de alta qualidade para aquarela");
                     stmtInserir.setString(3, "SUPORTE");
+                    stmtInserir.setString(4, "papelAquarela.png");
                     stmtInserir.addBatch();
 
                     stmtInserir.executeBatch();
@@ -558,7 +565,7 @@ public class criacaoBanco {
                 try (var stmtInserir = conexao.prepareStatement(sqlInserir)) {
                     stmtInserir.setString(1, "Óleo sobre tela");
                     stmtInserir.setString(2, "Tinta à base de óleo aplicada sobre tecido esticado.");
-                    stmtInserir.setString(3, null);
+                    stmtInserir.setString(3, "oleoTela.jpg");
                     stmtInserir.addBatch();
 
                     stmtInserir.setString(1, "Aquarela");
@@ -568,7 +575,7 @@ public class criacaoBanco {
 
                     stmtInserir.setString(1, "Acrílica sobre tela");
                     stmtInserir.setString(2, "Tinta sintética de secagem rápida à base de água.");
-                    stmtInserir.setString(3, null);
+                    stmtInserir.setString(3, "acrilicaTela.jpg");
                     stmtInserir.addBatch();
 
                     stmtInserir.setString(1, "Impasto");

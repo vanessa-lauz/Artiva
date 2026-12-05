@@ -3,7 +3,9 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.ButtonBar?>
+<?import javafx.scene.control.ContextMenu?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.MenuItem?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
@@ -21,7 +23,7 @@
       </Button>
       <HBox fx:id="linhaTecnicas1" layoutX="534.0" layoutY="205.0" prefHeight="216.0" prefWidth="1274.0" spacing="50.0">
          <children>
-            <Pane prefHeight="213.0" prefWidth="400.0">
+            <Pane fx:id="quadroTecnica" prefHeight="213.0" prefWidth="400.0">
                <children>
                   <ImageView fitHeight="213.0" fitWidth="400.0" pickOnBounds="true" preserveRatio="true">
                      <image>
@@ -30,13 +32,13 @@
                   </ImageView>
                   <ButtonBar layoutX="-2.0" layoutY="-2.0" prefHeight="216.0" prefWidth="400.0">
                     <buttons>
-                        <ImageView fitHeight="145.0" fitWidth="147.0" pickOnBounds="true" preserveRatio="true" />
-                        <Label fx:id="lblNome" style="-fx-font-size: 26;" styleClass="subtitulo2" stylesheets="@../resources/style.css" text="Label" />
+                        <ImageView fx:id="imgTecnica" fitHeight="145.0" fitWidth="147.0" pickOnBounds="true" preserveRatio="true" />
+                        <Label fx:id="nomeTecnica" style="-fx-font-size: 26;" styleClass="subtitulo2" stylesheets="@../resources/style.css" text="Label" />
                     </buttons>
                   </ButtonBar>
                </children>
             </Pane>
-            <Pane prefHeight="213.0" prefWidth="400.0">
+            <Pane fx:id="quadroTecnica2" prefHeight="213.0" prefWidth="400.0">
                <children>
                   <ImageView fitHeight="226.0" fitWidth="400.0" pickOnBounds="true" preserveRatio="true">
                      <image>
@@ -45,13 +47,13 @@
                   </ImageView>
                   <ButtonBar layoutX="32.0" layoutY="34.0" prefHeight="145.0" prefWidth="336.0">
                      <buttons>
-                        <ImageView fitHeight="145.0" fitWidth="147.0" pickOnBounds="true" preserveRatio="true" />
-                        <Label fx:id="lblNome2" style="-fx-font-size: 26;" styleClass="subtitulo2" stylesheets="@../resources/style.css" text="Label" />
+                        <ImageView fx:id="imgTecnica2" fitHeight="145.0" fitWidth="147.0" pickOnBounds="true" preserveRatio="true" />
+                        <Label fx:id="nomeTecnica2" style="-fx-font-size: 26;" styleClass="subtitulo2" stylesheets="@../resources/style.css" text="Label" />
                      </buttons>
                   </ButtonBar>
                </children>
             </Pane>
-            <Pane prefHeight="213.0" prefWidth="400.0">
+            <Pane fx:id="quadroTecnica3" prefHeight="213.0" prefWidth="400.0">
                <children>
                   <ImageView fitHeight="226.0" fitWidth="400.0" pickOnBounds="true" preserveRatio="true">
                      <image>
@@ -60,8 +62,8 @@
                   </ImageView>
                   <ButtonBar layoutX="32.0" layoutY="34.0" prefHeight="145.0" prefWidth="336.0">
                      <buttons>
-                        <ImageView fitHeight="145.0" fitWidth="147.0" pickOnBounds="true" preserveRatio="true" />
-                        <Label fx:id="lblNome4" style="-fx-font-size: 26;" styleClass="subtitulo2" stylesheets="@../resources/style.css" text="Label" />
+                        <ImageView fx:id="imgTecnica3" fitHeight="145.0" fitWidth="147.0" pickOnBounds="true" preserveRatio="true" />
+                        <Label fx:id="nomeTecnica3" style="-fx-font-size: 26;" styleClass="subtitulo2" stylesheets="@../resources/style.css" text="Label" />
                      </buttons>
                   </ButtonBar>
                </children>
@@ -73,7 +75,7 @@
       </HBox>
       <HBox fx:id="linhaTecnicas2" layoutX="534.0" layoutY="551.0" prefHeight="216.0" prefWidth="1274.0" spacing="50.0">
          <children>
-            <Pane prefHeight="213.0" prefWidth="400.0">
+            <Pane fx:id="quadroTecnica4" prefHeight="213.0" prefWidth="400.0">
                <children>
                   <ImageView fitHeight="213.0" fitWidth="400.0" pickOnBounds="true" preserveRatio="true">
                      <image>
@@ -82,13 +84,13 @@
                   </ImageView>
                   <ButtonBar layoutX="32.0" layoutY="34.0" prefHeight="145.0" prefWidth="336.0">
                      <buttons>
-                        <ImageView fitHeight="145.0" fitWidth="147.0" pickOnBounds="true" preserveRatio="true" />
-                        <Label fx:id="lblNome1" style="-fx-font-size: 26;" styleClass="subtitulo2" stylesheets="@../resources/style.css" text="Label" />
+                        <ImageView fx:id="imgTecnica4" fitHeight="145.0" fitWidth="147.0" pickOnBounds="true" preserveRatio="true" />
+                        <Label fx:id="nomeTecnica4" style="-fx-font-size: 26;" styleClass="subtitulo2" stylesheets="@../resources/style.css" text="Label" />
                      </buttons>
                   </ButtonBar>
                </children>
             </Pane>
-            <Pane prefHeight="213.0" prefWidth="400.0">
+            <Pane fx:id="quadroTecnica5" prefHeight="213.0" prefWidth="400.0">
                <children>
                   <ImageView fitHeight="226.0" fitWidth="400.0" pickOnBounds="true" preserveRatio="true">
                      <image>
@@ -97,13 +99,13 @@
                   </ImageView>
                   <ButtonBar layoutX="32.0" layoutY="34.0" prefHeight="145.0" prefWidth="336.0">
                      <buttons>
-                        <ImageView fitHeight="145.0" fitWidth="147.0" pickOnBounds="true" preserveRatio="true" />
-                        <Label fx:id="lblNome3" style="-fx-font-size: 26;" styleClass="subtitulo2" stylesheets="@../resources/style.css" text="Label" />
+                        <ImageView fx:id="imgTecnica5" fitHeight="145.0" fitWidth="147.0" pickOnBounds="true" preserveRatio="true" />
+                        <Label fx:id="nomeTecnica5" style="-fx-font-size: 26;" styleClass="subtitulo2" stylesheets="@../resources/style.css" text="Label" />
                      </buttons>
                   </ButtonBar>
                </children>
             </Pane>
-            <Pane prefHeight="213.0" prefWidth="400.0">
+            <Pane fx:id="quadroTecnica6" prefHeight="213.0" prefWidth="400.0">
                <children>
                   <ImageView fitHeight="226.0" fitWidth="400.0" pickOnBounds="true" preserveRatio="true">
                      <image>
@@ -112,8 +114,8 @@
                   </ImageView>
                   <ButtonBar layoutX="30.0" layoutY="34.0" prefHeight="145.0" prefWidth="363.0">
                      <buttons>
-                        <ImageView fitHeight="145.0" fitWidth="163.0" pickOnBounds="true" preserveRatio="true" />
-                        <Label fx:id="lblNome5" style="-fx-font-size: 26;" styleClass="subtitulo2" stylesheets="@../resources/style.css" text="Label" />
+                        <ImageView fx:id="imgTecnica6" fitHeight="145.0" fitWidth="163.0" pickOnBounds="true" preserveRatio="true" />
+                        <Label fx:id="nomeTecnica6" style="-fx-font-size: 26;" styleClass="subtitulo2" stylesheets="@../resources/style.css" text="Label" />
                      </buttons>
                   </ButtonBar>
                </children>
@@ -159,5 +161,23 @@
       </HBox>
       <Button fx:id="botaoAnterior" layoutX="477.0" layoutY="456.0" mnemonicParsing="false" onAction="#paginaAnterior" prefHeight="81.0" prefWidth="80.0" style="-fx-background-radius: 40; -fx-font-size: 38;" text="‹" textFill="#d59c30" />
       <Button fx:id="botaoProximo" layoutX="1798.0" layoutY="456.0" mnemonicParsing="false" onAction="#proximaPagina" prefHeight="81.0" prefWidth="80.0" style="-fx-background-radius: 40; -fx-font-size: 38;" text="›" textFill="#d59c30" />
+      <Pane layoutX="1312.0" layoutY="34.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="93.0" prefWidth="82.0">
+         <children>
+            <ImageView fitHeight="76.0" fitWidth="93.0" layoutY="8.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../resources/images/grid.png" />
+               </image>
+            </ImageView>
+            <Button fx:id="escolherTipo" mnemonicParsing="false" prefHeight="93.0" prefWidth="89.0" style="-fx-background-color: transparent;">
+               <contextMenu>
+                  <ContextMenu fx:id="menuTipo">
+                     <items>
+                        <MenuItem mnemonicParsing="false" text="Unspecified Action" />
+                     </items>
+                  </ContextMenu>
+               </contextMenu>
+            </Button>
+         </children>
+      </Pane>
    </children>
 </AnchorPane>

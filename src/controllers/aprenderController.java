@@ -6,11 +6,16 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Scene;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.Region;
 import javafx.scene.text.TextAlignment;
+import javafx.fxml.FXML;
+import javafx.scene.layout.Pane;
+import javafx.scene.web.WebView;
+import util.PlayerYoutube;
 import javafx.stage.Stage;
 import model.Estilo;
 import util.SeletorImagem;
@@ -30,16 +35,48 @@ public class aprenderController {
 
     private List<Estilo> estilos = new ArrayList<>();
     private int paginaAtual = 0;
+    @FXML private Pane areaVideo;
+    @FXML private Button btnVerVideo;
 
-    public void setNivel(String nivel) {
+
+    @FXML
+    public void initialize() {
+        String link = "https://www.youtube.com/watch?v=8cb1i5Eg05U";
+        String id = "8cb1i5Eg05U";
+
+        // miniatura do próprio YouTube
+        ImageView miniatura = new ImageView(
+                new Image("https://img.youtube.com/vi/" + id + "/hqdefault.jpg"));
+        miniatura.setFitWidth(640);
+        miniatura.setPreserveRatio(true);
+        miniatura.setStyle("-fx-cursor: hand;");
+        miniatura.setOnMouseClicked(e -> abrirNoNavegador(link));
+
+        areaVideo.getChildren().setAll(miniatura);
+    }
+
+    @FXML
+    private void aoClicarVerVideo() {
+        abrirNoNavegador("https://www.youtube.com/watch?v=8cb1i5Eg05U");
+    }
+
+    private void abrirNoNavegador(String url) {
+        try {
+            java.awt.Desktop.getDesktop().browse(new java.net.URI(url));
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    /*public void setNivel(String nivel) {
         System.out.println("Nível recebido: [" + nivel + "]");
         estilos = new EstiloDAO().listarPorNivel(nivel);
         System.out.println("Estilos encontrados: " + estilos.size());
         paginaAtual = 0;
         mostrarPagina();
-    }
+    }*/
 
-    private void mostrarPagina() {
+    /*private void mostrarPagina() {
         ImageView[] imagens = { estiloPreview, estiloPreview1, estiloPreview2 };
         Label[] nomes = { nomeEstilo, nomeEstilo2, nomeEstilo3 };
 
@@ -81,7 +118,7 @@ public class aprenderController {
             System.out.println("Imagem inválida para o estilo '" + e.getNome() + "' (" + e.getImagem() + ")");
         }
         return img;
-    }
+    }*/
 
     @FXML
     private void voltarTelaInicial(ActionEvent event) {//getSource=pega o objeto q causou o evento(pintura destaque/botao)
