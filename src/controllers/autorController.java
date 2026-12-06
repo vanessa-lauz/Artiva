@@ -7,11 +7,9 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Cursor;
 import javafx.scene.Node;
+import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.control.Alert;
-import javafx.scene.control.Button;
-import javafx.scene.control.ButtonType;
-import javafx.scene.control.Label;
+import javafx.scene.control.*;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
@@ -20,8 +18,11 @@ import javafx.scene.layout.VBox;
 import javafx.scene.text.Font;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
+import javafx.scene.Scene;
 import model.Autor;
 import model.Obra;
+import model.Pesquisa;
+import util.Navegacao;
 import util.SeletorImagem;
 import util.trocaTela;
 import java.util.LinkedHashSet;
@@ -38,8 +39,10 @@ public class autorController {
     @FXML private Text textoBiografia;
     @FXML private HBox caixaObras; // aqui dentro entram os cartões da seção "Suas obras"
     @FXML private Button editAutor, excluirAutor;
+    @FXML private TextField barraPesquisa;
 
     private Autor autorAtual;
+    private Runnable aoVoltar;
 
     // quem abre a tela chama isso, passando o autor que veio do banco
     public void setAutor(Autor autor) {
@@ -104,24 +107,20 @@ public class autorController {
         }
     }
 
-    // abre a tela única da obra (a mesma que a tela inicial usa)
+    // obra do autor: o voltar da obra devolve para este autor
     private void abrirObra(MouseEvent event, int idObra) {
-        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-        try {
-            Obra obra = new ObraDAO().buscarObraID(idObra);
-            if (obra == null) {
-                System.out.println("Obra " + idObra + " não encontrada no banco.");
-                return;
-            }
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/telasFXML/telaObra.fxml"));
-            Scene scene = new Scene(loader.load());
-            obraController controller = loader.getController();
-            controller.setObra(obra);
-            stage.setScene(scene);
-        } catch (Exception e) {
-            e.printStackTrace();
+        Obra obra = new ObraDAO().buscarObraID(idObra);
+        if (obra == null) {
+            System.out.println("Obra " + idObra + " não encontrada no banco.");
+            return;
         }
+        Scene cena = ((Node) event.getSource()).getScene();
+        Parent telaAutor = cena.getRoot();
+        Runnable voltar = () -> cena.setRoot(telaAutor);
+        trocaTela.<obraController>trocarTela(cena, "/telasFXML/telaObra.fxml",
+                ctrl -> ctrl.prepararTela(obra, voltar));
     }
+
 
     // mesma ideia do título da obra: diminui a fonte até caber em uma linha
     private void ajustarTamanhoTitulo(String titulo) {
@@ -139,11 +138,20 @@ public class autorController {
         textoNome.setFont(Font.font(familia, tamanho));
     }
 
+    public void prepararTela(Autor autor, Runnable aoVoltar) {
+        this.aoVoltar = aoVoltar;
+        setAutor(autor);
+    }
+
     @FXML
     private void voltarTela(ActionEvent event) {
+        if (aoVoltar != null) {          // aberto por uma lista: volta para a tela geral
+            aoVoltar.run();
+            return;
+        }
+        // quem ainda abre pelo setOrigemRetorno continua funcionando como antes
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-        String destino = "/telasFXML/telaInicial.fxml"; // Padrão
-        // Se veio do explorar, muda o destino para voltar para o explorar!
+        String destino = "/telasFXML/telaInicial.fxml";
         if ("explorar".equalsIgnoreCase(origemRetorno)) {
             destino = "/telasFXML/telaExplorar.fxml";
         }
@@ -168,23 +176,44 @@ public class autorController {
         });
     }
 
+    // editar: ao salvar ou cancelar, volta para este detalhe já atualizado
     private void editarAutorAtual() {
         if (autorAtual == null) return;
-        Autor completo = new AutorDAO().buscarPorId(autorAtual.getIdAutor());
-        criarAutor(completo != null ? completo : autorAtual, editAutor);
+        Scene cena = editAutor.getScene();
+        Parent telaDetalhe = cena.getRoot();
+        int id = autorAtual.getIdAutor();
+        Autor completo = new AutorDAO().buscarPorId(id);
+        Runnable concluir = () -> {
+            cena.setRoot(telaDetalhe);
+            Autor atualizado = new AutorDAO().buscarPorId(id);
+            if (atualizado != null) prepararTela(atualizado, aoVoltar);
+        };
+        trocaTela.<criarAutor>trocarTela(cena, "/telasFXML/criar+editarAutor.fxml",
+                ctrl -> ctrl.prepararEdicao(completo != null ? completo : autorAtual, concluir));
     }
 
     private void deletarAutorAtual() {
-        if (autorAtual == null) return;
+        if (aoVoltar != null) aoVoltar.run();// volta para a tela de onde veio
         Alert conf = new Alert(Alert.AlertType.CONFIRMATION,
                 "Deletar o autor \"" + autorAtual.getNome() + "\"?", ButtonType.YES, ButtonType.NO);
         conf.showAndWait().filter(b -> b == ButtonType.YES).ifPresent(b -> {
             if (new AutorDAO().deletar(autorAtual.getIdAutor())) {
                 trocaTela.<Object>trocarTela(excluirAutor.getScene(), "/telasFXML/telaExplorar.fxml", null);
-            } else {
-                new Alert(Alert.AlertType.ERROR, "Erro ao deletar o AUTOR.").show();
-            }
+            } else Navegacao.irPara(excluirAutor, Navegacao.TELA_AUTORES);            // aberto pela tela inicial ou por uma obra
         });
+    }
+
+    private void abrirResultado(Pesquisa selecionado) {
+        Object item = selecionado.getItemOriginal();
+        Scene cena = barraPesquisa.getScene();
+        System.out.println(">>> abrirResultado novo rodou");
+
+        if (item instanceof Autor) {
+            Autor autor = (Autor) item;
+            trocaTela.trocarTela(cena, "/telasFXML/telaAutor.fxml", (autorController c) -> {
+                c.setAutor(autor);   // AJUSTE: nome do metodo que recebe o autor
+            });
+        }
     }
 
     @FXML

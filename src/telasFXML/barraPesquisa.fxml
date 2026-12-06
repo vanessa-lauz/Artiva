@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.StackPane?>
+
+<AnchorPane prefHeight="50.0" prefWidth="500.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.pesquisaController">
+    <children>
+        <StackPane prefHeight="50.0" prefWidth="400.0">
+            <children>
+                <ImageView fitHeight="100.0" fitWidth="500.0" pickOnBounds="true" preserveRatio="true">
+                    <image>
+                        <Image url="@../resources/images/retanguloPesquisa.png" />
+                    </image>
+                </ImageView>
+                <TextField fx:id="barraPesquisa" maxWidth="-Infinity" prefHeight="56.0" prefWidth="495.0" promptText="Buscar obras, artistas, etc.." style="-fx-background-color: transparent;" styleClass="corpo-texto" stylesheets="@../resources/style.css" />
+            </children>
+        </StackPane>
+        <ListView fx:id="viewPesquisa" visible="false" managed="false" layoutX="20.0" layoutY="55.0" prefHeight="191.0" prefWidth="460.0" />
+    </children>
+</AnchorPane>

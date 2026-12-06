@@ -1,6 +1,7 @@
 package dao;
 
 import database.Conexao;
+import model.Autor;
 import model.Estilo;
 import util.daoUtil;
 
@@ -23,6 +24,30 @@ public class EstiloDAO {
                 rs.getString("periodo"),
                 rs.getString("imagem"),
                 rs.getString("nivel_dificuldade"));
+    }
+
+    public List<Estilo> listarTodos() {
+        List<Estilo> estilos = new ArrayList<>();
+        String sql = "SELECT id_estilo, nome, descricao, periodo, nivel_dificuldade, imagem FROM estilos";
+        try (Connection conexao = Conexao.conectar();
+             PreparedStatement stmt = conexao.prepareStatement(sql);
+             ResultSet resultado = stmt.executeQuery()) {
+            while (resultado.next()) {
+                Estilo estilo = new Estilo(
+                        resultado.getInt("id_estilo"),
+                        resultado.getString("nome"),
+                        resultado.getString("descricao"),
+                        resultado.getString("periodo"),
+                        resultado.getString("nivel_dificuldade"),
+                        resultado.getString("imagem")
+                );
+                estilos.add(estilo);   // fora do laço dos estilos, uma vez por autor
+            }
+        } catch (SQLException e) {
+            System.out.println("Erro ao buscar autores:");
+            System.out.println(e.getMessage());
+        }
+        return estilos;
     }
 
     public List<Estilo> listarEstilos() {

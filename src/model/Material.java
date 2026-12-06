@@ -1,6 +1,6 @@
 package model;
 
-public class Material {
+public class Material implements ItemExplorar{
     private int idMaterial;
     public String nome;
     public String descricao;

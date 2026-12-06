@@ -1,6 +1,7 @@
 package dao;
 
 import database.Conexao;
+import model.Estilo;
 import util.daoUtil;
 import model.Material;
 import model.tipoMaterial;
@@ -13,7 +14,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class MaterialDAO {
-
+    private static final String COLUNAS =
+            "id_material, nome, descricao, tipo, imagem";
     public List<Material> listarTodas() {
         List<Material> lista = new ArrayList<>();
         String sql = "SELECT * FROM materiais";
@@ -34,6 +36,29 @@ public class MaterialDAO {
         }
         return lista;
     }
+
+    public Material buscarPorId(int idMaterial) {
+        String sql = "SELECT " + COLUNAS + " FROM materiais WHERE id_material = ?";
+        try (Connection conexao = Conexao.conectar();
+             PreparedStatement stmt = conexao.prepareStatement(sql)) {
+            stmt.setInt(1, idMaterial);
+            try (ResultSet rs = stmt.executeQuery()) {
+                if (rs.next()) {
+                    return new Material(
+                            rs.getInt("id_material"),
+                            rs.getString("nome"),
+                            rs.getString("descricao"),
+                            converterTipo(rs.getString("tipo")),
+                            rs.getString("imagem"));
+                }
+            }
+        } catch (SQLException e) {
+            System.out.println("Erro ao buscar material por id: " + e.getMessage());
+        }
+        return null;
+    }
+
+
     private tipoMaterial converterTipo(String texto) {
         if (texto == null || texto.isBlank()) return null;      // tipo é opcional no banco
         try {

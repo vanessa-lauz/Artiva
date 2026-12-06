@@ -1,11 +1,14 @@
 package controllers;
+import dao.MaterialDAO;
 import dao.ObraDAO;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ButtonType;
 import javafx.stage.Stage;
+import model.Material;
 import model.Obra;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -19,6 +22,8 @@ import javafx.geometry.Pos;
 import model.Tecnica;
 import util.SeletorImagem;
 import dao.TecnicaDAO;
+import util.trocaTela;
+
 import java.io.InputStream;
 import java.util.List;
 
@@ -49,6 +54,18 @@ public class tecnicaController {
         excluirTecnica.setOnAction(e -> excluirTecnica());
     }
 
+    public void setTecnica(Tecnica tecnica) {
+        // busca de novo no banco, para mostrar sempre os dados e a imagem atuais
+        Tecnica tec = new TecnicaDAO().buscarPorId(tecnica.getIdTecnica());
+        this.tecnicaAtual = (tec != null) ? tec :   tecnica;
+
+        txtNome.setText(tecnicaAtual.getNome());
+        preencherImagem(tecnicaAtual);
+        //preencherObras(materialAtual);
+        //colocarMoldura();
+        txtDescricao.setText(tecnicaAtual.getDescricao() == null ? "" : tecnicaAtual.getDescricao());
+    }
+
     public void prepararTela(Tecnica tecnica, Runnable aoVoltar) {
 
         this.tecnicaAtual = tecnica;
@@ -67,6 +84,13 @@ public class tecnicaController {
         carregarObras(tecnica.getIdTecnica());
     }
 
+    private void preencherImagem(Tecnica tecnica) {
+        Image img = SeletorImagem.carregar(tecnica.getImagem());
+        if (img == null && tecnica.getImagem() != null && !tecnica.getImagem().isBlank()) {
+            System.out.println("Imagem não encontrada para a tecnica: " + tecnica.getNome());
+        }
+        imgTecnica.setImage(img);                        // null = sem imagem, mas a tela não quebra
+    }
 
     private void carregarObras(int idTecnica) {
         obrasCarregadas = obraDAO.listarPorTecnica(idTecnica);
@@ -146,52 +170,26 @@ public class tecnicaController {
         obrasProximo.setDisable(fim >= obrasCarregadas.size());
     }
 
+    // obra da técnica: o voltar da obra devolve para esta técnica
     private void abrirObra(Obra obra) {
-        try {
-            Stage stage = (Stage) botaoObra.getScene().getWindow();
-
-            FXMLLoader loader = new FXMLLoader(
-                    getClass().getResource("/telasFXML/telaObra.fxml")
-            );
-
-            Scene scene = new Scene(loader.load());
-            obraController controller = loader.getController();
-            controller.setObra(obra);
-            stage.setScene(scene);
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
+        Scene cena = botaoObra.getScene();
+        Parent telaTecnica = cena.getRoot();
+        Runnable voltar = () -> cena.setRoot(telaTecnica);
+        trocaTela.<obraController>trocarTela(cena, "/telasFXML/telaObra.fxml",
+                ctrl -> ctrl.prepararTela(obra, voltar));
     }
 
     private void editarTecnica() {
-
-        try {
-            Stage stage = (Stage) editTecnica.getScene().getWindow();
-
-            int idTecnica = tecnicaAtual.getIdTecnica();
-
-            FXMLLoader loader = new FXMLLoader(
-                    getClass().getResource("/telasFXML/criar+editarTecnica.fxml")
-            );
-
-            Scene scene = new Scene(loader.load());
-
-            criarTecnica controller = loader.getController();
-
-            controller.prepararEdicao(tecnicaAtual, () -> {
-
-                Tecnica tecnicaAtualizada = tecnicaDAO.buscarPorId(idTecnica);
-
-                if (tecnicaAtualizada != null) {
-                    abrirTelaTecnica(stage, tecnicaAtualizada);
-                }
-            });
-
-            stage.setScene(scene);
-
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
+        Scene cena = editTecnica.getScene();
+        Parent telaDetalhe = cena.getRoot();
+        int idTecnica = tecnicaAtual.getIdTecnica();
+        Runnable concluir = () -> {
+            cena.setRoot(telaDetalhe);
+            Tecnica atualizada = tecnicaDAO.buscarPorId(idTecnica);
+            if (atualizada != null) prepararTela(atualizada, aoVoltar);    // atualiza esta mesma tela
+        };
+        trocaTela.<criarTecnica>trocarTela(cena, "/telasFXML/criar+editarTecnica.fxml",
+                ctrl -> ctrl.prepararEdicao(tecnicaAtual, concluir));
     }
 
     private void excluirTecnica() {

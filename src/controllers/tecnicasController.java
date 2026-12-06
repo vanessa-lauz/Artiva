@@ -15,6 +15,8 @@ import javafx.scene.input.MouseButton;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.Pane;
 import model.Tecnica;
+import util.MenuTipoExplorar;
+import util.Navegacao;
 import util.SeletorImagem;
 import javafx.scene.effect.DropShadow;
 import javafx.scene.paint.Color;
@@ -31,7 +33,7 @@ public class tecnicasController {
     @FXML private Pane quadroTecnica, quadroTecnica2, quadroTecnica3, quadroTecnica4, quadroTecnica5, quadroTecnica6;
     @FXML private ImageView imgTecnica, imgTecnica2, imgTecnica3, imgTecnica4, imgTecnica5, imgTecnica6;
     @FXML private Label nomeTecnica, nomeTecnica2, nomeTecnica3, nomeTecnica4, nomeTecnica5, nomeTecnica6;
-    @FXML private Button botaoAnterior, botaoProximo, addTecnica, editTecnica, excluirTecnica;
+    @FXML private Button botaoAnterior, botaoProximo, addTecnica, editTecnica, excluirTecnica, escolherTipo;
 
     private final TecnicaDAO tecnicaDAO = new TecnicaDAO();
     private List<Tecnica> tecnicas = new ArrayList<>();
@@ -58,10 +60,10 @@ public class tecnicasController {
             // filtro: recebe o clique mesmo que um botão ou imagem por cima o consuma
             quadros[i].addEventFilter(MouseEvent.MOUSE_CLICKED, e -> aoClicarTecnica(e, posicao));
         }
-
         addTecnica.setOnAction(e -> abrirFormulario(null));
         editTecnica.setOnAction(e -> aoEditar());
         excluirTecnica.setOnAction(e -> aoExcluir());
+        MenuTipoExplorar.ligar(escolherTipo, Navegacao.TELA_MATERIAIS);
 
         carregarTecnicas();
     }

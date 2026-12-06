@@ -1,6 +1,6 @@
 package model;
 
-public class Tecnica {
+public class Tecnica implements ItemExplorar{
     private int idTecnica;
     private String nome;
     private String descricao;

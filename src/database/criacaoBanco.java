@@ -486,36 +486,42 @@ public class criacaoBanco {
             if (resultado.getInt("total") == 0) {
                 try (var stmtInserir = conexao.prepareStatement(sqlInserir)) {
 
+                    //      ID 1
                     stmtInserir.setString(1, "Tinta Acrílica");
                     stmtInserir.setString(2, "Tinta versátil e de secagem rápida");
                     stmtInserir.setString(3, "TINTA");
                     stmtInserir.setString(4, "tintaAcrilica.jpg");
                     stmtInserir.addBatch();
 
+                    //      ID 2
                     stmtInserir.setString(1, "Tinta a Óleo");
                     stmtInserir.setString(2, "Tinta de alta qualidade para pinturas clássicas");
                     stmtInserir.setString(3, "TINTA");
                     stmtInserir.setString(4, "tintaOleo.jpg");
                     stmtInserir.addBatch();
 
+                    //      ID 3
                     stmtInserir.setString(1, "Pincel Redondo");
                     stmtInserir.setString(2, "Pincel ideal para detalhes e traços finos");
                     stmtInserir.setString(3, "PINCEL");
                     stmtInserir.setString(4, "pincelRedondo.png");
-                   stmtInserir.addBatch();
+                    stmtInserir.addBatch();
 
+                   //       ID 4
                     stmtInserir.setString(1, "Pincel Chato");
                     stmtInserir.setString(2, "Pincel para coberturas amplas");
                     stmtInserir.setString(3, "PINCEL");
                     stmtInserir.setString(4, "pincelChato.jpg");
                     stmtInserir.addBatch();
 
+                    //      ID 5
                     stmtInserir.setString(1, "Tela 30x40");
                     stmtInserir.setString(2, "Tela de linho pré-preparada");
                     stmtInserir.setString(3, "SUPORTE");
                     stmtInserir.setString(4, "tela30x40.jpg");
                     stmtInserir.addBatch();
 
+                    //      ID 6
                     stmtInserir.setString(1, "Papel Aquarela");
                     stmtInserir.setString(2, "Papel de alta qualidade para aquarela");
                     stmtInserir.setString(3, "SUPORTE");

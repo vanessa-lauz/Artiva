@@ -57,6 +57,7 @@ public class estiloController {
     private Image imgMoldura;
     private String nivelUsuario = "INICIANTE";          // nível temporário para testes
     private Estilo estiloAtual;                         // selecionado na lista, ou aberto no detalhe
+    @FXML private Button escolherTipo;       // botão grid de tipo: opcional na tela de estilos
 
     // ---------- tela de DETALHE ----------
 
@@ -106,6 +107,9 @@ public class estiloController {
 
         System.out.println("Estilos -> addEstilo=" + addEstilo + " | editEstilo=" + editEstilo
                 + " | excluirEstilo=" + excluirEstilo);
+        // MenuTipoExplorar.ligar(escolherTipo, Navegacao.TELA_ESTILOS);
+        // AVISO: para ativar, descomente a linha acima e coloque no telaEstilos.fxml um botão com
+        // fx:id="escolherTipo" (e importe util.MenuTipoExplorar e util.Navegacao).
     }
 
     private void ligar(Button botao, Consumer<Node> acao) {

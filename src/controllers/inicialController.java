@@ -2,6 +2,7 @@ package controllers;
 
 import dao.AutorDAO;
 import dao.EstiloDAO;
+import dao.MaterialDAO;
 import javafx.fxml.FXML;//conecta controller ao fxml. permite que o FXMLLoader coisas q podem ser acessados pelo arquivo FXML.
 import javafx.fxml.FXMLLoader;//carrega um arquivo .fxml.
 import javafx.scene.Node;//classe base dos elementos de javafx(imageview, label, button)
@@ -14,6 +15,7 @@ import javafx.event.ActionEvent;//evento q aconteceu=botão clicado
 import dao.ObraDAO;
 import model.Autor;
 import model.Estilo;
+import model.Material;
 import model.Obra;
 
 import java.io.IOException;
@@ -77,6 +79,12 @@ public class inicialController {
     private void abrirDestaque5(ActionEvent event) {
         abrirEstilo(event, 2);
     }
+
+
+    @FXML
+    private void abrirDestaque7(ActionEvent event) {
+        abrirMaterial(event, 1);
+    }
     // UM metodo só abre a tela de qualquer autor: recebe o evento e o id do autor
     private void abrirAutor(ActionEvent event, int idAutor) {
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
@@ -112,5 +120,24 @@ public class inicialController {
         } catch (Exception e) {
             e.printStackTrace();
         }
+    }
+
+        private void abrirMaterial(ActionEvent event, int idMaterial) {
+            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            try {
+                Material material = new MaterialDAO().buscarPorId(idMaterial); // busca material no banco
+                if (material == null) {
+                    System.out.println(idMaterial + " não encontrado no banco.");
+                    return;
+                }
+                FXMLLoader loader = new FXMLLoader(getClass().getResource("/telasFXML/telaMaterial.fxml"));
+                Scene scene = new Scene(loader.load());
+                materialController controller = loader.getController();
+                controller.prepararTela(material);
+                //controller.setOrigemRetorno("explorar");//VARIAVEL auxiliar pra troca de telas no metodo do autorcontroller
+                stage.setScene(scene);
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
     }
 }

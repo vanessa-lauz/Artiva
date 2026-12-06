@@ -173,18 +173,22 @@
                   <Font name="Candara Bold" size="20.0" />
                </font>
             </Button>
-            <ImageView fitHeight="150.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true">
-               <image>
-                  <Image url="@../resources/images/decoracao1.png" />
-               </image>
+            <Button mnemonicParsing="false" prefHeight="158.0" prefWidth="120.0" style="-fx-background-color: transparent;">
+               <graphic>
+                  <ImageView fitHeight="150.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../resources/images/decoracao1.png" />
+                     </image>
+                  </ImageView>
+               </graphic>
                <HBox.margin>
                   <Insets bottom="15.0" left="290.0" right="-20.0" top="30.0" />
                </HBox.margin>
-            </ImageView>
+            </Button>
          </children></HBox>
-      <HBox layoutX="900.0" layoutY="800.0" prefHeight="215.0" prefWidth="529.0" style="-fx-border-radius: 17; -fx-background-radius: 17; -fx-background-color: F6F6F3;">
+      <HBox layoutX="900.0" layoutY="800.0" minWidth="-Infinity" prefHeight="215.0" prefWidth="529.0" style="-fx-border-radius: 17; -fx-background-radius: 17; -fx-background-color: F6F6F3;">
          <children>
-            <Text fill="#d59030" strokeType="OUTSIDE" strokeWidth="0.0" text="Técnica da semana">
+            <Text fill="#d59030" strokeType="OUTSIDE" strokeWidth="0.0" text="Material da semana">
                <HBox.margin>
                   <Insets left="15.0" top="15.0" />
                </HBox.margin>
@@ -216,18 +220,17 @@
                   <Font name="Candara Bold" size="20.0" />
                </font>
             </Button>
-            <ImageView fitHeight="150.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true">
-               <image>
-                  <Image url="@../resources/images/decoracao2.png" />
-               </image>
+            <Button maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#abrirDestaque7" prefHeight="150.0" prefWidth="136.0" style="-fx-background-color: transparent;">
+               <graphic>
+                  <ImageView fitHeight="150.0" fitWidth="120.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../resources/images/decoracao2.png" />
+                     </image>
+                  </ImageView>
+               </graphic>
                <HBox.margin>
                   <Insets bottom="15.0" left="290.0" right="-20.0" top="30.0" />
                </HBox.margin>
-            </ImageView>
-            <Button mnemonicParsing="false" style="-fx-background-color: transparent;" text="Ler mais" textFill="#5a7146">
-               <font>
-                  <Font name="Candara Bold" size="20.0" />
-               </font>
             </Button>
          </children>
       </HBox>
@@ -238,5 +241,6 @@
       <Button layoutX="521.0" layoutY="617.0" mnemonicParsing="false" onAction="#abrirDestaque4" prefHeight="234.0" prefWidth="322.0" style="-fx-background-color: transparent;" />
       <Button layoutX="591.0" layoutY="875.0" mnemonicParsing="false" onAction="#abrirDestaque4" prefHeight="25.0" prefWidth="178.0" style="-fx-background-color: transparent;" />
       <Button layoutX="1589.0" layoutY="914.0" mnemonicParsing="false" onAction="#abrirDestaque5" prefHeight="40.0" prefWidth="164.0" style="-fx-background-color: transparent;" />
+      <fx:include layoutX="1350.0" layoutY="15.0" source="barraPesquisa.fxml" />
    </children>
 </AnchorPane>
