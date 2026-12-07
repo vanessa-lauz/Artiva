@@ -1,6 +1,7 @@
 package controllers;
 
 import dao.EstiloDAO;
+import dao.LeituraDAO;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -8,6 +9,7 @@ import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.TextArea;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.Region;
@@ -23,6 +25,7 @@ import util.SeletorImagem;
 import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.List;
+import model.Leitura;
 
 public class aprenderController {
     /*private static final int POR_PAGINA = 3;
@@ -32,11 +35,13 @@ public class aprenderController {
     @FXML private Label nomeEstilo;
     @FXML private Label nomeEstilo2;
     @FXML private Label nomeEstilo3;*/
-
+    @FXML private Label tituloLeitura1, tituloLeitura2;
+    @FXML private TextArea textoLeitura1, textoLeitura2;
    // private List<Estilo> estilos = new ArrayList<>();
     // int paginaAtual = 0;
     @FXML private Pane areaVideo, areaVideo2;
     @FXML private Button btnVerVideo, btnVerVideo2;
+    private final LeituraDAO leituraDAO = new LeituraDAO();
 
 
     @FXML
@@ -59,12 +64,38 @@ public class aprenderController {
         miniatura2.setFitWidth(640);
         miniatura2.setPreserveRatio(true);
         miniatura2.setStyle("-fx-cursor: hand;");
-        miniatura2.setOnMouseClicked(e -> abrirNoNavegador(link));
+        miniatura2.setOnMouseClicked(e -> abrirNoNavegador(link2));
 
         areaVideo.getChildren().setAll(miniatura);
         areaVideo2.getChildren().setAll(miniatura2);
+        carregarLeituras();
     }
 
+    @FXML
+    void abrirLeitura1() {
+        leituraController.abrir(tituloLeitura1.getScene(), 1);
+    }
+
+    @FXML
+    void abrirLeitura2() {
+        leituraController.abrir(tituloLeitura2.getScene(), 2);
+    }
+
+    private void carregarLeituras() {
+        mostrarCard(1, tituloLeitura1, textoLeitura1);
+        mostrarCard(2, tituloLeitura2, textoLeitura2);
+    }
+
+    private void mostrarCard(int id, Label titulo, TextArea texto) {
+        Leitura l = leituraDAO.buscarPorId(id);
+        if (l == null) {
+            titulo.setText("Sem leitura disponível");
+            texto.setText("");
+        } else {
+            titulo.setText(l.getTitulo());
+            texto.setText(l.getTexto());
+        }
+    }
     @FXML
     private void aoClicarVerVideo() {
         abrirNoNavegador("https://www.youtube.com/watch?v=8cb1i5Eg05U");

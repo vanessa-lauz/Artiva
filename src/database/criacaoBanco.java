@@ -29,6 +29,8 @@ public class criacaoBanco {
         criarTabelaImagens();
         inserirObrasSeVazia();
         criarTabelaAvaliacoesObra();
+        criarTabelaLeituras();
+        inserirLeiturasSeVazia();
     }
 
     public static void apagarBanco(){
@@ -652,6 +654,54 @@ public class criacaoBanco {
             System.out.println("Tabela 'avaliacoes_obra' verificada/criada com sucesso!");
         } catch (SQLException e) {
             System.out.println("Erro ao criar tabela avaliacoes_obra:");
+            System.out.println(e.getMessage());
+        }
+    }
+
+    private static void criarTabelaLeituras() {
+        String sql = "CREATE TABLE IF NOT EXISTS leituras ("
+                + "id_leitura INT PRIMARY KEY, "
+                + "titulo VARCHAR(150) NOT NULL, "
+                + "texto TEXT)";
+        try (Connection conexao = Conexao.conectar();
+             Statement stmt = conexao.createStatement()) {
+            stmt.executeUpdate(sql);
+            System.out.println("Tabela 'leituras' verificada/criada com sucesso!");
+        } catch (SQLException e) {
+            System.out.println("Erro ao criar tabela leituras:");
+            System.out.println(e.getMessage());
+        }
+    }
+
+    private static void inserirLeiturasSeVazia() {
+        String sqlInserir = "INSERT IGNORE INTO leituras (id_leitura, titulo, texto) VALUES "
+                + "(1, 'Impressionismo', 'Impressionismo é o termo usado para designar uma corrente pictórica que "
+                + "tem origem na França, entre as décadas de 1860 e 1880, e constitui um momento inaugural da arte moderna. A origem do nome remonta a um texto jornalístico "
+                + "que, inspirado na tela Impressão, Sol Nascente, 1872, de Claude Monet (1840-1926), rotula de Exposição dos Impressionistas a primeira apresentação pública dos novos "
+                + "artistas no estúdio do fotógrafo Nadar (1820-1910), em 1874. A essa exposição seguem-se outras sete, nos anos de 1876, 1877, 1879, 1880, 1881, 1882 e 1886, que "
+                + "conhecem reações hostis por parte do público e da crítica, com exceção de algumas leituras favoráveis, como as de Armand Silvestre, Duranty e Duret, este autor do "
+                + "primeiro estudo analítico sobre a nova pintura, Os Pintores Impressionistas, 1878. O grupo tem sua formação associada à Académie Suisse e ao ateliê Gleyre, em "
+                + "Paris, e entre seus principais integrantes estão Monet, Pierre Auguste Renoir (1841-1919), Alfred Sisley (1839-1899), Frédéric Bazille (1841-1870), Camille Pissarro "
+                + "(1831-1903), Paul Cézanne (1839-1906), Edgar Degas (1834-1917), Berthe Morisot (1841-1895) e Armand Guillaumin (1841-1927).'), "
+                + "(2, 'Monet e a teoria das cores', 'Essa concepção extensiva da ideia de ecologia nos permite reconsiderar a relação de Monet com o ambiente. "
+                + "Talvez não como um registro documental das transformações ambientais em si, mas sim como um processo investigativo voltado à compreensão da luz e de sua interação com a natureza. "
+                + "Suas pinturas, longe de serem meras testemunhas da industrialização ou dos fenômenos climáticos, operam como experimentações sensoriais em que o ambiente se apresentava como laboratório visual. "
+                + "Assim, o artista não apenas observava as mudanças ao seu redor, mas as utilizava como matéria para refinar sua percepção sobre os efeitos da luminosidade sobre as cores e formas. "
+                + "Seu compromisso, mais que afirmar sua preocupação ambiental, residia em uma pesquisa pictórica profundamente ancorada na maneira como o mundo visível se transformava sob diferentes condições atmosféricas. "
+                + "Talvez aí a verve ecológica do pintor possa, na abrangência do termo, manifestar-se.\n\n"
+                + "Claude Monet definiu sua abordagem artística com uma frase emblemática: “Outros pintores pintam uma ponte, uma casa, um barco… eu quero pintar o ar que circunda a ponte, a casa, o barco, a beleza da luz na qual existem.” "
+                + "Essa perspectiva sintetiza o espírito do impressionismo, um movimento que se dedicava a capturar as sutis variações cromáticas e os efeitos da luz sobre a paisagem e os objetos, priorizando a pintura ao ar livre (en plein air). "
+                + "O próprio nome do movimento tem origem em uma obra de Monet de 1872, Impression, soleil levant, que retrata o amanhecer no porto de Le Havre, na Alta Normandia. "
+                + "Nessa tela, o artista demonstrava sua intenção de transmitir a atmosfera fugaz do momento por meio de pinceladas soltas e rápidas, enfatizando a percepção visual imediata.\n\n"
+                + "Na segunda metade do século XIX, os pintores voltaram-se para a representação da vida moderna e à captação dos efeitos da luz sobre a tela. "
+                + "Nesse período, uma convergência de interesses unia críticos de arte e pintores, ambos fascinados pelos fenômenos de luz e cor, ao mesmo tempo em que avanços científicos aprofundavam o entendimento da percepção visual. "
+                + "Embora algumas descobertas já fossem conhecidas, sua difusão no meio artístico coincidiu com a ascensão dos impressionistas, impulsionando novas formas de representação pictórica.')";
+        try (Connection conexao = Conexao.conectar();
+             Statement stmt = conexao.createStatement()) {
+            stmt.executeUpdate(sqlInserir);
+            System.out.println("Leituras iniciais inseridas!");
+        } catch (SQLException e) {
+            System.out.println("Erro ao inserir leituras:");
             System.out.println(e.getMessage());
         }
     }
