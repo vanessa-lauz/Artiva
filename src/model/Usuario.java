@@ -3,19 +3,15 @@ package model;
 public class Usuario {
     private int idUsuario;
     private String nome;
-    private String nivel;
 
-    public Usuario(int idUsuario, String nome, String nivel) {
+    public Usuario(int idUsuario, String nome) {
         this.idUsuario = idUsuario;
         this.nome = nome;
-        this.nivel = nivel;
     }
 
-    public Usuario(String nome, String nivel) {
+    public Usuario(String nome) {
         this.nome = nome;
-        this.nivel = nivel;
     }
-
     public int getIdUsuario() {
         return idUsuario;
     }
@@ -30,13 +26,5 @@ public class Usuario {
 
     public void setNome(String nome) {
         this.nome = nome;
-    }
-
-    public String getNivel() {
-        return nivel;
-    }
-
-    public void setNivel(String nivel) {
-        this.nivel = nivel;
     }
 }

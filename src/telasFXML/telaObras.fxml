@@ -3,6 +3,7 @@
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.ContextMenu?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.MenuButton?>
 <?import javafx.scene.control.MenuItem?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
@@ -160,7 +161,7 @@
                         <Image url="@../resources/images/grid.png" />
                      </image>
                   </ImageView>
-                  <Button fx:id="escolherTipo" layoutX="7.0" mnemonicParsing="false" prefHeight="93.0" prefWidth="89.0" style="-fx-background-color: transparent;">
+                  <Button fx:id="escolherTipo" layoutX="-9.0" mnemonicParsing="false" prefHeight="93.0" prefWidth="105.0" style="-fx-background-color: transparent;">
                      <contextMenu>
                         <ContextMenu fx:id="menuTipo">
                           <items>
@@ -204,5 +205,20 @@
          </children>
       </HBox>
       <fx:include layoutX="900.0" layoutY="30.0" source="barraPesquisa.fxml" />
+      <MenuButton fx:id="escolherNivel" alignment="CENTER" layoutX="610.0" layoutY="23.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" prefHeight="94.0" prefWidth="148.0" style="-fx-background-color: transparent;">
+        <items>
+            <MenuItem mnemonicParsing="false" onAction="#todos" text="Todos os níveis" />
+          <MenuItem mnemonicParsing="false" onAction="#iniciante" text="Iniciante" />
+          <MenuItem mnemonicParsing="false" onAction="#intermediario" text="Intermediário" />
+            <MenuItem mnemonicParsing="false" onAction="#avancado" text="Avançado" />
+        </items>
+         <graphic>
+            <ImageView fitHeight="145.0" fitWidth="150.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../resources/images/list.png" />
+               </image>
+            </ImageView>
+         </graphic>
+      </MenuButton>
    </children>
 </AnchorPane>

@@ -28,6 +28,7 @@ public class criacaoBanco {
         criarTabelaObras();
         criarTabelaImagens();
         inserirObrasSeVazia();
+        criarTabelaAvaliacoesObra();
     }
 
     public static void apagarBanco(){
@@ -60,8 +61,7 @@ public class criacaoBanco {
     private static void criarTabelaUsuarios() {
         String sqlUsuarios = "CREATE TABLE IF NOT EXISTS usuarios (" +
                 "id_usuario INT AUTO_INCREMENT PRIMARY KEY," +
-                "nome VARCHAR(100) NOT NULL," +
-                "nivel VARCHAR(50) NOT NULL" +
+                "nome VARCHAR(100) NOT NULL" +
                 ")";
 
         try (Connection conexao = Conexao.conectar();
@@ -633,6 +633,25 @@ public class criacaoBanco {
             System.out.println("Tabela 'imagens' verificada/criada com sucesso!");
         } catch (SQLException e) {
             System.out.println("Erro ao criar tabela imagens:");
+            System.out.println(e.getMessage());
+        }
+    }
+
+    private static void criarTabelaAvaliacoesObra(){
+        String sql="CREATE TABLE IF NOT EXISTS avaliacoes_obra (" +
+                "id_usuario INT NOT NULL," +
+                "id_obra INT NOT NULL," +
+                "nivel VARCHAR(20) NOT NULL," +
+                "PRIMARY KEY (id_usuario, id_obra)," +
+                "FOREIGN KEY (id_usuario) REFERENCES usuarios(id_usuario)," +
+                "FOREIGN KEY (id_obra) REFERENCES obras(id_obra)" +
+                ")";
+        try (Connection conexao = Conexao.conectar();
+             Statement stmt = conexao.createStatement()) {
+            stmt.executeUpdate(sql);
+            System.out.println("Tabela 'avaliacoes_obra' verificada/criada com sucesso!");
+        } catch (SQLException e) {
+            System.out.println("Erro ao criar tabela avaliacoes_obra:");
             System.out.println(e.getMessage());
         }
     }

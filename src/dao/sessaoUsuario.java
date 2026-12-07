@@ -29,9 +29,7 @@ public class sessaoUsuario {
     private static void salvarSessao() {
         try (FileWriter writer = new FileWriter(ARQUIVO_SESSAO)) {
             if (usuarioAtual != null) {
-                writer.write(usuarioAtual.getIdUsuario() + "," +
-                        usuarioAtual.getNome() + "," +
-                        usuarioAtual.getNivel());
+                writer.write(usuarioAtual.getIdUsuario() + "," + usuarioAtual.getNome());
             }
         } catch (IOException e) {
             System.out.println("Erro ao salvar sessão: " + e.getMessage());
@@ -46,12 +44,8 @@ public class sessaoUsuario {
             String linha = reader.readLine();
             if (linha != null && !linha.isEmpty()) {
                 String[] dados = linha.split(",");
-                if (dados.length == 3) {
-                    usuarioAtual = new Usuario(
-                            Integer.parseInt(dados[0]),
-                            dados[1],
-                            dados[2]
-                    );
+                if (dados.length == 2) {
+                    usuarioAtual = new Usuario(Integer.parseInt(dados[0]), dados[1]);
                 }
             }
         } catch (IOException e) {

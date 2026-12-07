@@ -6,10 +6,7 @@ import javafx.fxml.FXML;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.control.Alert;
-import javafx.scene.control.Button;
-import javafx.scene.control.ButtonType;
-import javafx.scene.control.Label;
+import javafx.scene.control.*;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
 import model.Obra;
@@ -17,6 +14,11 @@ import util.MenuTipoExplorar;
 import util.Navegacao;
 import util.SelecaoDestacada;
 import util.trocaTela;
+import dao.sessaoUsuario;
+import dao.AvaliacaoDAO;
+import javafx.geometry.Side;
+import java.util.List;
+import java.util.ArrayList;
 
 public class obrasController {
     @FXML private Pane quadroObra, quadroObra2, quadroObra3, quadroObra4, quadroObra5, quadroObra6;
@@ -24,7 +26,14 @@ public class obrasController {
     @FXML private ImageView imgObra, imgObra2, imgObra3, imgObra4, imgObra5, imgObra6;
     @FXML private Label nomeObra, nomeObra2, nomeObra3, nomeObra4, nomeObra5, nomeObra6;
     @FXML private Button botaoAnterior, botaoProximo, addObra, editObra, excluirObra, escolherTipo;
+    @FXML private MenuButton escolherNivel;
+    @FXML private void todos()         { trocarNivel(null); }
+    @FXML private void iniciante()     { trocarNivel("INICIANTE"); }
+    @FXML private void intermediario() { trocarNivel("INTERMEDIARIO"); }
+    @FXML private void avancado()      { trocarNivel("AVANÇADO"); }
 
+    private final AvaliacaoDAO avaliacaoDAO = new AvaliacaoDAO();
+    private String nivelAtual = null;   // null = todos os níveis
     private final ObraDAO obraDAO = new ObraDAO();
     private SelecaoDestacada selecao;
 
@@ -42,12 +51,32 @@ public class obrasController {
         if (editObra != null) editObra.setOnAction(e -> aoEditar());
         if (excluirObra != null) excluirObra.setOnAction(e -> aoExcluir());
         MenuTipoExplorar.ligar(escolherTipo, Navegacao.TELA_OBRAS);
-
         recarregar();
     }
 
     private void recarregar() {
-        selecao.setItens(obraDAO.listarTodas());
+        List<Obra> todas = obraDAO.listarTodas();
+
+        if (nivelAtual == null || !sessaoUsuario.temUsuarioLogado()) {
+            selecao.setItens(todas);
+            return;
+        }
+
+        int idUsuario = sessaoUsuario.getUsuarioAtual().getIdUsuario();
+        List<Integer> ids = avaliacaoDAO.listarIdsPorNivel(idUsuario, nivelAtual);
+
+        List<Obra> filtradas = new ArrayList<>();
+        for (Obra o : todas) {
+            if (ids.contains(o.getIdObra())) {
+                filtradas.add(o);
+            }
+        }
+        selecao.setItens(filtradas);
+    }
+
+    private void trocarNivel(String nivel) {
+        nivelAtual = nivel;
+        recarregar();
     }
 
     // duplo clique: abre a obra; o voltar de lá devolve esta mesma lista (recarregada)

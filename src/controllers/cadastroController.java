@@ -1,69 +1,51 @@
 package controllers;
-import dao.sessaoUsuario;
+
 import dao.UsuarioDAO;
-import model.Usuario;
+import dao.sessaoUsuario;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.TextField;
-import javafx.stage.Stage;
+import model.Usuario;
+import util.trocaTela;
 
 public class cadastroController {
-    private Stage stage;
+
     @FXML
     private TextField campoNome;
 
-    private String nivelSelecionado;
-
     @FXML
-    private void selecionarIniciante() {
-        nivelSelecionado = "INICIANTE";
-    }
-
-    @FXML
-    private void selecionarIntermediario() {
-        nivelSelecionado = "INTERMEDIARIO";
-    }
-
-    @FXML
-    private void selecionarAvancado() {
-        nivelSelecionado = "AVANÇADO";
-    }
-
-    @FXML
-    private void continuar(javafx.event.ActionEvent event) {
-
-        if (campoNome.getText().isEmpty() || nivelSelecionado == null) {
-
+    private void continuar() {
+        if (campoNome.getText().isBlank()) {
             Alert alerta = new Alert(Alert.AlertType.WARNING);
             alerta.setTitle("Atenção");
             alerta.setHeaderText("Dados incompletos");
-            alerta.setContentText("Digite seu nome e selecione seu nível.");
+            alerta.setContentText("Digite seu nome.");
             alerta.showAndWait();
+            return;
+        }
 
-        } else {
-            Usuario usuario = new Usuario(
-                    campoNome.getText(),
-                    nivelSelecionado
-            );
+        Usuario usuario = new Usuario(campoNome.getText().trim());
+        UsuarioDAO dao = new UsuarioDAO();
 
-            UsuarioDAO dao = new UsuarioDAO();
-            dao.inserir(usuario);
+        if (!dao.inserir(usuario)) {
+            new Alert(Alert.AlertType.ERROR, "Não foi possível salvar o usuário.").show();
+            return;
+        }
+        sessaoUsuario.setUsuarioAtual(usuario);
+        Scene cena = campoNome.getScene();
+        trocaTela.<autoavaliacaoController>trocarTela(cena, "/telasFXML/avaliacaoTela.fxml",
+                ctrl -> ctrl.prepararAvaliacao(() -> irParaInicial(cena)));
+    }
 
-            sessaoUsuario.setUsuarioAtual(usuario);
-
-            Stage stage = (Stage) ((javafx.scene.Node) event.getSource()).getScene().getWindow();
-
-            try {
-                javafx.fxml.FXMLLoader loader =
-                        new javafx.fxml.FXMLLoader(getClass().getResource("/telasFXML/telaInicial.fxml"));
-
-                javafx.scene.Scene scene = new javafx.scene.Scene(loader.load());
-
-                stage.setScene(scene);
-
-            } catch (Exception e) {
-                e.printStackTrace();
-            }
+    private void irParaInicial(Scene cena) {
+        try {
+            Parent inicial = FXMLLoader.load(getClass().getResource("/telasFXML/telaInicial.fxml"));
+            cena.setRoot(inicial);
+        } catch (Exception e) {
+            e.printStackTrace();
         }
     }
-    }
+}
