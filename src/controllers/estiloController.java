@@ -47,7 +47,7 @@ public class estiloController {
     @FXML private HBox caixaObras;
     @FXML private FlowPane areaCartoes;
     @FXML private Button botaoAnterior, botaoProximo;
-    @FXML private Label labelNivel, labelPeriodo;
+    @FXML private Label labelPeriodo;
 
     // Botões: o código liga todos que existirem no FXML (os que não existirem ficam null e são ignorados)
     @FXML private Button addEstilo;                     // lista: novo estilo
@@ -55,7 +55,6 @@ public class estiloController {
     private List<Estilo> listaEstilos = new ArrayList<>();
     private int paginaAtual = 0;
     private Image imgMoldura;
-    private String nivelUsuario = "INICIANTE";          // nível temporário para testes
     private Estilo estiloAtual;                         // selecionado na lista, ou aberto no detalhe
     @FXML private Button escolherTipo;       // botão grid de tipo: opcional na tela de estilos
 
@@ -97,7 +96,6 @@ public class estiloController {
             }
         } catch (Exception e) {
             e.printStackTrace();
-            if (labelNivel != null) labelNivel.setText("Erro ao carregar os estilos.");
         }
 
         // fora do try: os botões funcionam mesmo se a lista falhar
@@ -159,22 +157,6 @@ public class estiloController {
         return new Material(0, nome, descricao, tipo, imagem);
     }
 
-    private List<Estilo> obterEstilosFiltrados() {
-        List<Estilo> filtrados = new ArrayList<>();
-        String nivelSelecionado = nivelUsuario.trim().toUpperCase();
-        if (labelNivel != null) {
-            labelNivel.setText("Seu nível: " + nivelSelecionado);
-        }
-        for (Estilo estilo : listaEstilos) {
-            String nivelDoEstilo = estilo.getNivelDificuldade();
-            boolean semNivel = nivelDoEstilo == null || nivelDoEstilo.isBlank();
-            if (semNivel || nivelDoEstilo.trim().toUpperCase().equals(nivelSelecionado)) {
-                filtrados.add(estilo);
-            }
-        }
-        return filtrados;
-    }
-
     // ---------- moldura do detalhe ----------
 
     private void colocarMoldura() {
@@ -210,23 +192,22 @@ public class estiloController {
 
     private void filtrarEExibirPagina() {
         areaCartoes.getChildren().clear();
-        List<Estilo> estilosFiltrados = obterEstilosFiltrados();
-        if (estilosFiltrados.isEmpty()) {
-            areaCartoes.getChildren().add(new Label("Nenhum estilo encontrado para este nível."));
+        if (listaEstilos.isEmpty()) {
+            areaCartoes.getChildren().add(new Label("Nenhum estilo cadastrado."));
             if (botaoAnterior != null) botaoAnterior.setDisable(true);
             if (botaoProximo != null) botaoProximo.setDisable(true);
             return;
         }
-        int maxPagina = Math.max(0, (estilosFiltrados.size() - 1) / POR_PAGINA);
+        int maxPagina = Math.max(0, (listaEstilos.size() - 1) / POR_PAGINA);
         if (paginaAtual > maxPagina) paginaAtual = maxPagina;       // útil depois de excluir
 
         int inicio = paginaAtual * POR_PAGINA;
-        int fim = Math.min(inicio + POR_PAGINA, estilosFiltrados.size());
+        int fim = Math.min(inicio + POR_PAGINA, listaEstilos.size());
         for (int i = inicio; i < fim; i++) {
-            areaCartoes.getChildren().add(criarCartao(estilosFiltrados.get(i)));
+            areaCartoes.getChildren().add(criarCartao(listaEstilos.get(i)));
         }
         if (botaoAnterior != null) botaoAnterior.setDisable(paginaAtual == 0);
-        if (botaoProximo != null) botaoProximo.setDisable(fim >= estilosFiltrados.size());
+        if (botaoProximo != null) botaoProximo.setDisable(fim >= listaEstilos.size());
     }
 
     private String estiloDoQuadro(boolean selecionado) {

@@ -15,7 +15,7 @@ public class Main extends Application {
     }
     @Override
     public void start(Stage stage) {
-        //criacaoBanco.apagarBanco(); //para novos testes
+        criacaoBanco.apagarBanco(); //para novos testes
         criacaoBanco.criarTabelasSeNaoExistem();
         carregarFontes();
         stage.setTitle("Artiva");

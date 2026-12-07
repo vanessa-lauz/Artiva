@@ -2,11 +2,14 @@
 
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="1080.0" prefWidth="1920.0" style="-fx-background-color: #E2E4DD;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.aprenderController">
+<AnchorPane prefHeight="1080.0" prefWidth="1920.0" style="-fx-background-color: #E2E4DD;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.aprenderController">
    <children>
       <fx:include fx:id="menuLateral" source="menuLateral.fxml" />
       <Button contentDisplay="TOP" layoutX="477.0" layoutY="32.0" mnemonicParsing="false" onAction="#voltarTelaInicial" prefHeight="81.0" prefWidth="114.0" style="-fx-background-radius: 40; -fx-font-size: 38;" text="←" textFill="#d59c30">
@@ -14,10 +17,38 @@
             <Font size="55.0" />
          </font>
       </Button>
-      <Label layoutX="499.0" layoutY="137.0" styleClass="titulo" stylesheets="@../resources/style.css" text="Recomendações" />
-      <Pane fx:id="areaVideo" layoutX="590.0" layoutY="661.0" prefHeight="330.0" prefWidth="450.0">
+      <Label layoutX="915.0" layoutY="78.0" styleClass="titulo" stylesheets="@../resources/style.css" text="Recomendações" />
+      <Pane fx:id="areaVideo" layoutX="521.0" layoutY="623.0" prefHeight="330.0" prefWidth="450.0" AnchorPane.bottomAnchor="137.0">
          <children>
-            <Button fx:id="btnVerVideo" layoutX="190.0" layoutY="274.0" mnemonicParsing="false" onAction="#aoClicarVerVideo" text="Button" />
+            <Button fx:id="btnVerVideo2" layoutX="190.0" layoutY="274.0" mnemonicParsing="false" onAction="#aoClicarVerVideo2" text="Button" />
+         </children>
+      </Pane>
+      <Label layoutX="518.0" layoutY="528.0" style="-fx-font-weight: 700;" styleClass="subtitulo" stylesheets="@../resources/style.css" text="Tutoriais em vídeo" />
+      <Pane fx:id="areaVideo2" layoutX="1266.0" layoutY="614.0" prefHeight="330.0" prefWidth="450.0">
+         <children>
+            <Button fx:id="btnVerVideo2" layoutX="190.0" layoutY="274.0" mnemonicParsing="false" onAction="#aoClicarVerVideo2" text="Button" />
+         </children>
+      </Pane>
+      <Pane layoutX="543.0" layoutY="215.0" prefHeight="270.0" prefWidth="484.0">
+         <children>
+            <ImageView fitHeight="342.0" fitWidth="472.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../resources/images/retanguloAprender.png" />
+               </image>
+            </ImageView>
+            <Label layoutX="16.0" layoutY="6.0" styleClass="labelNomes" stylesheets="@../resources/style.css" text="Impressionismo" />
+            <TextArea layoutX="7.0" layoutY="68.0" prefHeight="173.0" prefWidth="460.0" style="-fx-background-color: #FFFDFD; -fx-font-size: 18;" styleClass="corpo-texto" stylesheets="@../resources/style.css" text="Impressionismo é o termo usado para designar uma corrente pictórica que tem origem na França, entre as décadas de 1860 e 1880, e constitui um momento inaugural da arte moderna. " wrapText="true" />
+         </children>
+      </Pane>
+      <Pane layoutX="1069.0" layoutY="215.0" prefHeight="270.0" prefWidth="484.0">
+         <children>
+            <ImageView fitHeight="342.0" fitWidth="472.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../resources/images/retanguloAprender.png" />
+               </image>
+            </ImageView>
+            <Label layoutX="16.0" layoutY="6.0" styleClass="labelNomes" stylesheets="@../resources/style.css" text="Monet e a Teoria das Cores" />
+            <TextArea layoutX="7.0" layoutY="68.0" prefHeight="173.0" prefWidth="460.0" style="-fx-background-color: #FFFDFD; -fx-font-size: 18;" styleClass="corpo-texto" stylesheets="@../resources/style.css" text="Claude Monet definiu sua abordagem artística com uma frase emblemática: “Outros pintores pintam uma ponte, uma casa, um barco… eu quero pintar o ar que circunda a ponte, a casa, o barco, a beleza da luz na qual existem.” Essa perspectiva sintetiza o espírito do impressionismo, um movimento que se dedicava a capturar as sutis variações cromáticas e os efeitos da luz sobre a paisagem e os objetos, priorizando a pintura ao ar livre (en plein air)" wrapText="true" />
          </children>
       </Pane>
    </children>

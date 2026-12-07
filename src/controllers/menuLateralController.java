@@ -13,11 +13,10 @@ public class menuLateralController {
     @FXML private Button btnInicio;
     @FXML private Button btnExplorar;
     @FXML private Button btnAprender;
-    @FXML private Button btnFavoritos;
     @FXML private Button btnEstilos;
     @FXML private Button btnConfiguracoes;
     private void destacarBotao(Button botaoAtivo) {
-        Button[] botoes = {btnInicio, btnExplorar, btnAprender, btnFavoritos, btnEstilos, btnConfiguracoes};
+        Button[] botoes = {btnInicio, btnExplorar, btnAprender,btnEstilos, btnConfiguracoes};
         for (Button x : botoes) {
             if (x == null) continue;            // botão que não está no FXML (como o de Técnicas)
             x.getStyleClass().remove("menu-ativo");
@@ -37,9 +36,6 @@ public class menuLateralController {
                 break;
             case "aprender":
                 destacarBotao(btnAprender);
-                break;
-            case "favoritos":
-                destacarBotao(btnFavoritos);
                 break;
             case "estilos":
                 destacarBotao(btnEstilos);
@@ -93,20 +89,7 @@ public class menuLateralController {
             e.printStackTrace();
         }
     }
-    @FXML
-    private void btnFavoritos(ActionEvent event){
-        Stage stage=(Stage) ((Node)event.getSource()).getScene().getWindow();
-        try{
-            FXMLLoader loader=new FXMLLoader(getClass().getResource("/telasFXML/telaFavoritos.fxml"));
-            Scene telaNova=new Scene(loader.load());
-            telaNova.getStylesheets().add(getClass().getResource("/resources/style.css").toExternalForm());
-            menuLateralController menu=(menuLateralController) loader.getNamespace().get("menuLateralController");
-            menu.definirBotaoAtivo("favoritos");
-            stage.setScene(telaNova);
-        } catch (Exception e){
-            e.printStackTrace();
-        }
-}
+
 @FXML
     private void btnEstilos(ActionEvent event){
     Stage stage=(Stage) ((Node)event.getSource()).getScene().getWindow();

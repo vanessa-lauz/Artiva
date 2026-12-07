@@ -37,14 +37,6 @@
                   <Insets />
                </VBox.margin>
             </Button>
-            <Button fx:id="btnFavoritos" alignment="BOTTOM_LEFT" layoutX="10.0" layoutY="106.0" mnemonicParsing="false" onAction="#btnFavoritos" prefHeight="48.0" prefWidth="469.0" style="-fx-background-color: transparent;" styleClass="menu-botao" text="Favoritos" textFill="#bf7432">
-               <font>
-                  <Font name="Bodoni Bk BT Book" size="25.0" />
-               </font>
-               <VBox.margin>
-                  <Insets />
-               </VBox.margin>
-            </Button>
             <Button fx:id="btnEstilos" alignment="BOTTOM_LEFT" layoutX="10.0" layoutY="154.0" mnemonicParsing="false" onAction="#btnEstilos" prefHeight="48.0" prefWidth="469.0" style="-fx-background-color: transparent;" styleClass="menu-botao" text="Estilos" textFill="#bf7432">
                <font>
                   <Font name="Bodoni Bk BT Book" size="25.0" />

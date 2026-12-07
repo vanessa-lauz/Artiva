@@ -37,7 +37,7 @@
             <Button fx:id="btnAvancado" mnemonicParsing="false" prefHeight="70.0" prefWidth="200.0" styleClass="botao-normal" text="Avançado" />
          </children>
       </HBox>
-      <Label layoutX="314.0" layoutY="74.0" styleClass="subtitulo" text="Como você classificaria a dificuldade de reprodução dessa obra?" />
+      <Label layoutX="252.0" layoutY="75.0" style="-fx-text-fill: #ca5617; -fx-font-weight: 700;" styleClass="subtitulo" text="Como você classificaria a dificuldade de reprodução dessa obra?" />
       <Label fx:id="lblContador" layoutX="1327.0" layoutY="193.0" text="Label" />
    </children>
 </AnchorPane>

@@ -25,24 +25,26 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class aprenderController {
-    private static final int POR_PAGINA = 3;
+    /*private static final int POR_PAGINA = 3;
     @FXML private ImageView estiloPreview;
     @FXML private ImageView estiloPreview1;
     @FXML private ImageView estiloPreview2;
     @FXML private Label nomeEstilo;
     @FXML private Label nomeEstilo2;
-    @FXML private Label nomeEstilo3;
+    @FXML private Label nomeEstilo3;*/
 
-    private List<Estilo> estilos = new ArrayList<>();
-    private int paginaAtual = 0;
-    @FXML private Pane areaVideo;
-    @FXML private Button btnVerVideo;
+   // private List<Estilo> estilos = new ArrayList<>();
+    // int paginaAtual = 0;
+    @FXML private Pane areaVideo, areaVideo2;
+    @FXML private Button btnVerVideo, btnVerVideo2;
 
 
     @FXML
     public void initialize() {
         String link = "https://www.youtube.com/watch?v=8cb1i5Eg05U";
         String id = "8cb1i5Eg05U";
+        String link2= "https://www.youtube.com/watch?v=9OtAw4Fqlks";
+        String id2 = "9OtAw4Fqlks";
 
         // miniatura do próprio YouTube
         ImageView miniatura = new ImageView(
@@ -52,12 +54,25 @@ public class aprenderController {
         miniatura.setStyle("-fx-cursor: hand;");
         miniatura.setOnMouseClicked(e -> abrirNoNavegador(link));
 
+        ImageView miniatura2 = new ImageView(
+                new Image("https://img.youtube.com/vi/" + id2 + "/hqdefault.jpg"));
+        miniatura2.setFitWidth(640);
+        miniatura2.setPreserveRatio(true);
+        miniatura2.setStyle("-fx-cursor: hand;");
+        miniatura2.setOnMouseClicked(e -> abrirNoNavegador(link));
+
         areaVideo.getChildren().setAll(miniatura);
+        areaVideo2.getChildren().setAll(miniatura2);
     }
 
     @FXML
     private void aoClicarVerVideo() {
         abrirNoNavegador("https://www.youtube.com/watch?v=8cb1i5Eg05U");
+    }
+
+    @FXML
+    private void aoClicarVerVideo2() {
+        abrirNoNavegador("https://www.youtube.com/watch?v=9OtAw4Fqlks");
     }
 
     private void abrirNoNavegador(String url) {

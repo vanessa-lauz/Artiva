@@ -26,8 +26,6 @@
 
             <Label styleClass="subtitulo2" stylesheets="@../resources/style.css" text="Explore diferentes movimentos artísticos." />
 
-            <Label fx:id="labelNivel" styleClass="subtitulo2" stylesheets="@../resources/style.css" text="Seu nível: INICIANTE" />
-
             <ScrollPane fitToWidth="true" hbarPolicy="NEVER" maxHeight="-Infinity" minHeight="-Infinity" prefHeight="669.0" prefWidth="1360.0" style="-fx-background-color: transparent; -fx-background: transparent;" VBox.vgrow="ALWAYS">
 
                <content>

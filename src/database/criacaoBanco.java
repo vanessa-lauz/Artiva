@@ -354,7 +354,7 @@ public class criacaoBanco {
                     stmtInserir.setString(2, "Estilo que busca expressar emoções através de cores e formas distorcidas.");
                     stmtInserir.setString(3, "periodo x");
                     stmtInserir.setString(4, "AVANÇADO");
-                    stmtInserir.setString(5, null);
+                    stmtInserir.setString(5, "expressionismoPreview.png");
                     stmtInserir.addBatch();
 
                     //      4
