@@ -1,4 +1,3 @@
-import dao.AutorDAO;
 import database.criacaoBanco;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;

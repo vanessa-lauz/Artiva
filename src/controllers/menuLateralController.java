@@ -14,6 +14,7 @@ public class menuLateralController {
     @FXML private Button btnExplorar;
     @FXML private Button btnAprender;
     @FXML private Button btnEstilos;
+    @FXML private Button btnTecnicas;
     @FXML private Button btnConfiguracoes;
     private void destacarBotao(Button botaoAtivo) {
         Button[] botoes = {btnInicio, btnExplorar, btnAprender,btnEstilos, btnConfiguracoes};
@@ -39,6 +40,9 @@ public class menuLateralController {
                 break;
             case "estilos":
                 destacarBotao(btnEstilos);
+                break;
+            case "tecnicas":
+                destacarBotao(btnTecnicas);
                 break;
             case "configuracoes":
                 destacarBotao(btnConfiguracoes);

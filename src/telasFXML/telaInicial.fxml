@@ -15,7 +15,7 @@
 <AnchorPane prefHeight="1080.0" prefWidth="1920.0" style="-fx-background-color: #E2E4DD;" stylesheets="@../resources/style.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.inicialController">
    <children>
       <fx:include fx:id="menuLateral" source="menuLateral.fxml" />
-      <Text fill="#ca5617" layoutX="467.0" layoutY="83.0" strokeType="OUTSIDE" strokeWidth="0.0" styleClass="subtitulo2" text="Bem-vindo, fulano" wrappingWidth="350.0">
+      <Text fill="#ca5617" layoutX="467.0" layoutY="83.0" strokeType="OUTSIDE" strokeWidth="0.0" styleClass="subtitulo2" text="Bem-vindo," wrappingWidth="350.0">
          <font>
             <Font name="Bodoni Bk BT Book" size="38.0" />
          </font>
@@ -242,5 +242,6 @@
       <Button layoutX="591.0" layoutY="875.0" mnemonicParsing="false" onAction="#abrirDestaque4" prefHeight="25.0" prefWidth="178.0" style="-fx-background-color: transparent;" />
       <Button layoutX="1589.0" layoutY="914.0" mnemonicParsing="false" onAction="#abrirDestaque5" prefHeight="40.0" prefWidth="164.0" style="-fx-background-color: transparent;" />
       <fx:include layoutX="1350.0" layoutY="15.0" source="barraPesquisa.fxml" />
+      <Label fx:id="nomeUsuario" layoutX="671.0" layoutY="40.0" style="-fx-text-fill: #ca5617;" styleClass="subtitulo2" text="Label" />
    </children>
 </AnchorPane>

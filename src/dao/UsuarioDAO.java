@@ -3,6 +3,8 @@ import database.Conexao;
 import model.Usuario;
 
 import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
 
 public class UsuarioDAO {
 

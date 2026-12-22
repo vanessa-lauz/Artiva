@@ -23,7 +23,7 @@ public class sessaoUsuario {
 
     public static void logout() {
         usuarioAtual = null;
-        deletarSessao();
+        sessaoUsuario.deletarSessao();
     }
 
     private static void salvarSessao() {
@@ -43,13 +43,16 @@ public class sessaoUsuario {
         try (BufferedReader reader = new BufferedReader(new FileReader(ARQUIVO_SESSAO))) {
             String linha = reader.readLine();
             if (linha != null && !linha.isEmpty()) {
-                String[] dados = linha.split(",");
+                String[] dados = linha.split(",", 2);
                 if (dados.length == 2) {
                     usuarioAtual = new Usuario(Integer.parseInt(dados[0]), dados[1]);
                 }
             }
         } catch (IOException e) {
             System.out.println("Erro ao carregar sessão: " + e.getMessage());
+        } catch (NumberFormatException e) {
+            System.out.println("Sessão inválida, ignorando: " + e.getMessage());
+            usuarioAtual = null;
         }
     }
     private static void deletarSessao() {

@@ -6,9 +6,9 @@ import dao.MaterialDAO;
 import javafx.fxml.FXML;//conecta controller ao fxml. permite que o FXMLLoader coisas q podem ser acessados pelo arquivo FXML.
 import javafx.fxml.FXMLLoader;//carrega um arquivo .fxml.
 import javafx.scene.Node;//classe base dos elementos de javafx(imageview, label, button)
-import javafx.scene.Parent;
 import javafx.scene.Scene;//scene é a tela/janela mostrada
-import javafx.scene.input.MouseEvent;
+import dao.sessaoUsuario;
+import javafx.scene.control.Label;
 import javafx.stage.Stage;//conteúdo dentro da tela/janela
 import javafx.event.ActionEvent;//evento q aconteceu=botão clicado
 
@@ -18,28 +18,22 @@ import model.Estilo;
 import model.Material;
 import model.Obra;
 
-import java.io.IOException;
-
 public class inicialController {
     @FXML
     private menuLateralController menuLateralController;
+    @FXML
+    private Label nomeUsuario;
     @FXML
     public void initialize() {
         System.out.println(menuLateralController);
         if (menuLateralController != null) {
             menuLateralController.definirBotaoAtivo("inicio");
         }
-    }
-    private void definirMenuAtivo() {
-        FXMLLoader loaderMenu = new FXMLLoader(getClass().getResource("/telasFXML/menuLateral.fxml"));
-        try {
-            Parent menu = loaderMenu.load();
-            menuLateralController controllerMenu =loaderMenu.getController();
-            controllerMenu.definirBotaoAtivo("inicio");
-        } catch (IOException e) {
-            e.printStackTrace();
+        if (sessaoUsuario.temUsuarioLogado()) {
+            nomeUsuario.setText(sessaoUsuario.getUsuarioAtual().getNome() + "!");
         }
     }
+
     // UM metodo só abre a tela de qualquer obra: recebe o evento e o id da obra
     private void abrirObra(ActionEvent event, int idObra) {
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
