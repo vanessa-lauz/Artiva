@@ -2,7 +2,7 @@
 
 Aplicação desktop CRUD em Java/JavaFX para consultar e gerenciar artistas, obras, materiais e técnicas, ajudando iniciantes a escolher pinturas para reproduzir conforme o nível de dificuldade.
 
-> Projeto acadêmico da disciplina de Programação Orientada a Objetos, do curso de Análise e Desenvolvimento de Sistemas.
+> Projeto acadêmico desenvolvido na disciplina de Programação Orientada a Objetos, no 3º semestre do curso de Análise e Desenvolvimento de Sistemas.
 
 ## Funcionalidades
 
@@ -35,6 +35,8 @@ Aplicação desktop CRUD em Java/JavaFX para consultar e gerenciar artistas, obr
 **Pré-requisitos:** JDK 25, JavaFX SDK, MySQL Connector/J (arquivo `.jar`) e MariaDB (via XAMPP ou instalação própria).
 
 > O JavaFX e o conector **não estão incluídos no repositório**. Cada pessoa precisa baixá-los manualmente e adicioná-los ao projeto no IntelliJ.
+
+> **Observação:** o projeto não usa Maven ou Gradle — a configuração de bibliotecas e módulo é feita manualmente no IntelliJ IDEA.
 
 1. Clone o repositório e abra a pasta no IntelliJ IDEA.
 2. Baixe manualmente:
