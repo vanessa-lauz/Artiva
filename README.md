@@ -1,6 +1,6 @@
 # 🎨 Artiva
 
-Aplicação desktop em **Java/JavaFX** que ajuda pessoas, principalmente iniciantes, a escolher pinturas para reproduzir de acordo com o nível de dificuldade.
+Aplicação desktop CRUD em Java/JavaFX para consultar e gerenciar artistas, obras, materiais e técnicas, ajudando iniciantes a escolher pinturas para reproduzir conforme o nível de dificuldade.
 
 > Projeto acadêmico da disciplina de Programação Orientada a Objetos, do curso de Análise e Desenvolvimento de Sistemas.
 
@@ -16,7 +16,7 @@ Aplicação desktop em **Java/JavaFX** que ajuda pessoas, principalmente inician
 ## Tecnologias
 
 - Java 25 (testado com JDK 25.0.2)
-- JavaFX (SDK 26.0.2, telas em FXML)
+- JavaFX (SDK 26.0.2, telas em FXML com Scene Builder 26.0.0)
 - MariaDB 10.4.32 (compatível com MySQL)
 - JDBC com `PreparedStatement` (via MySQL Connector/J)
 
